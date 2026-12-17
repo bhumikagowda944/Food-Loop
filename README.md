@@ -1,425 +1,374 @@
-# Food-Loop
-Food Loop – Group Project
+# FoodLoop
 
-<div align="center">
+**A neighbourhood food-rescue network: from your kitchen shelf to someone's plate.**
 
-# 🍃 FoodLoop
-
-### Plan better. Rescue surplus. Feed communities.
-
-**One platform. Two connected missions. Zero good food wasted.**
-
-FoodLoop brings together **MealMind**, a smart meal and pantry planner, and a **Surplus Food Rescue Network** that connects food donors with verified NGOs and community kitchens.
-
-[Overview](#-the-idea) · [How it works](#-how-foodloop-works) · [Features](#-what-makes-foodloop-different) · [Architecture](#-technology) · [Setup](#-getting-started)
-
-</div>
+Built with Python, Django, and PostgreSQL.
 
 ---
 
-## 🌍 The idea
+## The Big Idea
 
-Food waste happens at two points:
+Food waste is not one problem. It happens in three places, and FoodLoop gives each place its own loop:
 
-- **Before food is cooked:** people buy more groceries than they need, forget what is in their pantry, or struggle to plan meals.
-- **After food is prepared:** restaurants, bakeries, events, and households may have safe surplus food, while nearby communities may need it.
+| Loop | Where waste happens | What FoodLoop does |
+|------|--------------------|--------------------|
+| **Home Loop** | Fridge and pantry at home | Tells you what to cook before it spoils |
+| **Business Loop** | Bakeries, restaurants, hotels, caterers | Turns unsold food into a quick donation post |
+| **Community Loop** | NGOs, shelters, volunteers | Matches available food with real need, nearby, within hours |
 
-Most solutions address only one side of the problem. **FoodLoop connects both.**
+The loops are connected. A home user with extra rice can move from the Home Loop into the Community Loop in one tap.
 
-| MealMind — prevent waste | Food Rescue — recover surplus |
-|---|---|
-| Plan meals around budget, diet, and household size | Let approved donors publish available surplus food |
-| Track pantry items and expiry dates | Match donations with nearby verified receivers |
-| Generate a grocery list from the meal plan | Allow NGOs to claim food and coordinate collection |
-| Suggest recipes using ingredients already available | Track each donation until handover is confirmed |
+---
 
-> **The FoodLoop connection:** When a pantry item is nearing expiry, the user can choose to cook with it or offer it for donation (where suitable). This turns food planning into a practical food-rescue action.
+## Who Is It For?
 
-## 🔄 How FoodLoop works
+- **Households** who want to waste less and spend less
+- **Food businesses** who want a fast, low-effort way to donate (and proof that they did)
+- **NGOs and shelters** who want reliable, local, timely food, and who can also post what they *need*
+- **Volunteers** who want small, nearby, time-boxed tasks
+- **Admins** who keep the platform trustworthy
 
-```text
-                         FOODLOOP
-                            |
-             +--------------+--------------+
-             |                             |
-          MEALMIND                    FOOD RESCUE
-             |                             |
-      Set food preferences          Donor registers
-             |                             |
-      Create meal plan              Admin verifies donor
-             |                             |
-      Generate grocery list         Donor posts surplus
-             |                             |
-      Update home pantry             Nearby NGOs are matched
-             |                             |
-      Check expiry dates             NGO claims the food
-             |                             |
-       +-----+------+                 Pickup is arranged
-       |            |                       |
-     COOK         DONATE                Handover confirmed
-       |            |                       |
-       +------ FOOD WASTE REDUCED -----------+
-                            |
-                      IMPACT TRACKED
+---
+
+## Feature Map
+
+### Phase 1: Core (must work)
+
+| Feature | In plain words |
+|---------|----------------|
+| Sign up with OTP | Phone or email must be verified |
+| Role-based accounts | Home user, donor, receiver, volunteer, admin |
+| Admin approval | Businesses and NGOs upload proof and wait for a green tick |
+| Post surplus food | Type, quantity, cooked time, deadline, photo, location |
+| Safety clock | Every food category has a safe time limit. The app counts it down |
+| Nearby alerts | Closest suitable receivers are told first |
+| Claim and pickup | One receiver wins the claim, a code confirms the handover |
+| Pantry tracker | Items with expiry dates and a "use soon" list |
+| Simple meal plan and grocery list | Plan minus pantry equals shopping list |
+| Impact counter | Meals saved, kg rescued |
+
+### Phase 2: Smart (makes it feel intelligent)
+
+| Feature | What it adds |
+|---------|--------------|
+| **Smart matching score** | Ranks receivers by distance, need, capacity, rating, and response speed, not distance alone |
+| **Need Board** | NGOs post what they need ("40 meals, veg, tonight") and donors respond. This works in reverse as well |
+| **Leftover Rescue Recipes** | Type 3 ingredients you have, get recipes that use them up |
+| **Cook-it-or-donate-it** | Expiring items show a recipe option and a donate button |
+| **Auto radius widening** | Nobody claimed in 20 minutes? Search grows from 5 km to 10 km, then calls volunteers |
+| **Recurring donor schedule** | "Every night at 9 PM, about 20 items" creates a draft post automatically |
+| **Receipt or barcode add** | Add pantry items by scanning a barcode instead of typing |
+
+### Phase 3: Community (makes people stay)
+
+| Feature | What it adds |
+|---------|--------------|
+| **Impact certificate (PDF)** | Donors download a monthly report. Useful for CSR and publicity |
+| **Streaks and badges** | "7 nights in a row", "100 meals saved" |
+| **Neighbourhood leaderboard** | Friendly competition between areas |
+| **Festival and event mode** | Weddings, functions, and canteens can post bulk surplus with extra rules |
+| **Emergency mode** | During floods or lockdowns, admin can raise priority for relief kitchens |
+| **Fallback outlet** | If food is no longer fit for people, suggest compost or animal-feed partners |
+| **Multi-language** | English, Kannada, Hindi |
+| **WhatsApp alerts** | Many small NGOs use WhatsApp more than email |
+| **Demand forecast (ML)** | Predict a bakery's surplus by weekday so receivers can plan |
+
+---
+
+## How It Works
+
+### Flow A: Donate surplus food
+
+1. Donor fills the Post Food form (or one-tap repeat of yesterday's post).
+2. System checks the safety rule for that food category and sets a deadline.
+3. System scores nearby verified receivers and notifies the top few.
+4. First receiver to claim locks it. Other receivers see "Taken".
+5. App reveals the exact address and creates a 6-digit handover code.
+6. Volunteer or receiver collects, entering the code at pickup.
+7. Both sides confirm. Status becomes **Completed** and impact is updated.
+8. If the deadline passes, status becomes **Expired** and the donor is told.
+
+### Flow B: Respond to a need (reverse flow)
+
+1. NGO posts a need: quantity, food type, time window.
+2. Matching donors nearby see it on their dashboard.
+3. A donor taps "I can help", which pre-fills a donation tied to that need.
+4. Pickup continues like Flow A.
+
+### Flow C: Home planning
+
+1. User sets diet, allergies, budget, and family size.
+2. App builds a weekly plan from the recipe database.
+3. Grocery list is created from the plan, minus what is already in the pantry.
+4. After shopping, items go into the pantry with expiry dates.
+5. A daily job flags items expiring in 2 days.
+6. User chooses: **Cook** (see recipes) or **Donate** (creates a prefilled donation).
+
+---
+
+## Donation State Machine
+
+```
+              ┌────────────┐
+              │   POSTED   │
+              └─────┬──────┘
+       claimed │            │ deadline passed
+               ▼            ▼
+        ┌──────────┐   ┌─────────┐
+        │ CLAIMED  │   │ EXPIRED │
+        └────┬─────┘   └─────────┘
+  code ok    │
+             ▼
+        ┌──────────┐
+        │PICKED_UP │
+        └────┬─────┘
+  both confirm│
+             ▼
+        ┌──────────┐
+        │COMPLETED │
+        └──────────┘
+
+CANCELLED is allowed from POSTED or CLAIMED, with a reason.
 ```
 
-### A real-world example
+Only these transitions are allowed. Every change is saved in a history table.
 
-A bakery has extra food that is still within its safe distribution window. The bakery publishes a listing with the quantity, preparation time, pickup deadline, and approximate location. Nearby verified NGOs receive the listing, one claims it, and the handover is recorded. The donor and receiver can then see the rescued quantity in their impact history.
+---
 
-## 👥 User roles
+## Business Rules
 
-FoodLoop uses role-based access so each account sees only the tools relevant to its work.
+| # | Rule |
+|---|------|
+| 1 | Only **active** (admin-approved) donors and receivers can post or claim |
+| 2 | Pickup deadline cannot be later than cooked time plus the safe hours for that category |
+| 3 | A donation can have only one accepted claim |
+| 4 | Exact address is hidden until claim is accepted |
+| 5 | A receiver cannot claim food outside its accepted food type (veg/non-veg) |
+| 6 | Donors cannot rate themselves, and ratings are allowed only after completion |
+| 7 | OTP expires in 5 minutes and allows 5 attempts |
+| 8 | No-show receivers lose trust score. Repeated no-shows are flagged to admin |
 
-| Role | Main responsibilities |
-|---|---|
-| **Home User** | Plan meals, manage pantry and grocery lists, explore recipes, and offer suitable surplus items |
-| **Donor** | Restaurants, bakeries, caterers, hotels, or other approved sources that publish surplus food |
-| **Receiver** | Verified NGOs, shelters, and community kitchens that discover and claim donations |
-| **Volunteer** | Accept collection tasks and confirm pickup or delivery |
-| **Administrator** | Verify accounts, manage reports, review complaints, and monitor platform activity |
+---
 
-*An account may have access to different modules depending on its approved role and permissions.*
+## Smart Matching Score
 
-## ✨ What makes FoodLoop different?
+Instead of "nearest first", each receiver gets a score from 0 to 100:
 
-These are the product ideas that make FoodLoop more than a basic donation listing website.
-
-### 1. Cook It or Share It
-A pantry item approaching its expiry date can trigger two useful choices: find a recipe that uses it, or start a donation flow if the item is suitable and safe to share.
-
-### 2. Freshness & Pickup Countdown
-Each surplus listing displays its pickup deadline and relevant food details. Expired listings are automatically closed so receivers do not claim outdated offers.
-
-### 3. Nearby Rescue Matching
-Receivers can discover available food based on area and distance. Matching can consider food category, quantity, dietary suitability, and pickup window.
-
-### 4. Smart Basket
-The grocery list is generated from the selected meal plan and adjusted against items already recorded in the pantry, helping reduce duplicate purchases.
-
-### 5. Verified Handover
-A claim is not the end of the process. Pickup and delivery status updates provide a simple record of whether the food reached the receiver.
-
-### 6. Community Impact Board
-Show meaningful outcomes such as food quantity listed, quantity successfully handed over, completed rescues, and participating organizations. Display only verified completed activity in impact totals.
-
-### 7. Local Food Rescue Activity
-A location-aware view can help receivers understand what food is available in their area without exposing a donor's exact address publicly.
-
-## 🧩 Main modules and pages
-
-| Module | Suggested pages |
-|---|---|
-| **Authentication** | Register, login, verification, forgot password, profile |
-| **Home User / MealMind** | Dashboard, meal planner, recipe finder, pantry, grocery list |
-| **Donor** | Dashboard, add food listing, active listings, donation history, impact |
-| **Receiver / NGO** | Dashboard, nearby food, listing details, claimed donations, history |
-| **Volunteer** | Available tasks, assigned pickups, pickup confirmation, delivery confirmation |
-| **Admin** | Overview, user verification, organization management, listings, complaints, reports |
-| **Shared** | Notifications, food details, status timeline, feedback, help |
-
-## 🛠️ Core feature scope
-
-### MealMind
-- Weekly meal planning based on preferences, budget, and household size.
-- Recipe discovery by ingredient and meal category.
-- Pantry inventory with quantity and expiry date.
-- Grocery list generated from planned meals.
-- Expiry reminders and recipe suggestions.
-- Cook-or-donate action for suitable items.
-
-### Surplus Food Rescue
-- Donor listing with food name, category, quantity, preparation time, and pickup deadline.
-- Approximate location and receiver discovery.
-- Admin approval for donor and receiver organizations.
-- Claim management and prevention of duplicate successful claims.
-- Pickup and delivery status tracking.
-- Donation history, feedback, and impact summary.
-
-### Platform essentials
-- Role-based permissions.
-- Form validation and secure authentication.
-- Notifications for important status changes.
-- Admin moderation and complaint handling.
-- Responsive design for mobile, tablet, and desktop.
-
-## 🧱 Technology
-
-The following is the **proposed development stack**. Keep this section aligned with the technologies actually selected and implemented by the team.
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Frontend | React, HTML, CSS, JavaScript | Responsive user interface |
-| UI styling | Tailwind CSS or Bootstrap | Reusable, consistent components |
-| Backend | Python, Django, Django REST Framework | Business logic and REST APIs |
-| Database | PostgreSQL | Users, meal plans, pantry, donations, and claims |
-| Maps | OpenStreetMap, Leaflet | Display approximate locations and nearby listings |
-| Background tasks | Celery + Redis *(later phase)* | Expiry checks and scheduled notifications |
-| Testing | Django tests, Pytest, Postman | Unit and API testing |
-| Version control | Git and GitHub | Team collaboration and code reviews |
-| Design | Figma | Wireframes and interface planning |
-
-**Build the core first:** authentication, roles, pantry, food listings, claims, and handover tracking. Maps, automated notifications, recommendation logic, and analytics can be added in later iterations.
-
-## 🏗️ High-level architecture
-
-```text
-                   React Frontend
-                         |
-                    REST API
-                         |
-              Django + Django REST
-                         |
-       +-----------------+-----------------+
-       |                 |                 |
-   MealMind          Food Rescue       Admin & Auth
-       |                 |                 |
-       +-----------------+-----------------+
-                         |
-                    PostgreSQL
-                         |
-             Optional background workers
-                  (Celery + Redis)
+```
+score = 40 * distance_score
+      + 20 * need_match        (accepts this food type and quantity)
+      + 15 * open_now          (inside working hours)
+      + 15 * trust_score       (ratings and past completions)
+      + 10 * response_speed    (how fast they claimed before)
 ```
 
-## 🗃️ Database design
+- `distance_score` = 1 at 0 km, falling to 0 at the search radius.
+- Top 5 receivers are notified first. If no claim in 10 minutes, notify the next group.
 
-The following is a **logical starting point**, not a final migration or SQL schema. The team should refine fields, constraints, and relationships during database design.
+This is easy to explain in a viva or demo, and easy to tune later.
 
-| Area | Suggested tables |
-|---|---|
-| Accounts | `users`, `user_profiles`, `organizations`, `volunteer_profiles` |
-| MealMind | `user_preferences`, `recipes`, `recipe_ingredients`, `meal_plans`, `meal_plan_items` |
-| Pantry | `pantry_items`, `grocery_lists`, `grocery_list_items` |
-| Food Rescue | `food_listings`, `claims`, `pickup_tasks`, `handover_records` |
-| Platform | `notifications`, `ratings`, `complaints`, `impact_records` |
+---
 
-### Important relationships
+## Data Model (Summary)
 
-- A user can own multiple pantry items and meal plans.
-- A meal plan contains multiple planned meals.
-- A recipe can use multiple ingredients.
-- A donor can create multiple food listings.
-- A food listing can have claim attempts, but only one active successful claim at a time.
-- A successful claim can be linked to a pickup task and a handover record.
-- A completed handover contributes to verified impact records.
+Full column lists live in `docs/schema.md`. These are the main groups:
 
-### Suggested donation status flow
+| Group | Tables |
+|-------|--------|
+| People | `users`, `organizations`, `volunteer_profiles`, `documents`, `otp_codes` |
+| Home | `food_items`, `recipes`, `recipe_ingredients`, `meal_plans`, `meal_plan_items`, `pantry_items`, `grocery_lists`, `grocery_list_items` |
+| Food sharing | `donations`, `needs`, `claims`, `pickups`, `ratings`, `donation_events`, `food_safety_rules` |
+| Platform | `notifications`, `impact_metrics`, `badges`, `user_badges`, `complaints`, `recurring_schedules` |
 
-```text
-DRAFT → PUBLISHED → CLAIMED → PICKUP_CONFIRMED → COMPLETED
-             |          |
-             |          +→ CANCELLED
-             +→ EXPIRED
-```
+### New tables in this version
 
-Use server-side validation and database constraints to prevent invalid status changes and duplicate active claims.
+**needs** (NGO requests)
 
-## 📁 Suggested project structure
+| Column | Type |
+|--------|------|
+| id | UUID |
+| receiver_id | FK to users |
+| food_type | veg / non_veg / any |
+| quantity | INT |
+| needed_by | TIMESTAMP |
+| status | open / fulfilled / closed |
 
-This is a suggested layout for a Django + React implementation. Adjust it to match the repository as the team builds the project.
+**recurring_schedules**
 
-```text
-foodloop/
-├── backend/
-│   ├── config/                 # Django project settings and URLs
-│   ├── accounts/               # Authentication, roles, profiles
-│   ├── meal_planner/            # Meal plans and recipes
-│   ├── pantry/                  # Pantry and grocery lists
-│   ├── donations/               # Food listings and claims
-│   ├── deliveries/              # Pickup and handover tracking
-│   ├── notifications/           # User notifications
-│   ├── manage.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── features/
-│       ├── services/            # API calls
-│       └── assets/
-│
-├── docs/                        # SRS, ER diagram, API notes, wireframes
-├── .env.example
-├── .gitignore
-└── README.md
-```
+| Column | Type |
+|--------|------|
+| id | UUID |
+| donor_id | FK to users |
+| weekday_mask | VARCHAR(7), for example `1111100` for Mon to Fri |
+| post_time | TIME |
+| template_json | JSON with title, category, usual quantity |
+| is_active | BOOLEAN |
 
-## 🚀 Getting started
+**badges / user_badges**
 
-> The commands below are a starter guide for the proposed Django + React structure. They assume the team has created the listed folders and dependency files.
+| Column | Type |
+|--------|------|
+| badge: id, code, title, rule_text | |
+| user_badge: user_id, badge_id, earned_at | |
 
-### Prerequisites
+Location fields use PostGIS `geography(Point)` with a GiST index. Add indexes on `pantry_items.expiry_date` and `donations(status, pickup_deadline)`.
 
-- Python 3.10 or newer
-- Node.js and npm
-- PostgreSQL
-- Git
+---
 
-### 1. Clone the repository
+## Django Apps
+
+| App | Job |
+|-----|-----|
+| `accounts` | Users, roles, OTP, approval |
+| `pantry` | Pantry, expiry, grocery list |
+| `planner` | Recipes, meal plans, leftover rescue |
+| `donations` | Posts, claims, pickups, state machine |
+| `needs` | NGO need board |
+| `matching` | Scoring and notification waves |
+| `notifications` | Email, SMS, push, WhatsApp |
+| `impact` | Metrics, badges, PDF certificates |
+| `core` | Shared helpers and permissions |
+
+Keep business logic in a `services.py` file inside each app. Views should stay thin.
+
+---
+
+## Main Pages
+
+| Role | Pages |
+|------|-------|
+| Everyone | Sign up, OTP, login, profile, notifications, help |
+| Home user | Dashboard, meal plan, recipes, pantry, grocery list, donate item |
+| Donor | Dashboard, post food, recurring schedule, my donations, impact report |
+| Receiver | Dashboard, nearby food map, need board, my claims |
+| Volunteer | Task list, pickup confirmation |
+| Admin | Approvals, users, complaints, reports, emergency mode switch |
+
+---
+
+## API Endpoints (if you add a REST layer)
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | `/api/auth/register/` | Create account |
+| POST | `/api/auth/verify-otp/` | Verify OTP |
+| POST | `/api/donations/` | Post food |
+| GET | `/api/donations/nearby/?lat=&lng=&radius=` | List nearby food |
+| POST | `/api/donations/{id}/claim/` | Claim food |
+| POST | `/api/pickups/{id}/confirm/` | Enter handover code |
+| POST | `/api/needs/` | NGO posts a need |
+| GET | `/api/pantry/expiring/` | Items close to expiry |
+| POST | `/api/pantry/{id}/donate/` | Turn pantry item into donation |
+| GET | `/api/impact/me/` | My impact numbers |
+
+---
+
+## Scheduled Jobs (Celery Beat)
+
+| Job | Runs | Does |
+|-----|------|------|
+| `expire_donations` | Every 5 min | Marks unclaimed, overdue posts as Expired |
+| `widen_search` | Every 5 min | Expands radius for unclaimed posts |
+| `pantry_expiry_alerts` | Daily 8 AM | Notifies users about items expiring soon |
+| `create_recurring_drafts` | Every 15 min | Prepares drafts from donor schedules |
+| `monthly_certificates` | Monthly | Generates donor impact PDFs |
+
+---
+
+## Run Locally
+
+**Needs:** Python 3.10+, PostgreSQL with PostGIS, Redis, GDAL.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/<you>/foodloop.git
 cd foodloop
-```
 
-### 2. Set up the backend
-
-```bash
-cd backend
 python -m venv venv
-```
-
-Activate the environment:
-
-```bash
-# Windows
-venv\Scripts\activate
-
-# macOS / Linux
-source venv/bin/activate
-```
-
-Install dependencies and run migrations:
-
-```bash
+source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+
+createdb foodloop
+psql -d foodloop -c "CREATE EXTENSION postgis;"
+
+cp .env.example .env                # fill in values
 python manage.py migrate
+python manage.py loaddata fixtures/safety_rules.json fixtures/recipes.json
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-The Django development server normally runs at `http://127.0.0.1:8000/`.
-
-### 3. Set up the frontend
-
-Open a second terminal:
+In two more terminals:
 
 ```bash
-cd frontend
-npm install
-npm run dev
+celery -A config worker -l info
+celery -A config beat -l info
 ```
 
-Use the development URL printed by the frontend tool in your terminal.
-
-### 4. Configure environment variables
-
-Create a local `.env` file using `.env.example` as a guide. Never commit secrets or production credentials.
-
-Example variable names (the actual names depend on your settings implementation):
-
-```env
-DJANGO_SECRET_KEY=replace_me
-DEBUG=True
-DATABASE_URL=postgresql://username:password@localhost:5432/foodloop
-```
-
-## 🗺️ Development roadmap
-
-| Phase | Focus | Expected outcome |
-|---|---|---|
-| **01 — Foundation** | Requirements, user journeys, wireframes, ER diagram, repository setup | Agreed project scope |
-| **02 — Accounts** | Registration, login, roles, organization verification | Secure role-based access |
-| **03 — Food Rescue** | Create listing, browse, claim, status tracking | Working donation lifecycle |
-| **04 — MealMind** | Pantry, recipes, meal plan, grocery list | Working food-planning module |
-| **05 — The connection** | Expiry reminders and cook-or-donate flow | Both modules work together |
-| **06 — Polish** | Notifications, impact dashboard, responsive UI | Better user experience |
-| **07 — Quality** | Testing, security review, bug fixes, documentation | Demo-ready application |
-| **08 — Release** | Deployment and final presentation | Deployed project |
-
-### MVP — the first working version
-
-Prioritize these features before adding advanced ideas:
-
-1. Registration, login, and role-based dashboards.
-2. Admin verification for donors and receivers.
-3. Donor can publish a surplus food listing.
-4. Receiver can view and claim an available listing.
-5. Pickup and completion status can be recorded.
-6. Home user can manage pantry items and expiry dates.
-7. Basic meal plan and grocery list.
-8. A simple cook-or-donate connection.
-9. A dashboard showing completed rescues.
-
-## 🧪 Testing checklist
-
-- [ ] Users cannot access pages outside their assigned permissions.
-- [ ] Unverified organizations cannot publish or claim food.
-- [ ] Required food listing fields are validated.
-- [ ] Expired listings cannot be claimed.
-- [ ] Two receivers cannot both successfully claim the same available listing.
-- [ ] Donation status changes follow the allowed workflow.
-- [ ] Pantry expiry dates and grocery calculations are handled correctly.
-- [ ] Impact totals include completed handovers only.
-- [ ] Layout works on mobile and desktop.
-- [ ] API errors are handled clearly by the frontend.
-
-## 🔐 Safety, privacy, and responsible use
-
-- FoodLoop is a coordination platform; software cannot certify that food is safe to eat.
-- Donors must provide accurate food details, preparation time, storage information where available, and a realistic pickup deadline.
-- Receivers should inspect food at collection and follow their own food-safety procedures.
-- Do not expose a donor's exact address publicly; share collection details only when appropriate for an accepted claim.
-- Store passwords securely using Django's built-in authentication mechanisms.
-- Validate permissions on the backend, not only by hiding frontend buttons.
-- Keep API keys, secret keys, and database credentials out of GitHub.
-
-## 🤝 Team collaboration
-
-For a team project, agree on API contracts, database naming, branch rules, and ownership of modules before parallel development begins.
-
-Suggested working groups:
-
-| Workstream | Focus |
-|---|---|
-| Product & coordination | Requirements, user stories, task tracking |
-| UI/UX & frontend | Wireframes, reusable components, dashboards |
-| Backend & authentication | Django setup, APIs, roles, permissions |
-| MealMind | Recipes, meal planning, pantry, grocery logic |
-| Food Rescue | Listings, claims, matching, status lifecycle |
-| Database & integration | Models, migrations, API integration |
-| QA & documentation | Test cases, bug reports, README, demo preparation |
-
-### Contribution workflow
-
-1. Pull the latest changes from the shared development branch.
-2. Create a focused feature branch, for example `feature/pantry-expiry-alert`.
-3. Make small, meaningful commits.
-4. Test your changes locally.
-5. Open a pull request and request a teammate's review.
-6. Merge only after conflicts and review comments are resolved.
-
-## 🔮 Future possibilities
-
-Ideas to explore after the MVP is stable:
-
-- Personalized recipe recommendations.
-- Demand forecasting for recurring surplus patterns.
-- QR or one-time-code based handover confirmation.
-- Multi-language interface.
-- Volunteer route suggestions.
-- Food-rescue heatmaps and community impact reports.
-- Integration with local community kitchens and food banks.
-
-## 📌 Project status
-
-**Status:** Development / academic team project
-
-FoodLoop is being designed as a combined meal-planning and surplus-food-rescue platform. Features described as future possibilities or optional services should not be considered implemented until they are completed and tested.
-
-## 📄 License
-
-No open-source license has been selected yet. Add a license file before distributing the project for reuse. Until then, all rights remain with the project contributors.
+Key settings: `SECRET_KEY`, `DEBUG`, `DATABASE_URL`, `REDIS_URL`, email and SMS credentials. Do not commit `.env`.
 
 ---
 
-<div align="center">
+## Roadmap
 
-**🍃 FoodLoop — Good food deserves a good destination.**
+| Stage | Build |
+|-------|-------|
+| 1 | Project setup, custom user, OTP, roles, admin approval |
+| 2 | Donation post, safety clock, claim, handover code, status history |
+| 3 | PostGIS matching and the scoring formula, notifications |
+| 4 | Pantry, recipes, meal plan, grocery list |
+| 5 | Cook-or-donate bridge, impact counter, expiry jobs |
+| 6 | Need Board, recurring schedules, badges, certificate PDF |
+| 7 | Testing, security review, pilot with 3 to 5 real partners |
+| 8 | Deployment, docs, demo |
 
-*Plan what you need. Share what you can. Waste less together.*
+**Smallest demo that still tells the story:** a bakery posts food, a shelter gets alerted and claims it, a code confirms pickup, and the impact counter goes up. Add the pantry "donate" button on top.
 
-</div>
+---
+
+## Testing Plan
+
+| Type | What to check |
+|------|---------------|
+| Unit | Safety rule, scoring formula, grocery subtraction, state transitions |
+| Concurrency | Two receivers claim at the same moment, and only one wins |
+| Integration | Post, match, claim, pickup, complete |
+| Permissions | Each role can reach only its own pages |
+| Security | OTP brute force, CSRF, file upload limits |
+| Usability | Test with a real bakery and a real NGO |
+
+---
+
+## Trust, Safety, and Ethics
+
+- Verified organizations only, with documents checked by an admin
+- Food safety timer and a clear disclaimer: donors are responsible for what they post, receivers inspect at pickup
+- Approximate location until claimed
+- Collect only the data needed, and record consent
+- Complaints go to admin, and repeated issues lower trust score
+- Do not shame NGOs or recipients in leaderboards. Rank donors and volunteers only
+
+---
+
+## How to Know It Works (Success Metrics)
+
+- Median time from post to claim (goal: under 20 minutes)
+- Percentage of donations claimed before expiry (goal: above 70%)
+- Meals saved per week
+- Pantry items rescued per user per month
+- Number of repeat donors
+
+---
+
+## Future Ideas
+
+- Mobile app or fully offline-capable PWA
+- Cold-chain check: donor adds a temperature photo for high-risk food
+- Route batching so one volunteer picks up several nearby donations
+- Integration with food delivery riders for last-mile help
+- Public map of rescued meals for community awareness
+
+---
+
+## License
+
+Built for learning and internship purposes. Add an open-source license (for example MIT) before publishing.
