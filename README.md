@@ -1,16 +1,8 @@
-<div align="center">
+# FoodLoop
 
-# 🌿 FoodLoop
+**Plan smart. Waste less. Share more.**
 
-### Plan smart. Waste less. Share more.
-
-*A platform that closes the loop on food waste, from the kitchen to the people who need a meal.*
-
-**🍳 MealMind** *(prevent waste)* &nbsp;·&nbsp; **🤝 Surplus Food Connector** *(rescue waste)*
-
-</div>
-
-FoodLoop is a web platform that reduces food waste in two ways: it helps restaurants, bars, dhabas, cafes, bakeries, hotels, cloud kitchens, and caterers plan stock and cooking quantity so less food is wasted, and it connects them (and event hosts such as weddings and parties) with NGOs, shelters, and orphanages so that leftover food reaches people who need it.
+FoodLoop is a food-waste reduction platform that closes the loop between kitchen planning and surplus food redistribution through two integrated modules: **MealMind** *(waste prevention)* and **Surplus Food Connector** *(waste rescue)*. It helps food businesses—such as restaurants, cafes, bakeries, hotels, cloud kitchens, and caterers—optimize inventory and prep quantities, while connecting untouched surplus food from daily operations and events directly with verified NGOs, shelters, and orphanages.
 
 ---
 
