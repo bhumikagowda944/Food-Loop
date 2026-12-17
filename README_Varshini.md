@@ -83,7 +83,9 @@ You can create these tables:
 
   
 10. How the project works
-                                      User Registration / Login
+
+
+                                    User Registration / Login
                                                  |
                                            User Dashboard
                                                  |
@@ -96,7 +98,7 @@ You can create these tables:
                                     Item Handover and Confirmation
 
 
-11. Real-life benefits
+12. Real-life benefits
 - Students can get used textbooks without spending much money.
 - Families can receive clothes and household essentials.
 - People can reuse electronics and furniture.
