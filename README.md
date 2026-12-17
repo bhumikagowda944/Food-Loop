@@ -2,11 +2,11 @@
 
 # 🌿 FoodLoop
 
-**Plan smart. Waste less. Share more.**
+### Plan smart. Waste less. Share more.
 
-A platform that closes the loop on food waste, from the kitchen to the people who need a meal.
+*A platform that closes the loop on food waste, from the kitchen to the people who need a meal.*
 
-🍳 **MealMind** (prevent waste) · 🤝 **Surplus Food Connector** (rescue waste)
+**🍳 MealMind** *(prevent waste)* &nbsp;·&nbsp; **🤝 Surplus Food Connector** *(rescue waste)*
 
 </div>
 
@@ -55,11 +55,11 @@ FoodLoop combines two products in one platform.
 
 | Part | Purpose |
 |---|---|
-| **🍳 MealMind** | Smart kitchen and meal planner (inventory, prep quantity, purchase list, expiry alerts) that prevents waste *before* it happens |
-| **🤝 Surplus Food Connector** | Donation platform that rescues leftover food *after* it exists |
+| 🍳 **MealMind** | Smart kitchen and meal planner (inventory, prep quantity, purchase list, expiry alerts) that prevents waste *before* it happens |
+| 🤝 **Surplus Food Connector** | Donation platform that rescues leftover food *after* it exists |
 
 > [!TIP]
-> **The bridge:** When an ingredient is close to expiry, or food is left at closing time, FoodLoop suggests "Use it or donate it." One tap converts it into a donation.
+> **The bridge:** When an ingredient is close to expiry, or food is left at closing time, FoodLoop suggests **"Use it or donate it."** One tap converts it into a donation.
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,7 @@ flowchart TD
     I --> J[Completed, impact dashboard updates]
 ```
 
-The donor can also cancel before pickup. The receiver is notified and the status becomes `Cancelled`.
+The donor can also cancel before pickup. The receiver is notified and the status becomes **Cancelled**.
 
 ### 🍳 Planner flow (MealMind)
 
@@ -116,30 +116,31 @@ flowchart TD
 
 ### 📖 Real-life examples
 
-- **🍛 Example 1: The dhaba.** A dhaba owner has 30 plates of dal and rice at 10:30 PM. He posts them. A community kitchen 2 km away gets an alert and claims them. A volunteer picks them up, and the dhaba sees "30 meals saved."
-- **💍 Example 2: The wedding.** A caterer posts 150 untouched plates before a wedding ends. Many receivers are alerted at once. Three NGOs each claim 50 plates, and volunteers collect them from the venue.
+> **🍛 Example 1: The dhaba.** A dhaba owner has 30 plates of dal and rice at 10:30 PM. He posts them. A community kitchen 2 km away gets an alert and claims them. A volunteer picks them up, and the dhaba sees "30 meals saved."
+
+> **💍 Example 2: The wedding.** A caterer posts 150 untouched plates before a wedding ends. Many receivers are alerted at once. Three NGOs each claim 50 plates, and volunteers collect them from the venue.
 
 ### 📏 Business rules
 
 | Area | Rule |
 |---|---|
-| **🧼 Food safety** | Only untouched food in clean, covered containers. No food from plates or buffet trays that guests have eaten from. |
-| **⏱️ Time limits** | Each food type has a maximum hours-since-cooked (for example, cooked rice and curry about 4 hours). Admin can edit these values. |
-| **🚫 Alcohol** | Never allowed. Bars can donate food only. |
-| **📍 Matching** | Verified receivers within 3 km first. No claim in 15 minutes widens to 5 km, then 10 km. Large event donations alert everyone within 10 km at once. |
-| **🔒 Claims** | A donation has total and remaining portions. Donors can allow split claims (default on for events). A database row lock stops two receivers claiming the same portions. |
-| **🕵️ Privacy** | Receivers see an approximate location until their claim is confirmed. |
-| **📈 Prep suggestion** | MVP: average sales of the same weekday over recent weeks. Phase 2: ML with festivals, weather, and holidays. |
+| 🧼 **Food safety** | Only untouched food in clean, covered containers. No food from plates or buffet trays that guests have eaten from. |
+| ⏱️ **Time limits** | Each food type has a maximum hours-since-cooked (for example, cooked rice and curry about 4 hours). Admin can edit these values. |
+| 🚫 **Alcohol** | Never allowed. Bars can donate food only. |
+| 📍 **Matching** | Verified receivers within 3 km first. No claim in 15 minutes widens to 5 km, then 10 km. Large event donations alert everyone within 10 km at once. |
+| 🔒 **Claims** | A donation has total and remaining portions. Donors can allow split claims (default on for events). A database row lock stops two receivers claiming the same portions. |
+| 🕵️ **Privacy** | Receivers see an approximate location until their claim is confirmed. |
+| 📈 **Prep suggestion** | MVP: average sales of the same weekday over recent weeks. Phase 2: ML with festivals, weather, and holidays. |
 
 ## 👥 Users and Roles
 
 | Role | What they do |
 |---|---|
-| **🍽️ Food business** (restaurant, bar, dhaba, cafe, bakery, hotel, cloud kitchen, stall) | Plans kitchen stock and prep with MealMind, posts leftover food |
-| **🎉 Event donor** (wedding host, caterer, banquet hall, party organizer) | Posts one-time, large leftover food |
-| **🏠 Receiver** (NGO, shelter, orphanage, child-care home, community kitchen) | Gets alerts, claims food in full or in part |
-| **🚴 Volunteer** | Picks up and delivers food |
-| **🛡️ Admin** | Verifies donors, receivers, and volunteers; handles complaints |
+| 🍽️ **Food business** (restaurant, bar, dhaba, cafe, bakery, hotel, cloud kitchen, stall) | Plans kitchen stock and prep with MealMind, posts leftover food |
+| 🎉 **Event donor** (wedding host, caterer, banquet hall, party organizer) | Posts one-time, large leftover food |
+| 🏠 **Receiver** (NGO, shelter, orphanage, child-care home, community kitchen) | Gets alerts, claims food in full or in part |
+| 🚴 **Volunteer** | Picks up and delivers food |
+| 🛡️ **Admin** | Verifies donors, receivers, and volunteers; handles complaints |
 
 > [!NOTE]
 > A user can hold more than one role, for example a hotel that is both a food business and an event donor.
@@ -150,13 +151,13 @@ flowchart TD
 <tr>
 <td width="50%" valign="top">
 
-### 🔐 Account
+**🔐 Account**
 - Registration with email OTP verification
 - Login, forgot password, role-based access
 - Multiple roles per user
 - Admin approval for donors, receivers, and volunteers
 
-### 🍳 MealMind
+**🍳 MealMind**
 - Menu and recipe setup with ingredients per dish
 - Kitchen inventory with expiry dates and alerts
 - Sales entry and history
@@ -170,7 +171,7 @@ flowchart TD
 </td>
 <td width="50%" valign="top">
 
-### 🤝 Surplus Food Connector
+**🤝 Surplus Food Connector**
 - Post leftover food (type, veg/non-veg, quantity, cooked time, pickup deadline, location, photo)
 - Event donation mode (one-time, large quantity, split claims)
 - Automatic matching with nearby verified receivers, widening radius
@@ -180,7 +181,7 @@ flowchart TD
 - Ratings, feedback, and complaints
 - Impact dashboard (meals saved, kg rescued)
 
-### ⚡ System
+**⚡ System**
 - Notifications (email and in-app in MVP; SMS and push in Phase 2)
 - Maps and distance-based matching
 - Admin reports
@@ -209,29 +210,29 @@ stateDiagram-v2
 
 | Group | Pages |
 |---|---|
-| **🔐 Account** | Registration, OTP verification, Login, Forgot password, Role profile, Document upload, Waiting for approval, Profile and settings, Notifications |
-| **🍳 Food business (MealMind)** | Dashboard, Menu and recipes, Kitchen inventory, Sales entry, Prep suggestion, Purchase list, Expiry alerts, End-of-day check, Waste log |
-| **🎁 Donor (Connector)** | Post food form, Event donation, My donations, Impact report |
-| **🏠 Receiver (NGO, shelter, orphanage)** | Dashboard, Nearby food list, Claim page, My claims, Capacity settings |
-| **🚴 Volunteer** | Dashboard, My pickup tasks, Pickup and delivery confirmation |
-| **🛡️ Admin** | Dashboard, Approve users, Users list, Food category and time limit settings, Complaints, Reports |
-| **🌐 Common** | Donation status, Feedback and rating, Help and contact |
+| 🔐 **Account** | Registration, OTP verification, Login, Forgot password, Role profile, Document upload, Waiting for approval, Profile and settings, Notifications |
+| 🍳 **Food business (MealMind)** | Dashboard, Menu and recipes, Kitchen inventory, Sales entry, Prep suggestion, Purchase list, Expiry alerts, End-of-day check, Waste log |
+| 🎁 **Donor (Connector)** | Post food form, Event donation, My donations, Impact report |
+| 🏠 **Receiver (NGO, shelter, orphanage)** | Dashboard, Nearby food list, Claim page, My claims, Capacity settings |
+| 🚴 **Volunteer** | Dashboard, My pickup tasks, Pickup and delivery confirmation |
+| 🛡️ **Admin** | Dashboard, Approve users, Users list, Food category and time limit settings, Complaints, Reports |
+| 🌐 **Common** | Donation status, Feedback and rating, Help and contact |
 
 ## 🏗️ System Architecture
 
-```text
+```
 Client layer:  React web app (mobile-first) | Admin area
                           |  HTTPS (REST APIs, JSON)
                        Nginx (reverse proxy)
                           |
               Application server (FastAPI)
    Auth | MealMind (Inventory, Planner) | Connector (Donation, Matching, Impact) | ML module
-        |                               |
-   PostgreSQL (+ PostGIS)           Redis (cache + queue)
-                                        |
-                         Celery workers + Celery beat
-                    (matching waves, expiry timers, alerts)
-                                        |
+        |                      |
+   PostgreSQL (+ PostGIS)   Redis (cache + queue)
+                               |
+                     Celery workers + Celery beat
+              (matching waves, expiry timers, alerts)
+                          |
    External: OpenStreetMap, Email (SMTP), File storage (S3 / Cloudinary)
    Phase 2:  SMS (Twilio), Push (Firebase)
 ```
@@ -242,12 +243,12 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Area | Example endpoints |
 |---|---|
-| **Auth** | `POST /auth/register`, `/auth/verify-otp`, `/auth/login`, `/auth/forgot-password` |
-| **Admin** | `GET /admin/pending`, `POST /admin/approve/{id}`, `/admin/reject/{id}` |
-| **MealMind** | `GET/POST /inventory`, `GET /inventory/expiring`, `GET/POST /menu`, `POST /sales`, `GET /prep-suggestion`, `GET /purchase-list`, `POST /end-of-day` |
-| **Connector** | `POST /donations`, `GET /donations/nearby`, `POST /donations/{id}/claim`, `POST /donations/{id}/cancel` |
-| **Pickups** | `GET /pickups/mine`, `POST /pickups/{id}/pickup`, `/deliver`, `/confirm` |
-| **Impact and other** | `GET /impact/me`, `GET /impact/platform`, `POST /ratings`, `POST /complaints`, `GET /notifications` |
+| Auth | `POST /auth/register`, `/auth/verify-otp`, `/auth/login`, `/auth/forgot-password` |
+| Admin | `GET /admin/pending`, `POST /admin/approve/{id}`, `/admin/reject/{id}` |
+| MealMind | `GET/POST /inventory`, `GET /inventory/expiring`, `GET/POST /menu`, `POST /sales`, `GET /prep-suggestion`, `GET /purchase-list`, `POST /end-of-day` |
+| Connector | `POST /donations`, `GET /donations/nearby`, `POST /donations/{id}/claim`, `POST /donations/{id}/cancel` |
+| Pickups | `GET /pickups/mine`, `POST /pickups/{id}/pickup`, `/deliver`, `/confirm` |
+| Impact and other | `GET /impact/me`, `GET /impact/platform`, `POST /ratings`, `POST /complaints`, `GET /notifications` |
 
 ## 🗄️ Database Design
 
@@ -255,10 +256,10 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Module | Tables |
 |---|---|
-| **👤 Users** | `users`, `user_roles`, `organizations`, `volunteer_profiles`, `documents`, `otp_codes` |
-| **🍳 MealMind** | `menu_items`, `ingredients`, `menu_item_ingredients`, `inventory_items`, `sales_history`, `prep_plans`, `purchase_lists`, `purchase_list_items`, `waste_logs` |
-| **🤝 Donation** | `donations`, `donation_items`, `events`, `claims`, `pickups`, `ratings` |
-| **⚡ System** | `notifications`, `device_tokens`, `complaints`, `impact_metrics`, `audit_logs`, `food_categories` |
+| 👤 Users | `users`, `user_roles`, `organizations`, `volunteer_profiles`, `documents`, `otp_codes` |
+| 🍳 MealMind | `menu_items`, `ingredients`, `menu_item_ingredients`, `inventory_items`, `sales_history`, `prep_plans`, `purchase_lists`, `purchase_list_items`, `waste_logs` |
+| 🤝 Donation | `donations`, `donation_items`, `events`, `claims`, `pickups`, `ratings` |
+| ⚡ System | `notifications`, `device_tokens`, `complaints`, `impact_metrics`, `audit_logs`, `food_categories` |
 
 **Key relationships**
 - One organization has many users, inventory items, menu items, and donations.
@@ -280,15 +281,15 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Column | Type |
 |---|---|
-| `id` | UUID (primary key) |
-| `name` | VARCHAR |
-| `email` | VARCHAR (unique) |
-| `phone` | VARCHAR (unique) |
-| `password_hash` | VARCHAR |
-| `is_verified` | BOOLEAN |
-| `status` | pending / active / rejected |
-| `consent_at` | TIMESTAMP |
-| `created_at` | TIMESTAMP |
+| id | UUID (primary key) |
+| name | VARCHAR |
+| email | VARCHAR (unique) |
+| phone | VARCHAR (unique) |
+| password_hash | VARCHAR |
+| is_verified | BOOLEAN |
+| status | pending / active / rejected |
+| consent_at | TIMESTAMP |
+| created_at | TIMESTAMP |
 
 </details>
 
@@ -297,13 +298,13 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Column | Type |
 |---|---|
-| `id` | UUID (primary key) |
-| `name` | VARCHAR |
-| `type` | restaurant / bar / dhaba / cafe / bakery / hotel / cloud_kitchen / stall / caterer / event_host / ngo / shelter / orphanage / community_kitchen |
-| `license_no` | VARCHAR |
-| `location` | GEOGRAPHY(Point) |
-| `area`, `pincode` | VARCHAR |
-| `status` | pending / active / rejected |
+| id | UUID (primary key) |
+| name | VARCHAR |
+| type | restaurant / bar / dhaba / cafe / bakery / hotel / cloud_kitchen / stall / caterer / event_host / ngo / shelter / orphanage / community_kitchen |
+| license_no | VARCHAR |
+| location | GEOGRAPHY(Point) |
+| area, pincode | VARCHAR |
+| status | pending / active / rejected |
 
 </details>
 
@@ -312,15 +313,15 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Column | Type |
 |---|---|
-| `id` | UUID (primary key) |
-| `donor_org_id` | UUID |
-| `event_id` | UUID (nullable) |
-| `source_inventory_item_id` | UUID (nullable) |
-| `food_type`, `is_veg` | VARCHAR, BOOLEAN |
-| `total_portions`, `remaining_portions` | INTEGER |
-| `cooked_at`, `safe_until`, `pickup_deadline` | TIMESTAMP |
-| `allow_split` | BOOLEAN |
-| `status` | posted / claimed / picked_up / completed / expired / cancelled |
+| id | UUID (primary key) |
+| donor_org_id | UUID |
+| event_id | UUID (nullable) |
+| source_inventory_item_id | UUID (nullable) |
+| food_type, is_veg | VARCHAR, BOOLEAN |
+| total_portions, remaining_portions | INTEGER |
+| cooked_at, safe_until, pickup_deadline | TIMESTAMP |
+| allow_split | BOOLEAN |
+| status | posted / claimed / picked_up / completed / expired / cancelled |
 
 </details>
 
@@ -328,32 +329,32 @@ The ML code lives as a module inside the FastAPI app. Split it into a separate s
 
 | Purpose | Tool |
 |---|---|
-| **🎨 Frontend** | React, Tailwind CSS |
-| **⚙️ Backend** | Python, FastAPI, SQLAlchemy, Alembic |
-| **🗄️ Database** | PostgreSQL + PostGIS, Redis |
-| **⏲️ Background jobs** | Celery, Celery beat |
-| **🗺️ Maps** | OpenStreetMap, Leaflet |
-| **🔔 Notifications** | SMTP and in-app (MVP); Firebase Cloud Messaging and Twilio (Phase 2) |
-| **🤖 ML (Phase 2)** | Pandas, scikit-learn |
-| **📊 Charts** | Plotly or Recharts |
-| **✏️ Design** | Figma |
-| **🧪 Testing** | Pytest, Postman, Locust |
-| **🚀 Deployment** | Docker, Nginx, AWS EC2 / Render |
-| **🔁 CI/CD** | GitHub Actions |
+| 🎨 Frontend | React, Tailwind CSS |
+| ⚙️ Backend | Python, FastAPI, SQLAlchemy, Alembic |
+| 🗄️ Database | PostgreSQL + PostGIS, Redis |
+| ⏲️ Background jobs | Celery, Celery beat |
+| 🗺️ Maps | OpenStreetMap, Leaflet |
+| 🔔 Notifications | SMTP and in-app (MVP); Firebase Cloud Messaging and Twilio (Phase 2) |
+| 🤖 ML (Phase 2) | Pandas, scikit-learn |
+| 📊 Charts | Plotly or Recharts |
+| ✏️ Design | Figma |
+| 🧪 Testing | Pytest, Postman, Locust |
+| 🚀 Deployment | Docker, Nginx, AWS EC2 / Render |
+| 🔁 CI/CD | GitHub Actions |
 
 ## 📁 Project Structure
 
-```text
+```
 foodloop/
 ├── backend/
 │   └── app/
-│       ├── auth/       # login, OTP, roles
-│       ├── mealmind/   # inventory, menu, planner, purchase list
-│       ├── connector/  # donations, matching, claims, pickups, impact
-│       └── ml/         # prep suggestion and surplus predictor (Phase 2)
-├── frontend/           # React app
-├── database/           # Schema, migrations, seed data
-├── docs/               # SRS, diagrams, user manual, screenshots
+│       ├── auth/            # login, OTP, roles
+│       ├── mealmind/        # inventory, menu, planner, purchase list
+│       ├── connector/       # donations, matching, claims, pickups, impact
+│       └── ml/              # prep suggestion and surplus predictor (Phase 2)
+├── frontend/         # React app
+├── database/         # Schema, migrations, seed data
+├── docs/             # SRS, diagrams, user manual, screenshots
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
@@ -430,31 +431,33 @@ Containers: `nginx`, `backend`, `celery-worker`, `celery-beat`, `postgres`, `red
 
 | Group | People | Responsibilities |
 |---|---|---|
-| **🧭 Project lead and Business Analyst** | 1 | Requirements, interviews, user stories, coordination, standups |
-| **🎨 UI/UX and Frontend** | 2 | Figma designs, React screens |
-| **⚙️ Backend and APIs** | 2 | FastAPI, auth, MealMind and Connector APIs |
-| **🗄️ Database and DevOps** | 1 | Schema, migrations, Docker, deployment, CI/CD |
-| **📍 Matching, Maps and Notifications** | 1 | Nearest-receiver logic, alerts, expiry timers |
-| **📊 Data and ML** | 1 | Sales and recipe data, prep suggestion, analytics |
-| **🧪 QA, Documentation and Presentation** | 2 | Test cases, bug tracking, docs, demo |
+| 🧭 Project lead and Business Analyst | 1 | Requirements, interviews, user stories, coordination, standups |
+| 🎨 UI/UX and Frontend | 2 | Figma designs, React screens |
+| ⚙️ Backend and APIs | 2 | FastAPI, auth, MealMind and Connector APIs |
+| 🗄️ Database and DevOps | 1 | Schema, migrations, Docker, deployment, CI/CD |
+| 📍 Matching, Maps and Notifications | 1 | Nearest-receiver logic, alerts, expiry timers |
+| 📊 Data and ML | 1 | Sales and recipe data, prep suggestion, analytics |
+| 🧪 QA, Documentation and Presentation | 2 | Test cases, bug tracking, docs, demo |
 
 ## 🗺️ Roadmap
 
 | Weeks | Goals |
 |---|---|
-| 1 | Requirement gathering (interview 3 restaurants or dhabas, 3 caterers or event hosts, 3 NGOs, 3 volunteers), scope, database design, wireframes, GitHub setup |
-| 2 | Auth, roles, admin approval, database setup, base APIs |
-| 3 | Connector: donation post, safety timer, claim, status flow, expiry job |
-| 4 | Connector: matching with PostGIS, notifications, event donations and split claims |
-| 5 | MealMind: kitchen inventory, expiry alerts, purchase list |
-| 6 | MealMind: sales entry, prep suggestion, end-of-day check, bridge to donation, impact dashboard |
-| 7 | Integration testing, security checks, trials with real restaurants, caterers, and NGOs |
-| 8 | Bug fixes, deployment, documentation, final demo |
+| **1** | Requirement gathering (interview 3 restaurants or dhabas, 3 caterers or event hosts, 3 NGOs, 3 volunteers), scope, database design, wireframes, GitHub setup |
+| **2** | Auth, roles, admin approval, database setup, base APIs |
+| **3** | Connector: donation post, safety timer, claim, status flow, expiry job |
+| **4** | Connector: matching with PostGIS, notifications, event donations and split claims |
+| **5** | MealMind: kitchen inventory, expiry alerts, purchase list |
+| **6** | MealMind: sales entry, prep suggestion, end-of-day check, bridge to donation, impact dashboard |
+| **7** | Integration testing, security checks, trials with real restaurants, caterers, and NGOs |
+| **8** | Bug fixes, deployment, documentation, final demo |
 
 ### 🎯 MVP (minimum to ship)
+
 Role-based login with admin approval → post donation with safety check → matching and alert → claim (full or part) → status tracking and auto-expiry → kitchen inventory with expiry alert and a "donate" button → end-of-day check → basic impact dashboard.
 
 ### 🔭 Phase 2
+
 SMS and push notifications, ML demand forecasting and surplus prediction, caterer event planner, nutrition summary, PWA, volunteer route optimization.
 
 ## 🧪 Testing
@@ -476,16 +479,17 @@ pytest
 
 | ⚠️ Risk | ✅ Mitigation |
 |---|---|
-| **Food safety and liability** | Safety timers, untouched-food rule, verified users only, clear terms, disclaimers |
-| **Empty platform at launch** | Onboard 3 to 5 real restaurants, 1 caterer, and 3 NGOs, and seed test data |
-| **Large event pickups fail** | Split claims, multiple volunteers, alert many receivers at once |
-| **Kitchens skip daily data entry** | Keep entry to a few taps and tie the end-of-day check to one-tap donation |
-| **Scope too big** | Build the core first, treat ML as Phase 2 |
-| **Team integration issues** | Agree on API contracts early, weekly integration demos |
-| **Address privacy** | Show approximate location until a claim is confirmed |
-| **Fake NGOs or donors** | Document upload, admin approval, ratings, complaints, audit logs |
+| Food safety and liability | Safety timers, untouched-food rule, verified users only, clear terms, disclaimers |
+| Empty platform at launch | Onboard 3 to 5 real restaurants, 1 caterer, and 3 NGOs, and seed test data |
+| Large event pickups fail | Split claims, multiple volunteers, alert many receivers at once |
+| Kitchens skip daily data entry | Keep entry to a few taps and tie the end-of-day check to one-tap donation |
+| Scope too big | Build the core first, treat ML as Phase 2 |
+| Team integration issues | Agree on API contracts early, weekly integration demos |
+| Address privacy | Show approximate location until a claim is confirmed |
+| Fake NGOs or donors | Document upload, admin approval, ratings, complaints, audit logs |
 
 ### 🔏 Privacy and legal
+
 - Collect consent at registration (stored in `consent_at`) in line with India's DPDP Act 2023, store only needed data, and let users request deletion.
 - Follow FSSAI guidelines on food recovery and distribution. Confirm current rules with a legal advisor or an NGO partner before launch.
 - Publish clear Terms of Use that state donor responsibility.
@@ -506,10 +510,12 @@ Each group works in its own folder and branch to avoid conflicts.
 
 MIT License. See `LICENSE` for details.
 
+---
+
 <div align="center">
 
-🌿 **Cook the right amount. If extra remains, share it.**
+**🌿 Cook the right amount. If extra remains, share it.**
 
-Built so that good food feeds people, not landfills.
+*Built so that good food feeds people, not landfills.*
 
 </div>
