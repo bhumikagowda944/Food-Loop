@@ -4,7 +4,7 @@
 
 FoodLoop is a full-stack web platform designed to reduce food waste across the food service lifecycle—from kitchen planning to surplus redistribution. It combines two integrated modules:
 
-- **MealMind** — Kitchen inventory, demand-based prep planning, purchase list generation, and expiry tracking to prevent waste before it occurs.
+- **MealMind** — Kitchen inventory, demand-based prep planning, purchase list generation, expiry tracking, and a waste log to prevent waste before it occurs.
 - **Surplus Food Connector** — Real-time surplus food listing, proximity-based NGO matching, claim coordination, and delivery tracking for restaurants, bars, dhabas, cafes, bakeries, hotels, cloud kitchens, caterers, and event hosts.
 
 ---
@@ -50,8 +50,10 @@ FoodLoop unifies waste prevention and food recovery within a single platform:
 
 | Module | Purpose |
 |---|---|
-| **MealMind** | Kitchen inventory, prep quantity recommendations, purchase lists, and expiry alerts to prevent waste *before* it happens. |
-| **Surplus Food Connector** | Donation and logistics workflow to rescue surplus food *after* it is prepared or nearing expiry. |
+| **MealMind** | Kitchen inventory, prep quantity recommendations, purchase lists, expiry alerts, and a waste log to prevent waste before it happens. |
+| **Surplus Food Connector** | Donation and logistics workflow to rescue surplus food after it is prepared or nearing expiry. |
+
+**MealMind in one line:** know what you have, know what you'll sell, cook and buy only that, and donate whatever is left.
 
 > [!TIP]
 > **The bridge:** When an ingredient approaches expiry or prepared food remains at closing time, FoodLoop prompts **"Use it or donate it."** One tap converts the surplus item directly into a donation listing.
@@ -107,11 +109,60 @@ flowchart TD
     D --> E["Expiring inventory:<br/>Use it or donate it"]
     E --> F["End-of-day check:<br/>Remaining food?"]
     F -->|"One tap"| G[Create donation listing]
+    F -->|"Not usable"| H[Record in waste log]
 ```
+
+### MealMind Daily Cycle
+
+```
+Morning
+  Check expiring items -> use them first, or donate
+  Open prep suggestion -> see how much to cook
+  Check purchase list  -> buy only what is missing
+
+During the day
+  Kitchen cooks and sells
+
+Closing time
+  Enter sales for each dish
+  End-of-day check -> leftover food?
+     |
+     |-- Safe and untouched -> one tap -> donation listing
+     '-- Not usable -> record in the waste log
+
+Over time
+  Sales history grows -> prep suggestions become more accurate
+  Waste log shows what to cook less of
+```
+
+### MealMind Functionalities
+
+| # | Functionality | How it works |
+|---|---|---|
+| 1 | **Menu and recipe setup** | The business adds its dishes (e.g., "Dal Rice plate") and, for each dish, lists the ingredients and quantity used per portion (e.g., 80 g dal, 100 g rice). This mapping drives everything else in MealMind. |
+| 2 | **Kitchen inventory** | Each ingredient in stock is recorded with quantity, unit, purchase date, and expiry date. Stock decreases as ingredients are used and increases when new items are bought. An "expiring soon" list (e.g., items expiring in 2 days) is always visible. |
+| 3 | **Daily sales logging** | At the end of each day or shift, the owner enters the portions sold per dish. This builds the sales history used by the planner. |
+| 4 | **Prep quantity suggestion** | Before the day starts, the app suggests how many portions of each dish to prepare. **MVP:** average of the same weekday over recent weeks (e.g., last 4 Mondays sold 40, 45, 38, and 42 plates, so the suggestion is about 41). **Phase 2:** ML forecast that also considers festivals, weather, and holidays. |
+| 5 | **Automatic purchase list** | Using the prep suggestion and the ingredient mapping, the app computes the ingredients needed. Formula: `purchase list = ingredients required - ingredients already in stock`. The result is a ready shopping list so the kitchen does not over-buy. |
+| 6 | **Expiry alerts and "Use it or donate it"** | When an ingredient nears expiry, the owner is alerted and can either use it in the next day's prep or donate it with one tap. The donation is created automatically with the item's details pre-filled. |
+| 7 | **End-of-day check** | At closing, the app asks "How much food is left?" Untouched, safely stored food converts to a donation listing in one tap and enters the Surplus Food Connector for matching with nearby NGOs. |
+| 8 | **Food waste log** | Anything discarded is recorded with item, quantity, and reason (`expired`, `over-cooked`, `spilled`, `returned`). Over time this shows where the kitchen wastes the most. |
+
+*Phase 2 additions:* caterer event planner (enter guest count, ingredient quantities scale automatically), nutrition summary for dishes, and ML demand forecasting to replace simple averages.
+
+### How MealMind Connects to the Donation Side
+
+MealMind prevents waste and the Connector rescues what still remains. The link is the field `donations.source_inventory_item_id`.
+
+| Trigger in MealMind | What happens |
+|---|---|
+| **Ingredient nearing expiry** | "Use it or donate it" prompt, then a donation if chosen |
+| **Leftover food at closing** | End-of-day check, then a donation listing |
 
 ### Example Scenarios
 
-- **Daily food business:** A dhaba has 30 plates of dal and rice remaining at 10:30 PM. The owner posts the listing, a verified community kitchen 2 km away receives an alert and claims it, a volunteer completes pickup, and the dhaba's impact dashboard records 30 meals saved.
+- **Daily food business (with MealMind):** A dhaba sells about 40 plates of dal-rice on Mondays. The app suggests preparing 41 plates, calculates the dal and rice needed, subtracts what is already in stock, and produces a shopping list. At 10:30 PM, 8 plates are left untouched. The owner taps "Donate", and the Connector alerts nearby kitchens.
+- **Daily food business (surplus):** A dhaba has 30 plates of dal and rice remaining at 10:30 PM. The owner posts the listing, a verified community kitchen 2 km away receives an alert and claims it, a volunteer completes pickup, and the dhaba's impact dashboard records 30 meals saved.
 - **Large event:** A caterer posts 150 untouched plates ahead of a wedding's conclusion. Verified receivers within 10 km are alerted simultaneously; three NGOs claim 50 plates each, and volunteers coordinate pickup from the venue.
 
 ### Business Rules
@@ -125,6 +176,8 @@ flowchart TD
 | **Claims** | Listings track total and remaining portions. Donors can enable split claims (enabled by default for events). Database row locks prevent double-claiming the same portions. |
 | **Privacy** | Receivers see only an approximate area until a claim is confirmed. |
 | **Prep suggestion** | MVP uses rolling weekday sales averages from recent weeks; Phase 2 introduces ML forecasting factoring in festivals, weather, and holidays. |
+| **Purchase list** | Required ingredients (from prep suggestion and recipe mapping) minus current stock; never negative. |
+| **Waste logging** | Every discarded item is recorded with quantity and a reason: `expired`, `over-cooked`, `spilled`, or `returned`. |
 
 ## Users and Roles
 
@@ -152,15 +205,17 @@ flowchart TD
 - Admin verification workflow for donors, receivers, and volunteers
 
 **MealMind**
-- Menu and recipe configuration with per-dish ingredient mapping
-- Kitchen inventory tracking with expiry dates and alerts
+- Menu and recipe configuration with per-dish ingredient mapping (quantity per portion)
+- Kitchen inventory tracking with quantity, unit, purchase date, and expiry date
+- "Expiring soon" list and expiry alerts
 - Daily sales logging and history
-- Historical demand-based prep quantity suggestions
+- Prep quantity suggestions from same-weekday averages over recent weeks
 - Automated purchase list generation (required minus in-stock)
+- "Use it or donate it" expiry recommendations with one-tap donation
 - End-of-day leftover check with one-tap donation conversion
-- "Use it or donate it" expiry recommendations
-- Food waste log
-- *Phase 2:* Caterer event planner (ingredient scaling by guest count) and nutrition summary
+- Food waste log (item, quantity, reason: `expired`, `over-cooked`, `spilled`, `returned`)
+- Minimal-tap data entry to keep daily logging easy
+- *Phase 2:* ML demand forecasting (festivals, weather, holidays), caterer event planner (ingredient scaling by guest count), and nutrition summary
 
 </td>
 <td width="50%" valign="top">
@@ -244,6 +299,18 @@ The ML forecasting module is packaged within the FastAPI application and can be 
 | **Pickups** | `GET /pickups/mine`, `POST /pickups/{id}/pickup`, `/deliver`, `/confirm` |
 | **Impact & System** | `GET /impact/me`, `GET /impact/platform`, `POST /ratings`, `POST /complaints`, `GET /notifications` |
 
+### MealMind Endpoints in Detail
+
+| Endpoint | Purpose |
+|---|---|
+| `GET/POST /inventory` | View or add stock |
+| `GET /inventory/expiring` | Items close to expiry |
+| `GET/POST /menu` | View or add dishes |
+| `POST /sales` | Log daily sales |
+| `GET /prep-suggestion` | Get today's prep quantities |
+| `GET /purchase-list` | Get the shopping list |
+| `POST /end-of-day` | Submit leftovers and create donations |
+
 ## Database Design
 
 **Engine:** PostgreSQL with the PostGIS extension for geospatial queries (e.g., locating verified receivers within 3 km, 5 km, and 10 km).
@@ -255,11 +322,25 @@ The ML forecasting module is packaged within the FastAPI application and can be 
 | **Donation** | `donations`, `donation_items`, `events`, `claims`, `pickups`, `ratings` |
 | **System** | `notifications`, `device_tokens`, `complaints`, `impact_metrics`, `audit_logs`, `food_categories` |
 
+### MealMind Data Usage
+
+| Table | Stores |
+|---|---|
+| `menu_items` | Dishes |
+| `ingredients` | Master ingredient list |
+| `menu_item_ingredients` | Which ingredients a dish uses, and how much per portion |
+| `inventory_items` | Current stock with quantity, unit, purchase date, and expiry date |
+| `sales_history` | Portions sold per dish per day |
+| `prep_plans` | Daily prep suggestions |
+| `purchase_lists`, `purchase_list_items` | Generated shopping lists |
+| `waste_logs` | What was thrown away, quantity, and why |
+
 **Key Relationships**
 - One organization owns multiple users, inventory items, menu items, and donations.
 - One donation contains multiple donation items and supports multiple claims (for split portions), with each claim generating a pickup record.
 - Expiring inventory items or end-of-day leftovers link directly to donations via `donations.source_inventory_item_id`.
 - Event donations reference an `events` record storing event type, guest count, and scheduled end time.
+- A menu item maps to many ingredients through `menu_item_ingredients`, which drives prep plans and purchase lists.
 
 **Design Choices**
 - UUID primary and foreign keys for referential integrity
@@ -343,7 +424,7 @@ Food-Loop/
 ├── backend/
 │   └── app/
 │       ├── auth/            # Authentication, OTP, role management
-│       ├── mealmind/        # Inventory, menu, prep planner, purchase lists
+│       ├── mealmind/        # Inventory, menu, prep planner, purchase lists, waste log
 │       ├── connector/       # Donations, matching, claims, pickups, impact
 │       └── ml/              # Demand & surplus prediction (Phase 2)
 ├── frontend/                # React client application
@@ -450,25 +531,25 @@ Services started: `nginx`, `backend`, `celery-worker`, `celery-beat`, `postgres`
 | **2** | Authentication, role-based access, admin approval workflow, database migrations, core APIs |
 | **3** | Connector: donation posting, safety window validation, claim flow, expiry background jobs |
 | **4** | Connector: PostGIS radius matching, notifications, event mode and split claims |
-| **5** | MealMind: kitchen inventory, expiry alerts, automated purchase lists |
-| **6** | MealMind: sales logging, prep recommendations, end-of-day check, donation bridge, impact dashboard |
+| **5** | MealMind: menu and recipe setup, kitchen inventory, expiry alerts, automated purchase lists |
+| **6** | MealMind: sales logging, prep recommendations, end-of-day check, waste log, donation bridge, impact dashboard |
 | **7** | Integration testing, security audit, pilot trials with partner kitchens and NGOs |
 | **8** | Defect resolution, production deployment, documentation, final presentation |
 
 ### MVP Scope
 
-Role-based registration with admin verification -> donation posting with safety checks -> proximity matching and alerts -> full/partial claims -> pickup tracking and auto-expiry -> kitchen inventory with expiry alerts and one-tap donation -> end-of-day check -> core impact dashboard.
+Role-based registration with admin verification -> donation posting with safety checks -> proximity matching and alerts -> full/partial claims -> pickup tracking and auto-expiry -> menu and recipe setup, kitchen inventory with expiry alerts and one-tap donation -> sales logging and weekday-average prep suggestions -> automated purchase list -> end-of-day check -> waste log -> core impact dashboard.
 
 ### Phase 2
 
-SMS and push notifications, ML-driven demand and surplus forecasting, caterer event scaling planner, nutritional breakdown, Progressive Web App (PWA) support, and volunteer route optimization.
+SMS and push notifications, ML-driven demand and surplus forecasting (festivals, weather, holidays), caterer event scaling planner (guest-count ingredient scaling), nutritional breakdown, Progressive Web App (PWA) support, and volunteer route optimization.
 
 ## Testing
 
-- **Unit tests:** Safety window validation, matching radius expansion, partial claim math, purchase list calculation, prep recommendations
+- **Unit tests:** Safety window validation, matching radius expansion, partial claim math, purchase list calculation (required minus in-stock), prep recommendations (same-weekday averages), expiry list logic
 - **API tests:** Automated Pytest suites and Postman collections
 - **Concurrency tests:** Race-condition verification when multiple receivers claim final portions simultaneously
-- **Integration tests:** End-to-end flows from end-of-day inventory checks through donation completion and auto-expiry
+- **Integration tests:** End-to-end flows from end-of-day inventory checks through donation completion and auto-expiry; waste log entries for unusable leftovers
 - **Usability testing:** Moderated walkthroughs with 5 representative users per role
 - **Security tests:** Authentication enforcement, role isolation, SQL injection checks, OTP rate limiting
 - **Load tests:** 100 concurrent simulated users via Locust
@@ -485,7 +566,7 @@ pytest
 | **Food safety and liability** | Strict cooked-time thresholds, untouched-food policy, verified organizations only, explicit terms and disclaimers |
 | **Cold-start supply/demand** | Pre-onboard 3–5 restaurants, 1 caterer, and 3 NGOs alongside realistic seed data |
 | **Large event pickup bottlenecks** | Split-claim support, multi-volunteer assignment, immediate 10 km broadcast |
-| **Low daily kitchen logging** | Minimal-tap entry flows tied directly to one-tap end-of-day surplus posting |
+| **Low daily kitchen logging** | MealMind only works if owners log sales and stock. Keep entry to a few taps and tie the end-of-day check straight to one-tap donation. |
 | **Scope creep** | Deliver core MVP workflows first; defer ML forecasting and secondary channels to Phase 2 |
 | **Integration conflicts** | Lock API contracts early and run weekly integration demos |
 | **Address privacy** | Mask exact donor street addresses until a claim is confirmed |
