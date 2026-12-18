@@ -1,5 +1,5 @@
  FoodLoop
-1.  Introduction
+1.  Introduction:
    FoodLoop is a web-based food donation and management platform developed as a team project to reduce food wastage and support people in need.
 Every day, restaurants, hotels, supermarkets and households waste large amounts of food, while many people struggle to access sufficient meals.
 FoodLoop aims to bridge this gap by connecting food donors, NGOs and food receivers through a centralized digital platform.
