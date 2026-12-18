@@ -149,11 +149,3 @@ _Add your own screenshots here: home page, dashboard, meal planner, listings pag
 - [ ] Mobile app
 
 ---
-
-## 🙋 About Me
-
-**Your Name**
-Python Full Stack Development Course
-
-📧 your-email@example.com
-🔗 GitHub: [@your-username](https://github.com/your-username)
