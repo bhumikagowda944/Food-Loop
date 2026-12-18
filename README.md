@@ -361,11 +361,11 @@ Key settings: `SECRET_KEY`, `DEBUG`, `DATABASE_URL`, `REDIS_URL`, email and SMS 
 
 ## Future Ideas
 
-- Mobile app or fully offline-capable PWA
-- Cold-chain check: donor adds a temperature photo for high-risk food
-- Route batching so one volunteer picks up several nearby donations
-- Integration with food delivery riders for last-mile help
-- Public map of rescued meals for community awareness
+- Mobile app or fully offline-capable PWA.
+- Cold-chain check: donor adds a temperature photo for high-risk food.
+- Route batching so one volunteer picks up several nearby donations.
+- Integration with food delivery riders for last-mile help.
+- Public map of rescued meals for community awareness.
 
 ---
 
