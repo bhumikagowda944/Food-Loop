@@ -1,14 +1,9 @@
-
-1. 🌍 FoodLoop Introduction
-
-FoodLoop is a web-based food donation and management platform developed as a team project to reduce food wastage and support people in need.
-
+ FoodLoop
+1.  Introduction
+             FoodLoop is a web-based food donation and management platform developed as a team project to reduce food wastage and support people in need.
 Every day, restaurants, hotels, supermarkets and households waste large amounts of food, while many people struggle to access sufficient meals.
-
 FoodLoop aims to bridge this gap by connecting food donors, NGOs and food receivers through a centralized digital platform.
-
 Our platform helps users donate surplus food, discover available donations, schedule food pickups and manage donation activities efficiently.
-
 Our mission is to create a community where surplus food is shared instead of wasted.
 
 2. 📑 Table of Contents
@@ -41,7 +36,6 @@ Our mission is to create a community where surplus food is shared instead of was
 3. 🚨 Problem Statement
 
 Food wastage is a major social and environmental problem.
-
 - Restaurants and hotels throw away surplus food.
 - Supermarkets discard food nearing its expiry date.
 - NGOs struggle to find available food donations.
@@ -51,11 +45,9 @@ Food wastage is a major social and environmental problem.
 Problem: There is a need for a reliable platform that connects food donors with people and organizations that need food.
 
 4. 💡 Solution Overview
-
 FoodLoop provides a centralized platform to manage food donations and reduce food waste.
 
 Our solution allows:
-
 - Donors to register and upload available food details.
 - NGOs to discover and request food donations.
 - Receivers to find available food.
@@ -77,11 +69,9 @@ Our solution allows:
 10. Donation status is updated to completed.
 
 6. 🔐 Account Verification Flow
-
 Account verification helps maintain trust and security.
 
 Steps:
-
 1. User registers with basic details.
 2. User provides email and contact information.
 3. System sends an OTP or verification link.
@@ -90,18 +80,15 @@ Steps:
 6. Verified users can access their permitted features.
 
 Account statuses:
-
 - Pending
 - Verified
 - Rejected
 - Suspended
 
 7. 🍱 Donation Flow
-
 The donation process allows donors to share surplus food.
 
 Steps:
-
 1. Donor logs into FoodLoop.
 2. Selects Add Donation.
 3. Enters food name and description.
@@ -115,11 +102,9 @@ Steps:
 11. Pickup is completed.
 
 8. 📅 Planner Flow
-
 The planner module helps coordinate food collection.
 
 Steps:
-
 1. Receiver selects an available donation.
 2. Receiver checks the pickup location.
 3. Receiver chooses an available pickup time.
@@ -130,7 +115,6 @@ Steps:
 8. Planner updates the pickup status.
 
 Planner features:
-
 - Pickup scheduling.
 - Available time slots.
 - Pickup reminders.
@@ -138,11 +122,9 @@ Planner features:
 - Pickup status tracking.
 
 9. 📝 Example
-
 Example: Restaurant Food Donation
 
 A restaurant has 30 surplus food packets after lunch.
-
 1. Restaurant logs into FoodLoop.
 2. Adds 30 food packets as a donation.
 3. An NGO discovers the available donation.
@@ -155,7 +137,6 @@ A restaurant has 30 surplus food packets after lunch.
 Result: Surplus food is distributed instead of being wasted.
 
 10. 📋 Business Rules
-
 - Only registered users can access protected features.
 - Donors must provide accurate food information.
 - Food quantity must be greater than zero.
@@ -179,28 +160,24 @@ Planner| Coordinate pickup schedules
 12. ⭐ Features
 
 User Features
-
 - Registration and login.
 - Profile management.
 - Account verification.
 - Password management.
 
 Donor Features
-
 - Add food donations.
 - Upload food images.
 - Manage donation listings.
 - Approve or reject requests.
 
 Receiver Features
-
 - Browse available food.
 - Search donations.
 - Request food.
 - Track donation status.
 
 Planner Features
-
 - Schedule pickups.
 - Manage pickup dates.
 - View upcoming collections.
@@ -266,14 +243,12 @@ Reports| Display donation statistics
 FoodLoop follows a three-layer architecture.
 
 1. Presentation Layer
-
 - HTML
 - CSS
 - JavaScript
 - User interface
 
 2. Application Layer
-
 - Python
 - Flask
 - Business logic
@@ -281,7 +256,6 @@ FoodLoop follows a three-layer architecture.
 - Authentication
 
 3. Database Layer
-
 - MySQL
 - User information
 - Donation records
@@ -311,7 +285,6 @@ FoodLoop follows a three-layer architecture.
 16. 🔌 API Overview
 
 The backend can provide REST APIs for different operations.
-
 Method| Endpoint| Purpose
 POST| /api/register| Register user
 POST| /api/login| User login
@@ -329,11 +302,9 @@ GET| /api/admin/reports| View reports
 These are proposed API endpoints for development.
 
 17. 🗄️ Database Design
-
 The application can use the following database tables.
 
 Users Table
-
 - user_id
 - name
 - email
@@ -430,47 +401,35 @@ FoodLoop/
 Follow these steps to run FoodLoop locally.
 
 Step 1: Clone the repository
-
 git clone YOUR_GITHUB_REPOSITORY_URL
 
 Step 2: Open the project
-
 cd FoodLoop
 
 Step 3: Create a virtual environment
-
 python -m venv venv
 
 Step 4: Activate the environment
-
 Windows:
-
 venv\Scripts\activate
 
 Step 5: Install dependencies
-
 pip install -r requirements.txt
 
 Step 6: Configure environment variables
-
 Create a ".env" file using ".env.example" as a template.
 
 Step 7: Set up the database
-
 Create the MySQL database and import the provided SQL file.
 
 Step 8: Run the application
-
 python backend/app.py
 
 Step 9: Open the application
-
 Visit the local URL displayed in your terminal, usually:
-
 http://127.0.0.1:5000
 
 21. 🔑 Environment Variables
-
 The application can use the following environment variables.
 
 SECRET_KEY=your_secret_key
@@ -498,48 +457,40 @@ Team members can share responsibilities depending on team size.
 23. 🗺️ Roadmap
 
 Phase 1 – Planning
-
 - Identify the problem.
 - Finalize project requirements.
 - Design the system architecture.
 
 Phase 2 – UI Development
-
 - Design homepage.
 - Create login and registration pages.
 - Build dashboards.
 
 Phase 3 – Backend Development
-
 - Develop authentication.
 - Implement donation management.
 - Develop pickup scheduling.
 
 Phase 4 – Database Integration
-
 - Create database tables.
 - Connect backend with MySQL.
 - Test database operations.
 
 Phase 5 – Testing
-
 - Test user registration.
 - Test donation requests.
 - Test pickup scheduling.
 - Fix errors and bugs.
 
 Phase 6 – Deployment
-
 - Deploy the application.
 - Update documentation.
 - Present the final project.
 
 24. ⚠️ Risks and Safety
-
 FoodLoop focuses on responsible food donation.
 
 Important safety considerations:
-
 - Only suitable and safe food should be donated.
 - Expired food must not be distributed.
 - Food preparation and storage information should be provided.
@@ -550,11 +501,9 @@ Important safety considerations:
 - Suspicious donations should be reported and reviewed.
 
 25. 🤝 Contribution
-
 FoodLoop is a collaborative team project.
 
 Team members can contribute by:
-
 1. Forking the repository.
 2. Creating a new branch.
 3. Developing assigned features.
@@ -564,7 +513,6 @@ Team members can contribute by:
 7. Reviewing and merging approved changes.
 
 Example:
-
 git checkout -b feature/donation-module
 git add .
 git commit -m "Added donation module"
