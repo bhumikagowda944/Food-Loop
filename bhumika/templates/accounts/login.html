@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FoodLoop</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <div class="login-box">
+    <h1>FoodLoop</h1>
+    <p class="subtitle">Login to your account</p>
+
+    {% for message in messages %}
+      <p class="msg msg-{{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+      <div class="error-box">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:login' %}" id="login-form" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="form-group">
+        <label for="id_username">Email</label>
+        <input type="email" name="username" id="id_username" placeholder="Enter your email"
+               value="{{ form.username.value|default:'' }}" autofocus required>
+        <span class="error-text" id="email-error">{{ form.username.errors.0 }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" placeholder="Enter your password" required>
+        <span class="error-text" id="password-error">{{ form.password.errors.0 }}</span>
+        <label class="inline"><input type="checkbox" id="show-password"> Show password</label>
+      </div>
+
+      <div class="options">
+        <label class="inline"><input type="checkbox" name="remember_me"> Remember me</label>
+        <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+      </div>
+
+      <button type="submit" id="login-btn">Login</button>
+    </form>
+
+    <p class="bottom-text">Don't have an account? <a href="{% url 'accounts:register' %}">Register</a></p>
+  </div>
+
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

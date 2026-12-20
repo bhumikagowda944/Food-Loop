@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} - FoodLoop</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">FoodLoop</span>
+    <div class="user-info">
+      <span>{{ user.first_name }} ({{ user.get_role_display }})</span>
+      <a href="{% url 'accounts:password_change' %}">Change password</a>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="content">
+    {% for message in messages %}<p class="msg">{{ message }}</p>{% endfor %}
+
+    <h1>{{ title }}</h1>
+    <p>{{ text }}</p>
+
+    {% if user.role == "NGO" or user.role == "COLLECTOR" %}
+      {% if not user.is_verified %}
+        <p class="warning">Your organization is not verified yet. Some features will work after the admin verifies you.</p>
+      {% endif %}
+    {% endif %}
+
+    {% if counts %}
+      <h2>Users by role</h2>
+      <ul>
+        {% for role, total in counts.items %}<li>{{ role }}: {{ total }}</li>{% endfor %}
+      </ul>
+      <h2>Waiting for verification</h2>
+      {% for person in pending %}
+        <p>{{ person.email }} - {{ person.get_role_display }} - {{ person.organization_name }}</p>
+      {% empty %}
+        <p>No one is waiting.</p>
+      {% endfor %}
+    {% endif %}
+  </main>
+</body>
+</html>
