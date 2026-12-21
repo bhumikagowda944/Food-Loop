@@ -1,0 +1,21 @@
+name,category,default_unit,shelf_life_days
+Rice,grain,g,180
+Wheat,grain,g,180
+Ragi,grain,g,180
+Jowar,grain,g,180
+Bajra,grain,g,180
+Toor Dal,pulse,g,180
+Moong Dal,pulse,g,180
+Urad Dal,pulse,g,180
+Chana Dal,pulse,g,180
+Masoor Dal,pulse,g,180
+Potato,vegetable,g,30
+Tomato,vegetable,g,7
+Onion,vegetable,g,30
+Carrot,vegetable,g,14
+Cabbage,vegetable,g,7
+Apple,fruit,pcs,14
+Banana,fruit,pcs,5
+Milk,dairy,ml,2
+Turmeric,spice,g,365
+Sunflower Oil,oil,ml,365
