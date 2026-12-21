@@ -1,0 +1,729 @@
+# 🔁 FoodLoop
+
+> **From your kitchen shelf to someone's plate, with a record of every step.**
+
+`Django` · `SQLite → PostgreSQL` · `Bootstrap` · `₹0 budget` · `Status: design complete, build in progress`
+
+FoodLoop is a web platform that helps households, food businesses, event hosts, NGOs and volunteers **use food first, share what they cannot use, and prove what happened to it**.
+
+> Features in this file are **planned** until they are ticked in the [Roadmap](#-17-roadmap).
+
+---
+
+## 📑 Contents
+
+1. [The Problem](#-1-the-problem)
+2. [The Three Loops](#-2-the-three-loops)
+3. [Follow the Food (Example)](#-3-follow-the-food-example)
+4. [Users, Roles and Permissions](#-4-users-roles-and-permissions)
+5. [Features by Phase](#-5-features-by-phase)
+6. [Modules (Django Apps)](#-6-modules-django-apps)
+7. [Architecture and Key Decisions](#-7-architecture-and-key-decisions)
+8. [Database Design](#-8-database-design)
+9. [Status Lifecycles](#-9-status-lifecycles)
+10. [Core Logic](#-10-core-logic)
+11. [Business Rules](#-11-business-rules)
+12. [Edge Cases and Error Handling](#-12-edge-cases-and-error-handling)
+13. [Pages](#-13-pages)
+14. [API Plan](#-14-api-plan-optional-rest-layer)
+15. [Security, Privacy and Food Safety](#-15-security-privacy-and-food-safety)
+16. [Setup and Usage](#-16-setup-and-usage)
+17. [Roadmap](#-17-roadmap)
+18. [Testing](#-18-testing)
+19. [Success Metrics, Risks and Future Ideas](#-19-success-metrics-risks-and-future-ideas)
+20. [Team, Contributing and License](#-20-team-contributing-and-license)
+
+---
+
+## 🎯 1. The Problem
+
+| Where | What goes wrong | FoodLoop's answer |
+|---|---|---|
+| Homes | Food is forgotten and expires. People buy or cook too much. | Pantry, expiry alerts, meal planning |
+| Businesses | Unsold food has no quick outlet (restaurants, dhabas, bakeries, hotels, cafes, cloud kitchens) | Fast and recurring donation posts |
+| Events | Weddings and banquets leave large amounts of untouched food | Event mode with split claims |
+| NGOs and shelters | Supply is unpredictable and they cannot see nearby food | Matching, need board, capacity control |
+| Handover | "Collected" is assumed to mean "eaten" | Custody trail and distribution records |
+| Separate tools | Kitchen planning and donation do not talk to each other | One platform with a "Cook it or donate it" bridge |
+
+---
+
+## ♻️ 2. The Three Loops
+
+| Loop | For | What it does |
+|---|---|---|
+| **Home Loop** | Households | Pantry, expiry alerts, meal plan, grocery list |
+| **Business Loop** | Restaurants, caterers, bakeries, hotels | Kitchen stock, prep suggestions, quick donation of unsold food |
+| **Community Loop** | NGOs, shelters, volunteers | Match, request, pickup, distribute |
+
+```mermaid
+flowchart LR
+    subgraph Home
+        A[Pantry] --> B[Meal plan] --> C[Grocery list] --> A
+    end
+    subgraph Business
+        D[Kitchen stock and sales] --> E[Prep suggestion]
+        D --> F[Unsold food]
+    end
+    subgraph Community
+        G[Match] --> H[Request] --> I[Pickup] --> J[Distribute]
+    end
+    A -- cannot use in time --> K[Donation post]
+    F --> K
+    K --> G
+    L[NGO need board] --> G
+```
+
+**The bridge:** when an item is close to expiry or food is left at closing time, FoodLoop asks **"Cook it or donate it?"**. One tap turns the item into a draft donation.
+
+---
+
+## 📖 3. Follow the Food (Example)
+
+| Step | Event | What the system records |
+|---|---|---|
+| 1 | A bakery posts 30 packets | Donation is `AVAILABLE`. Safety deadline is set. |
+| 2 | Matching alerts suitable NGOs (nearest and best-scored first) | Notifications, ranked by score |
+| 3 | NGO A requests 20, NGO B requests 10 | Two requests |
+| 4 | Bakery approves both | Quantity reserved. Donation becomes `FULLY_ALLOCATED`. |
+| 5 | A volunteer collects NGO A's 20 | Pickup code checked, custody event saved |
+| 6 | NGO B cancels | 10 packets released and offered again |
+| 7 | NGO A receives 20: accepts 18, rejects 2 | Receipt confirmed, difference saved |
+| 8 | NGO A distributes 18 | Distribution record |
+| 9 | Dashboard updates | **18 meals rescued**, not 30 posted |
+
+---
+
+## 👥 4. Users, Roles and Permissions
+
+| Role | Who | Main jobs |
+|---|---|---|
+| **Household** | Home users | Pantry, meal plan, donate sealed or raw food |
+| **Business donor** | Restaurant, bar, dhaba, cafe, bakery, hotel, cloud kitchen, stall | Kitchen stock, prep plan, daily surplus posts |
+| **Event donor** | Wedding host, caterer, banquet hall | One-time, high-volume posts |
+| **NGO / Receiver** | NGO, shelter, orphanage, child-care home, community kitchen | Post needs, request food, confirm receipt, record distribution |
+| **Volunteer** | Individuals | Collect and deliver food |
+| **Admin** | Platform team | Verify accounts, set safety limits, handle complaints and incidents |
+
+| Action | Household | Business / Event | NGO | Volunteer | Admin |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Manage pantry and meal plan | ✅ | | | | |
+| Manage kitchen stock and prep plan | | ✅ | | | |
+| Post donation | ✅ | ✅ | | | |
+| Post a need, request food | | | ✅ | | |
+| Approve a request | ✅ own | ✅ own | | | |
+| Confirm handover | ✅ own | ✅ own | ✅ own | ✅ assigned | |
+| Record distribution | | | ✅ | | |
+| Verify accounts, resolve incidents, edit safety rules | | | | | ✅ |
+
+- One person can hold **several roles** (for example, household user and volunteer, or a hotel that is both a daily business and an event donor).
+- An organisation can have **many staff accounts**, each with a permission level.
+- **Businesses and NGOs** must upload documents and wait for admin approval.
+- **Households** verify their email only. By default they may donate **only sealed or raw food**.
+- **Account statuses:** `Pending`, `Verified`, `Rejected`, `Suspended`.
+- **Donor categories** matter for rules: household, business, event.
+
+---
+
+## 🧩 5. Features by Phase
+
+### Phase 1: MVP (must work)
+
+- Registration with **email OTP**, login, password reset, role-based access
+- Admin approval of businesses, NGOs and volunteers (document upload)
+- **Pantry:** items, quantity, unit, storage place, expiry date, low-stock alert, expiry alert ("use soon" list)
+- **Meal planner:** recipes, weekly plan (breakfast, lunch, dinner), grocery list = plan − pantry
+- **Donation post:** category (cooked, raw, packaged), veg / non-veg, allergens, quantity, prepared time, pickup deadline, photo, location
+- **Safety clock:** each food category has a safe time limit set by admin. The app counts it down.
+- **Matching:** filter, score, and notify in waves
+- **Requests:** full or partial quantity, donor approval, quantity reserved
+- **Pickup:** time slot, volunteer or NGO self-collect, single-use handover code
+- **Receipt and distribution:** NGO confirms what it received and what it distributed
+- **Cook it or donate it** bridge from pantry to donation
+- **Notifications:** in-app and email
+- **Impact counter:** meals rescued and kg rescued (distributed quantity only)
+- **Ratings** after completion, **complaints**, **audit log**
+- Cancellation, expiry and no-show handling
+
+### Phase 2: Smart
+
+- **Need Board:** NGOs post needs ("40 veg meals, tonight") and donors answer with "I can help"
+- **Kitchen intelligence for businesses:** daily sales log, prep suggestion from recent weekday averages, purchase list, **end-of-day leftover check** with one-tap donate, food waste log
+- **Leftover Rescue Recipes:** type 3 ingredients, get recipes
+- **Recurring donor schedule:** "every night at 9 PM, about 20 items" makes a **draft** for the donor to review
+- **Pickup calendar and reminders**
+- **QR code** handover confirmation (in addition to the code)
+- **Urgent need** flag on needs
+- **Map view** (Leaflet + OpenStreetMap)
+- **Reports:** CSV and PDF
+- **Capacity control** for NGOs
+
+### Phase 3: Community and scale
+
+- Impact certificate (monthly PDF) for donors
+- Streaks and badges
+- Neighbourhood leaderboard (**donors and volunteers only, never NGOs or recipients**)
+- **Festival and event mode** with extra rules and split claims on by default
+- **Emergency mode:** admin raises priority for relief kitchens
+- **Fallback outlet:** compost or animal-feed partners when food is no longer fit for people
+- Multi-language: English, Kannada, Hindi
+- Barcode or receipt scan for pantry
+- Caterer event planner (scale ingredients by guest count) and nutrition summary
+- SMS, push and WhatsApp alerts (these may cost money, so they come last)
+- Demand forecast (ML), route batching for volunteers, PWA or mobile app
+
+---
+
+## 🧱 6. Modules (Django Apps)
+
+| App | Responsibility |
+|---|---|
+| `accounts` | Users, roles, organisations, staff, email OTP, approval, account status |
+| `pantry` | Home and kitchen stock, expiry and low-stock alerts, consumption and waste ledger |
+| `planner` | Recipes, meal plans, leftover recipes, grocery list, business prep plan and sales log |
+| `donations` | Posts, photos, allergens, safety deadline, recurring drafts, event mode |
+| `needs` | NGO need board and "I can help" flow |
+| `matching` | Filtering, scoring, notification waves, radius widening, capacity |
+| `logistics` | Requests, approval, pickup slots, volunteers, codes, rescheduling |
+| `accountability` | Custody, distribution, incidents, safety hold, audit log |
+| `impact` | Metrics, badges, reports, PDF certificates |
+| `notifications` | In-app and email (later SMS, push, WhatsApp) |
+| `core` | Shared helpers, permissions, validators |
+
+> **Rule:** put business logic in `services.py` inside each app. Views stay thin. Status changes happen **only** through services, never by editing the admin panel.
+
+---
+
+## 🏗 7. Architecture and Key Decisions
+
+```mermaid
+flowchart TD
+    U[Browser: Django Templates, Bootstrap, JS] --> V[Views: validation and permissions]
+    V --> S[Services: business rules and transactions]
+    S --> DB[(SQLite for dev / PostgreSQL for production)]
+    S --> M[Media storage: local disk]
+    T[Scheduled management commands] --> S
+    U --> Map[Leaflet and OpenStreetMap - Phase 2]
+```
+
+| Decision | Why |
+|---|---|
+| **Django monolith** (not Flask or FastAPI) | Most of the team already uses Django. Built-in auth, admin and ORM save time. One app is easy to build and test. |
+| **SQLite for development, PostgreSQL for production** | Zero setup to start. PostgreSQL gives real row locks for safe claims. MySQL is dropped to keep one production database. |
+| **Latitude, longitude and Haversine distance first** | No special GIS install. PostGIS can be added later if needed. |
+| **Management commands + cron, not Celery and Redis** | No extra servers. Celery can be added later. |
+| **Email OTP only at first** | SMS and WhatsApp APIs cost money. |
+| **Django templates and Bootstrap** (no separate React app) | One codebase, fewer moving parts. A REST layer is optional later. |
+| **Logic in `services.py`** | Rules are testable and no screen can skip a step. |
+| **All times stored in UTC**, shown in `Asia/Kolkata` | Prevents time bugs. |
+
+---
+
+## 🗄 8. Database Design
+
+### Relationships
+
+```mermaid
+erDiagram
+    USER ||--o{ MEMBERSHIP : has
+    ORGANISATION ||--o{ MEMBERSHIP : includes
+    USER ||--o{ PANTRY_ITEM : owns
+    PANTRY_ITEM ||--o{ INVENTORY_TXN : logs
+    PANTRY_ITEM |o--o{ DONATION : becomes
+    USER ||--o{ DONATION : posts
+    ORGANISATION |o--o{ DONATION : donates
+    ORGANISATION ||--o{ NEED : publishes
+    NEED |o--o{ DONATION : answered_by
+    DONATION ||--o{ REQUEST : receives
+    ORGANISATION ||--o{ REQUEST : makes
+    REQUEST ||--o{ PICKUP : scheduled_as
+    REQUEST ||--o{ CUSTODY_EVENT : traced_by
+    REQUEST ||--o| DISTRIBUTION : ends_in
+    DONATION ||--o{ INCIDENT : may_have
+```
+
+### Tables
+
+| Group | Table | Main fields |
+|---|---|---|
+| Identity | `users` | name, email (unique), phone, password_hash, status, consent_at, is_active |
+| | `organisations` | name, type, address, lat, lng, verification_status, max_capacity, opens_at, closes_at, accepted_food_type |
+| | `memberships` | user, organisation, permission_role (unique per pair) |
+| | `volunteer_profiles` | user, area, availability |
+| | `documents` | organisation, file (private), review_status, reviewed_by |
+| | `otp_codes` | user, code_hash, expires_at, attempts |
+| Home and kitchen | `pantry_items` | user or organisation, name, category, quantity, unit, storage, purchase_date, expiry_date, low_stock_level |
+| | `inventory_transactions` | item, type (ADD, CONSUME, WASTE, DONATE, CORRECT), quantity, reason, created_at |
+| | `recipes`, `recipe_ingredients` | title, steps, diet_type / ingredient, quantity, unit |
+| | `meal_plans`, `meal_plan_items` | user, week_start / recipe, date, meal_type, servings |
+| | `grocery_lists`, `grocery_list_items` | user, created_at / name, quantity, unit, status |
+| | `menu_items`, `sales_history`, `prep_plans` | (business) dish, ingredients, daily sales, suggested prep quantity |
+| Food sharing | `food_safety_rules` | category, storage_condition, max_holding_minutes, household_allowed |
+| | `donations` | donor_user, donor_org?, pantry_item?, need?, title, category, food_type, allergens, quantity, unit, est_portions, prepared_at, use_by, address, lat, lng, allow_split, is_event, status |
+| | `events` | donation, event_type, guest_count, scheduled_end |
+| | `needs` | organisation, food_type, portions, needed_by, is_urgent, status (open, fulfilled, closed) |
+| | `requests` | donation, organisation, requested_qty, approved_qty, status, cancel_reason, cancelled_by |
+| | `pickups` | request, volunteer?, slot_start, slot_end, pickup_code_hash, delivery_code_hash, status |
+| | `recurring_schedules` | donor, weekday_mask, post_time, template_json, is_active |
+| Accountability | `custody_events` | request, from_user, to_user, quantity, event_type, created_at |
+| | `distribution_records` | request, received, accepted, rejected, distributed, discarded |
+| | `incident_reports` | donation, reported_by, type, description, evidence, status, admin_action |
+| Platform | `status_history` | entity_type, entity_id, old_status, new_status, actor, reason, created_at |
+| | `ratings` | request, from_user, stars, comment |
+| | `notifications` | user, message, is_read, created_at |
+| | `badges`, `user_badges` | code, title, rule / user, badge, earned_at |
+| | `complaints`, `audit_logs`, `impact_metrics` | reports, who did what, rescued totals |
+
+**Design choices**
+
+- UUID primary keys. Choice fields have allowed values only.
+- **Soft delete** with `is_active` so history is kept.
+- Indexes: `pantry_items(expiry_date)`, `donations(status, use_by)`, `requests(donation_id, status)`, `notifications(user_id, is_read)`.
+- Row locks (`select_for_update`) on donation approval.
+- Store **consent** time at registration. Support account deletion requests (India DPDP Act, 2023).
+
+---
+
+## 🔄 9. Status Lifecycles
+
+A donation can be split between NGOs, so **the donation and each request have separate statuses**.
+
+### Donation: is food still on offer?
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> AVAILABLE : publish
+    AVAILABLE --> FULLY_ALLOCATED : quantity used up
+    FULLY_ALLOCATED --> AVAILABLE : a request cancelled
+    AVAILABLE --> EXPIRED : deadline passed
+    AVAILABLE --> CANCELLED : donor withdraws
+    AVAILABLE --> SAFETY_HOLD : safety report
+    FULLY_ALLOCATED --> SAFETY_HOLD : safety report
+    FULLY_ALLOCATED --> CLOSED : all requests finished
+```
+
+### Request: where is this portion?
+
+```mermaid
+stateDiagram-v2
+    [*] --> REQUESTED
+    REQUESTED --> APPROVED
+    REQUESTED --> REJECTED
+    APPROVED --> SCHEDULED
+    SCHEDULED --> COLLECTED : pickup code
+    COLLECTED --> RECEIVED : NGO confirms quantity
+    RECEIVED --> COMPLETED : distribution recorded
+    APPROVED --> CANCELLED
+    SCHEDULED --> CANCELLED
+    SCHEDULED --> NO_SHOW
+    COLLECTED --> SAFETY_HOLD : damage or spoilage
+```
+
+Only these moves are allowed. Every change is saved in `status_history` with who, when and why.
+
+---
+
+## ⚙️ 10. Core Logic
+
+### Safe approval (no double booking)
+
+```python
+@transaction.atomic
+def approve_request(request_id, qty, actor):
+    req = FoodRequest.objects.get(id=request_id)
+    donation = Donation.objects.select_for_update().get(id=req.donation_id)
+    req.refresh_from_db()          # re-read after taking the lock
+
+    check_owner(actor, donation)
+    check_open(donation, req)      # status and deadline
+    if qty <= 0 or qty > min(req.requested_qty, donation.remaining_qty()):
+        raise ValidationError("Quantity not available")
+    check_capacity(req.organisation, donation, qty)
+
+    req.approve(qty, actor)        # also writes status history
+    donation.refresh_status()
+```
+
+`remaining = quantity − sum(approved_qty of requests that are not cancelled, rejected or no-show)`
+
+### Matching
+
+1. **Filter out** receivers that are unverified, suspended, closed, full, out of range, or do not accept this food type.
+2. **Score** the rest from 0 to 100 (each factor is 0 to 1):
+
+```text
+score = 40×distance + 20×need_match + 15×open_now + 15×trust + 10×response_speed
+```
+
+3. **Notify in waves and widen the area:**
+
+| Time since posting | Action |
+|---|---|
+| 0 min | Top 5 receivers within **3 km** |
+| 10 to 15 min, no claim | Next 5, radius **5 km** |
+| 20 min, no claim | Radius **10 km** and alert volunteers |
+| **Event donation** | Alert all verified receivers within **10 km at once** |
+
+New NGOs start with a neutral trust of 0.5. Waves and radius are settings, not hard-coded numbers.
+
+### Other calculations
+
+- **Safety deadline** = the earlier of the label expiry and `prepared_at + permitted holding time`.
+- **Available capacity** (NGO) = maximum − approved incoming − received but not yet distributed.
+- **Grocery list** = meal plan needs − usable pantry stock (expired items do not count).
+- **Prep suggestion** (business) = average sales of the same weekday over recent weeks, rounded up. If there is not enough history, say so and show no number.
+- **Impact** counts **distributed** quantity only.
+
+### Scheduled jobs (management commands, run by cron or Task Scheduler)
+
+| Command | Runs | Does |
+|---|---|---|
+| `expire_donations` | every 5 min | Marks overdue, unfinished offers as Expired |
+| `run_matching_waves` | every 5 min | Sends next wave, widens radius |
+| `expire_requests` | every 5 min | Releases unanswered or missed reservations |
+| `pantry_alerts` | daily 8 AM | Warns about items expiring in 2 days and low stock |
+| `recurring_drafts` | every 15 min | Creates drafts for the donor to review |
+| `stale_listing_reminders` | daily | Reminds donors to update old listings |
+| `certificates` | monthly | Generates impact PDFs |
+
+---
+
+## 📏 11. Business Rules
+
+**Food safety**
+1. Only **untouched food in clean, covered containers** may be donated. Food served on plates or from open guest buffet trays is **not allowed**.
+2. **Alcohol is never allowed.** Bars may donate food only.
+3. Expired or ineligible food cannot be listed, requested or handed over.
+4. The pickup deadline cannot be later than the safety deadline for that category.
+5. Households may donate only sealed or raw food unless an admin changes this.
+6. Food on **safety hold** is never offered again automatically.
+
+**Quantities**
+7. Quantity must be greater than zero. Portions are whole numbers.
+8. Allocated quantity never exceeds donation quantity. Pantry consumption and waste never exceed stock.
+9. Split claims are on by default for events and optional for daily posts.
+10. `accepted + rejected = received` and `distributed + discarded ≤ accepted`.
+
+**People and trust**
+11. Only active, admin-approved businesses and NGOs can take part as organisations.
+12. A receiver cannot request food outside its accepted food type.
+13. The exact address is shown only to approved participants. Before that, only an approximate area.
+14. Every handover code is single-use.
+15. Ratings are allowed only after completion. No self-rating.
+16. No-shows lower trust score. Repeated no-shows are flagged to admin.
+17. Admins can suspend accounts that break the rules.
+18. A completed or closed donation cannot be requested again.
+19. Every status change is recorded with who, when and why.
+
+---
+
+## 🚨 12. Edge Cases and Error Handling
+
+The app should **never crash or show a raw error**. Every case below needs a clear message, and each should have a test.
+
+### Invalid input
+
+| Case | What happens |
+|---|---|
+| Quantity is 0, negative, blank, or not a number | Rejected: "Enter a quantity greater than 0" |
+| Quantity is extremely large | Rejected above a configurable limit, with a message |
+| Expiry or best-before date is in the past | Rejected |
+| Prepared time is in the future | Rejected |
+| Pickup deadline is in the past, before prepared time, or after the safety deadline | Rejected, with the latest allowed time shown |
+| Cooked food without a prepared time | Rejected |
+| Alcohol, or food on plates or open trays | Rejected with the rule shown |
+| Wrong email or phone format, duplicate email | Field error. Do not reveal which emails exist on login or reset. |
+| Weak password | Rejected with tips |
+| Latitude or longitude is invalid, or the address cannot be found | Ask the user to drop a pin on the map or retype the address |
+| Upload has wrong type, is too large (default 5 MB), or is corrupt | Rejected. Allowed: JPG, PNG, and PDF for documents. |
+| Text contains HTML or script | Escaped, never run |
+| Rating outside 1 to 5 | Rejected |
+
+### Empty states (always show a helpful message and a next step)
+
+| Screen | Message idea |
+|---|---|
+| New pantry or no items | "Nothing here yet. Add your first item." |
+| No donations nearby | "No food nearby right now. We will alert you when something is posted." |
+| No receiver in range | Widen the radius. If still none, tell the donor, and offer the fallback outlet (Phase 3). |
+| No recipes match | Show closest matches or ask for more ingredients |
+| Not enough sales history | "We need a few more days of sales to suggest a quantity" |
+| No volunteers available | Let the NGO self-collect |
+| No notifications, no impact yet | Friendly empty message, never a blank page or a zero-division error |
+
+### Permissions
+
+| Case | What happens |
+|---|---|
+| Not logged in | Redirect to login, then back |
+| Wrong role for a page | 403 page with a link home |
+| Opening another user's item, request or document by ID | Blocked (object-level check) |
+| Pending, rejected or suspended account | Can log in and see status. Cannot post, claim or collect. |
+| Admin account without a donor role | Cannot post or use grocery pages |
+| Staff member removed from an organisation | Access ends at once |
+| Editing statuses in the admin panel | Not allowed to move stock. Use service actions only. |
+| Resubmitting after rejection | Allowed with new documents |
+
+### Timing and concurrency
+
+| Case | What happens |
+|---|---|
+| Two receivers claim the last portions at the same time | Row lock. The second is checked against what is left and told clearly. |
+| User double-clicks Submit | Only one record is created |
+| Deadline passes while a request is waiting | Request is released, donor and NGO are told |
+| Item expires while reserved | Donation moves to Expired and reservations are released |
+| Handover after the deadline | Blocked. Admin can review. |
+| Server was down when a job should have run | Jobs are safe to run again and catch up |
+| Time zones | Stored in UTC, shown in local time |
+
+### Accountability and failures
+
+| Failure | System response |
+|---|---|
+| Volunteer unavailable | Reassign, or let the NGO self-collect |
+| NGO cancels or does not show | Release quantity, recheck deadline, rematch, lower trust |
+| Donor withdraws | Cancel pickups and notify everyone |
+| **Cancelling a listing from pantry stock** | **Stock is returned** (handled in services) |
+| Wrong handover code | Count the attempt. Lock after 5 tries. A used code never works again. |
+| Quantity mismatch at receipt | Store both figures and flag for review |
+| Food damaged or suspected unsafe | Safety hold, evidence, admin review |
+| Email fails | In-app notification stays. Retry later. |
+| Photo upload fails | Post can continue without a photo if the category allows it |
+| OTP expired or too many wrong tries | Ask for a new OTP. Limit resends. |
+| User deletes account with active donations or requests | Block until finished, or cancel them first |
+| Pantry item deleted while linked to a donation | Blocked, or the donation is cancelled first |
+| Pantry item missing a unit or with a unit mismatch | Ask the user to fix before it is used in a plan |
+| Recurring draft not reviewed | Draft expires. **It is never published automatically.** |
+| Allergens in a recipe or donation | Shown clearly. Filter by the user's allergies. |
+| Map or tile service is down | Show a list view instead |
+| Database or unexpected error | Friendly error page, logged for the team |
+
+---
+
+## 🖥 13. Pages
+
+| Group | Pages |
+|---|---|
+| Everyone | Home, sign up, OTP, login, forgot password, profile and settings, notifications, help |
+| Household | Dashboard, pantry, expiry alerts, meal plan, recipes, grocery list, donate an item |
+| Business and Event donor | Dashboard, kitchen stock, menu and recipes, sales entry, prep suggestion, purchase list, end-of-day check, waste log, post food, event donation, my donations, recurring schedule, impact report |
+| NGO / Receiver | Dashboard, nearby food (list and map), claim details, need board, my requests, capacity settings, receipt and distribution |
+| Volunteer | Dashboard, assigned tasks, pickup and delivery confirmation |
+| Admin | Dashboard, user approvals, user directory, food category and safety limits, complaints and incidents, reports, emergency mode |
+| Shared | Donation status tracker, ratings and feedback, 403 and 404 pages |
+
+---
+
+## 🔌 14. API Plan (optional REST layer)
+
+The first version uses Django views and templates. These routes are the plan if a REST layer is added.
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/api/auth/register/`, `/api/auth/verify-otp/` | Sign up and verify |
+| GET, POST | `/api/pantry/` | List and add items |
+| GET | `/api/pantry/expiring/` | Items close to expiry |
+| POST | `/api/pantry/{id}/donate/` | Turn an item into a draft donation |
+| GET, POST | `/api/donations/` | Browse and post |
+| GET | `/api/donations/nearby/?lat=&lng=&radius=` | Nearby food |
+| POST | `/api/donations/{id}/requests/` | Request a quantity |
+| POST | `/api/requests/{id}/approve/`, `/cancel/`, `/receive/` | Move a request forward |
+| POST | `/api/pickups/{id}/verify-code/` | Confirm handover |
+| GET, POST | `/api/needs/` | Need board |
+| POST | `/api/incidents/`, `/api/ratings/`, `/api/complaints/` | Report and rate |
+| GET | `/api/impact/me/`, `/api/impact/platform/` | Impact numbers |
+
+---
+
+## 🔐 15. Security, Privacy and Food Safety
+
+- Django password hashing, CSRF protection, and object-level permission checks.
+- OTPs and handover codes are **hashed**, **single-use**, **expire** (OTP: 5 minutes) and have an **attempt limit** (5).
+- Rate limit login, OTP and resend.
+- Upload limits on type and size. Verification documents stay **private**.
+- Secrets live in `.env`. **Never commit `.env`, the database or uploaded media.**
+- Collect only the data you need. Record consent. Support deletion requests (DPDP Act, 2023).
+- Approximate location until a claim is approved.
+- Audit log for admin and sensitive actions.
+
+**Food safety**
+
+- Holding limits are set **per category by an admin** from official guidance. Any starting value (for example, about 4 to 6 hours for cooked rice and curry) is a **placeholder** and must be checked before real use.
+- In India, the reference point is FSSAI's *Food Safety and Standards (Recovery and Distribution of Surplus Food) Regulations, 2019*. Check the current text and talk to a partner NGO or legal adviser before any real pilot.
+- **Disclaimer:** FoodLoop helps donors and receivers coordinate. It cannot check food quality. A countdown does not prove food is safe. Donors are responsible for the food they post. Receivers must inspect food at pickup. FoodLoop records incidents but does not diagnose illness or decide legal blame.
+- Fake accounts are reduced by document checks, admin review, mutual ratings, complaints and audit logs.
+
+---
+
+## 🚀 16. Setup and Usage
+
+**You need:** Python 3.10+, Git. (PostgreSQL is only needed for production.)
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd FoodLoop
+python -m venv venv
+venv\Scripts\activate            # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env           # macOS/Linux: cp .env.example .env
+python manage.py migrate
+python manage.py loaddata fixtures/safety_rules.json fixtures/recipes.json
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/ and log in with the account you created.
+
+**Environment variables (`.env`)**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `DEBUG` | `1` for development, `0` for production | `1` |
+| `SECRET_KEY` | Required when `DEBUG=0` | development key |
+| `ALLOWED_HOSTS` | Comma-separated host names | `127.0.0.1,localhost` |
+| `TIME_ZONE` | Local time zone | `Asia/Kolkata` |
+| `DATABASE_URL` | Leave unset to use SQLite. For PostgreSQL: `postgres://USER:PASSWORD@localhost:5432/foodloop` | unset |
+| `EMAIL_BACKEND` | Use `django.core.mail.backends.console.EmailBackend` in development (OTP prints in the terminal) | console |
+| `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` | Real email (production) | unset |
+
+**PostgreSQL (production):** create the database with `createdb foodloop`, set `DATABASE_URL`, then run `python manage.py migrate`. Row locks need PostgreSQL, so **test concurrency on PostgreSQL**, not SQLite.
+
+**Scheduled jobs:** run these with cron or Windows Task Scheduler.
+
+```bash
+python manage.py expire_donations
+python manage.py run_matching_waves
+python manage.py expire_requests
+python manage.py pantry_alerts
+```
+
+**First-time usage**
+
+1. In `/admin/`, create the roles you need or approve pending organisations.
+2. Register as a household, business, NGO or volunteer. Verify the email OTP.
+3. Businesses and NGOs upload documents and wait for admin approval.
+4. **Donors:** add pantry or kitchen items, plan meals, and post surplus (or tap **Donate** on an expiring item).
+5. **NGOs:** open *Nearby food*, request a quantity, schedule pickup, confirm receipt, then record distribution.
+6. **Volunteers:** accept a task and enter the handover code at pickup.
+7. **Admins:** verify accounts, set safety limits, handle complaints and incidents.
+
+**Folder structure**
+
+```text
+FoodLoop/
+├── config/            # settings, urls
+├── apps/
+│   ├── accounts/
+│   ├── pantry/
+│   ├── planner/
+│   ├── donations/
+│   ├── needs/
+│   ├── matching/
+│   ├── logistics/
+│   ├── accountability/
+│   ├── impact/
+│   ├── notifications/
+│   └── core/
+├── fixtures/          # safety_rules.json, recipes.json
+├── templates/
+├── static/
+├── media/             # ignored by Git
+├── docs/              # architecture, schema, user guide
+├── tests/
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── manage.py
+```
+
+**Stack (₹0):** Django, SQLite / PostgreSQL, Bootstrap, Chart.js, Leaflet, GitHub, VS Code. Public OpenStreetMap tiles suit light use only. Bootstrap and fonts load from the internet. Public hosting is not needed for a demo.
+
+---
+
+## 🗺 17. Roadmap
+
+- [ ] **M1 Foundation:** project setup, custom user, roles, email OTP, organisations, admin approval
+- [ ] **M2 Core rescue:** donate, safety clock, request, approve, pickup code, receive, status history
+- [ ] **M3 Trust:** cancellation recovery, no-show, custody, distribution, incidents, audit log
+- [ ] **M4 Home:** pantry, expiry alerts, waste ledger, recipes, meal plan, grocery list
+- [ ] **M5 Smart:** matching score and waves, radius widening, need board, capacity, scheduled jobs, **Cook it or donate it** bridge
+- [ ] **M6 Business and community:** kitchen sales log, prep suggestion, end-of-day check, impact dashboard, ratings, recurring posts, reports
+- [ ] **M7 Testing and pilot:** security review, usability tests, pilot with 3 to 5 real partners
+- [ ] **M8 Launch:** deployment, docs, final demo
+
+**Minimum demo that still tells the story:** a bakery posts food, a shelter is alerted and requests it, a code confirms pickup, the shelter records distribution, and the impact counter goes up. Add the pantry **Donate** button on top.
+
+**Definition of done:** feature works, input validation and permissions tested, edge cases from section 12 covered, migration committed, code reviewed.
+
+---
+
+## 🧪 18. Testing
+
+```bash
+python manage.py test
+```
+
+| Level | Must prove |
+|---|---|
+| Unit | Safety deadline, matching score, radius widening, grocery subtraction, capacity, prep suggestion, partial-claim math |
+| State | Invalid status jumps are rejected |
+| Validation | Every invalid-input case in section 12 |
+| Concurrency | Parallel approvals never over-allocate (run on PostgreSQL) |
+| Permission | Each role reaches only its own pages and data |
+| Stock | Over-reservation blocked. Stock released only once. Cancel returns stock. |
+| End to end | Post → match → request → approve → collect → receive → distribute → impact |
+| Empty states | Every list page works with no data |
+| Security | OTP brute force, code reuse, CSRF, file upload limits, script injection |
+| Usability | Walkthroughs with 5 users per role, including a real bakery and a real NGO |
+| Load (later) | About 100 simulated users |
+
+---
+
+## 📈 19. Success Metrics, Risks and Future Ideas
+
+**Success metrics**
+
+- Median time from post to claim: **under 20 minutes**
+- Donations claimed before expiry: **above 70%**
+- Meals rescued per week (distributed, not just posted)
+- Pantry items rescued per user per month
+- Number of repeat donors
+
+**Risks and answers**
+
+| Risk | Answer |
+|---|---|
+| Food safety and blame | Safety clock, untouched-food rule, verified organisations, clear disclaimer |
+| Too few users at the start | Pre-onboard 3 to 5 businesses, 1 caterer and 3 NGOs, with seed data |
+| Event pickup bottlenecks | Split claims, several volunteers, immediate 10 km alert |
+| People stop logging stock | Minimal-tap entry, one-tap end-of-day donation |
+| Too much scope | Build the MVP first, keep Phase 2 and 3 for later |
+| Team conflicts | Agree on service functions early and run weekly demos |
+| Address leaks | Approximate location until approved |
+| Fake accounts | Documents, review, ratings, complaints, audit log |
+| Being unfair to NGOs | Never rank or shame NGOs or recipients in leaderboards |
+
+**Future ideas:** cold-chain photo check for high-risk food, delivery-rider help, public map of rescued meals, PWA or mobile app, AI recipe suggestions, verified NGO partnerships, automated impact reports.
+
+---
+
+## 🤝 20. Team, Contributing and License
+
+| Member | Area |
+|---|---|
+| *Name* | *Area (for example: accountability and workflows)* |
+| *Name* | *Area* |
+
+**Contributing**
+
+1. Create a branch from `develop`, for example `feature/donations`.
+2. Work inside your module folder to avoid merge conflicts.
+3. Run `python manage.py test` before pushing.
+4. Use clear commit messages, such as `Add row lock to request approval`.
+5. Open a pull request and get **one review**. No direct pushes to `main`.
+6. Never commit `.env`, the database, or uploaded media.
+
+**License:** educational project. Add an open-source license (for example MIT) before publishing.
+
+> **FoodLoop: plan more, waste less, share responsibly.**
