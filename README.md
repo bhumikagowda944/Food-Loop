@@ -2,8 +2,6 @@
 
 **Plan smart. Waste less. Share more.**
 
-[![CI](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml/badge.svg)](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml)
-
 FoodLoop is a Django web platform designed to reduce food waste across the food service lifecycle, from kitchen planning to surplus redistribution. It combines two integrated modules:
 
 - **MealMind** — Kitchen inventory, demand-based prep planning, purchase list generation, expiry tracking, and a waste log to prevent waste before it occurs.
