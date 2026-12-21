@@ -55,17 +55,18 @@ Most of India is above this for much of the year, so consider making 1 hour the 
 | 5 | Thawed surplus food | FSSAI checklist says discard it | [FSSAI Checklist](https://fssai.gov.in/upload/uploadfiles/files/Suggested_checklist_July2009.pdf) |
 | 6 | Food with no cooking time or label | The safe window cannot be calculated | [Donate Food guidance](https://donatefood.in/donate-food/tamil-nadu/chennai/chennai-central) |
 
-5. Open Items (Verify Before Go-Live)
+## 5. Open Items (Verify Before Go-Live)
 
-• ☐ Read the full regulation PDF: FSSAI Surplus Food Regulations 2019 and check its Schedule for exact hours.
-• ☐ Find sources for categories 9, 10, 11, 13 (marked in bold above).
-• ☐ Replace the weaker sources (Aldevra, donatefood.in, amaayu.com) with the original FSSAI or ICMR-NIN documents.
-• ☐ Confirm the alcohol rule with the team as a policy.
-• ☐ Decide the 2-hour vs 1-hour hot-weather default.
-• ☐ Have a food safety professional review the final numbers.
+- [ ] Read the full regulation: [FSSAI Surplus Food Regulations 2019](https://sharefood.eatrightindia.gov.in/pdf/FSS%20Recovery%20&%20Distribution%20of%20Surplus%20Food%202019.pdf) and check its Schedule for exact hours.
+- [ ] Find sources for breads and rotis, fried snacks, plain bakery, and dry sweets.
+- [ ] Replace weaker sources (Aldevra, donatefood.in, amaayu.com, Scribd, Casemine) with the original FSSAI or ICMR-NIN documents.
+- [ ] Find a source for the alcohol rule, or confirm it with the team as a platform policy.
+- [ ] Decide the default for hot weather: 2 hours or 1 hour.
+- [ ] Have a food safety professional review the final numbers.
 
-6. Notes
+## 6. Notes
 
-• Source links were collected on 21 Dec 2026. Check each link still opens.
-• Some FSSAI documents are hosted on Scribd or third-party sites. Download originals from fssai.gov.in where possible.
-• This is research for a student project, not legal or medical advice.
+- Source links were collected on 21 Dec 2026. Check that each link still opens.
+- Some FSSAI documents are hosted on Scribd or other sites. Download the originals from fssai.gov.in where possible.
+- This is research for a student project, not legal or medical advice.
+
