@@ -38,6 +38,7 @@ Most of India is above this for much of the year, so consider making 1 hour the 
 3. Food Categories and Max Hours (Cooking to Pickup, Room Temperature)
 
 #	     Category	                  Examples	                             Max hours (normal)	         Max hours (above 32°C)	              Basis
+
 1	 Cooked rice and grains	    Biryani, pulao, fried rice, 
                                curd-free rice dishes	                         2	                            1	                           R1, R4
 2	Dal, curries, gravies	      Sambar, dal, paneer curry, 
