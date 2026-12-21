@@ -6,15 +6,16 @@ Owner: Varshini M | Status: DRAFT, numbers must be verified before going live
 
 Food Loop needs a max time (in hours) between cooking and pickup for each food category, held at room temperature. Listings past this window are blocked or flagged in the app.
 
-2. Core Rules Used
-| # | Rule | Source | Link |
-|---|------|--------|------|
-| R1 | Cooked food must not sit at room temperature for more than 2 hours | FSSAI Suggested Checklist | https://fssai.gov.in/upload/uploadfiles/files/Suggested_checklist_July2009.pdf |
-| R2 | Foods with gravy: max 2 hours at room temperature, otherwise keep at 60°C or above or refrigerate | FSSAI Food Safety Guidelines for Outlets | https://www.scribd.com/document/527315569/FSSAI-Food-Safety-Guidelines |
-| R3 | Danger zone is 5°C to 60°C. Keep food hot (above 60°C) or cold (below 5°C) | ICMR-NIN guidance (via Amaayu) | https://www.amaayu.com/blog/how-long-can-cooked-food-be-kept-at-room-temperature |
-| R4 | Perishables: 2 hours, but only 1 hour above 32°C (90°F) | USDA FSIS | https://www.fsis.usda.gov/es/node/3295 |
-| R5 | Surplus food means unused portions of safe food not served to customers | FSSAI Surplus Food Regulations 2019 (text) | https://www.casemine.com/act/in/5f5f11aa9fca195c05cce574 |
-| R6 | Surplus food must not be distributed after its expiry or once unfit to eat | FSSAI news, Times of India 2019 | https://fssai.gov.in/upload/media/FSSAI_news_FoodBanks_TOI_01_08_2019.pdf |
+## 2. Core Rules Used
+
+| # | Rule | Source |
+|---|------|--------|
+| R1 | Cooked food must not sit at room temperature for more than 2 hours | [FSSAI Suggested Checklist](https://fssai.gov.in/upload/uploadfiles/files/Suggested_checklist_July2009.pdf) |
+| R2 | Foods with gravy: max 2 hours at room temperature, otherwise keep at 60°C or above or refrigerate | [FSSAI Food Safety Guidelines for Outlets](https://www.scribd.com/document/527315569/FSSAI-Food-Safety-Guidelines) |
+| R3 | Danger zone is 5°C to 60°C. Keep food hot (above 60°C) or cold (below 5°C) | [ICMR-NIN guidance](https://www.amaayu.com/blog/how-long-can-cooked-food-be-kept-at-room-temperature) |
+| R4 | Perishables: 2 hours, but only 1 hour above 32°C (90°F) | [USDA FSIS](https://www.fsis.usda.gov/es/node/3295) |
+| R5 | Surplus food means unused portions of safe food not served to customers | [FSSAI Surplus Food Regulations 2019](https://www.casemine.com/act/in/5f5f11aa9fca195c05cce574) |
+| R6 | Surplus food must not be distributed after its expiry or once unfit to eat | [FSSAI news, Times of India 2019](https://fssai.gov.in/upload/media/FSSAI_news_FoodBanks_TOI_01_08_2019.pdf) |
 
 Conflict to resolve: 
              ICMR-NIN guidance (via a secondary source) and a few NGO pages say 4 to 6 hours for cooked food. FSSAI's own checklist says 2 hours. Recommendation: use 2 hours as the app limit. 
