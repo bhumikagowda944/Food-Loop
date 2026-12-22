@@ -1,0 +1,347 @@
+dish_name,ingredient,quantity_per_portion,unit
+Dal Rice Plate,Rice,100,g
+Dal Rice Plate,Toor Dal,40,g
+Dal Rice Plate,Onion,20,g
+Dal Rice Plate,Tomato,20,g
+Dal Rice Plate,Garlic,3,g
+Dal Rice Plate,Turmeric,1,g
+Dal Rice Plate,Red Chilli Powder,1,g
+Dal Rice Plate,Mustard Seeds,1,g
+Dal Rice Plate,Cumin,1,g
+Dal Rice Plate,Curry Leaves,1,g
+Dal Rice Plate,Sunflower Oil,8,ml
+Dal Rice Plate,Salt,2,g
+Veg Biryani,Rice,100,g
+Veg Biryani,Carrot,25,g
+Veg Biryani,Green Peas,20,g
+Veg Biryani,Potato,30,g
+Veg Biryani,Onion,40,g
+Veg Biryani,Tomato,25,g
+Veg Biryani,Curd,30,ml
+Veg Biryani,Ginger,3,g
+Veg Biryani,Garlic,3,g
+Veg Biryani,Green Chilli,3,g
+Veg Biryani,Mint Leaves,3,g
+Veg Biryani,Coriander Leaves,3,g
+Veg Biryani,Garam Masala,2,g
+Veg Biryani,Red Chilli Powder,1,g
+Veg Biryani,Turmeric,0.5,g
+Veg Biryani,Cardamom,0.3,g
+Veg Biryani,Cloves,0.3,g
+Veg Biryani,Cinnamon,0.5,g
+Veg Biryani,Ghee,5,g
+Veg Biryani,Sunflower Oil,10,ml
+Veg Biryani,Salt,2,g
+Idli,Rice,50,g
+Idli,Urad Dal,17,g
+Idli,Salt,1,g
+Plain Dosa,Rice,60,g
+Plain Dosa,Urad Dal,20,g
+Plain Dosa,Fenugreek Seeds,0.5,g
+Plain Dosa,Sunflower Oil,5,ml
+Plain Dosa,Salt,1,g
+Chapati,Wheat Flour,80,g
+Chapati,Sunflower Oil,4,ml
+Chapati,Salt,1,g
+Paneer Butter Masala,Paneer,80,g
+Paneer Butter Masala,Tomato,100,g
+Paneer Butter Masala,Onion,40,g
+Paneer Butter Masala,Butter,15,g
+Paneer Butter Masala,Cashew,10,g
+Paneer Butter Masala,Ginger,3,g
+Paneer Butter Masala,Garlic,3,g
+Paneer Butter Masala,Red Chilli Powder,1.5,g
+Paneer Butter Masala,Garam Masala,1,g
+Paneer Butter Masala,Coriander Powder,1,g
+Paneer Butter Masala,Coriander Leaves,2,g
+Paneer Butter Masala,Sunflower Oil,5,ml
+Paneer Butter Masala,Salt,2,g
+Sambar Rice,Rice,100,g
+Sambar Rice,Toor Dal,30,g
+Sambar Rice,Tamarind,5,g
+Sambar Rice,Tomato,25,g
+Sambar Rice,Onion,20,g
+Sambar Rice,Drumstick,20,g
+Sambar Rice,Carrot,20,g
+Sambar Rice,Turmeric,0.5,g
+Sambar Rice,Red Chilli Powder,1.5,g
+Sambar Rice,Coriander Powder,2,g
+Sambar Rice,Mustard Seeds,1,g
+Sambar Rice,Curry Leaves,1,g
+Sambar Rice,Asafoetida,0.2,g
+Sambar Rice,Sunflower Oil,8,ml
+Sambar Rice,Salt,2,g
+Curd Rice,Rice,80,g
+Curd Rice,Curd,120,ml
+Curd Rice,Milk,30,ml
+Curd Rice,Mustard Seeds,1,g
+Curd Rice,Green Chilli,2,g
+Curd Rice,Ginger,2,g
+Curd Rice,Curry Leaves,1,g
+Curd Rice,Coriander Leaves,2,g
+Curd Rice,Sunflower Oil,3,ml
+Curd Rice,Salt,2,g
+Lemon Rice,Rice,100,g
+Lemon Rice,Lemon,0.25,pcs
+Lemon Rice,Peanut,10,g
+Lemon Rice,Chana Dal,4,g
+Lemon Rice,Urad Dal,3,g
+Lemon Rice,Mustard Seeds,1,g
+Lemon Rice,Green Chilli,3,g
+Lemon Rice,Curry Leaves,1,g
+Lemon Rice,Turmeric,0.5,g
+Lemon Rice,Sunflower Oil,8,ml
+Lemon Rice,Salt,2,g
+Tomato Rice,Rice,100,g
+Tomato Rice,Tomato,100,g
+Tomato Rice,Onion,40,g
+Tomato Rice,Green Chilli,3,g
+Tomato Rice,Ginger,3,g
+Tomato Rice,Garlic,3,g
+Tomato Rice,Mint Leaves,2,g
+Tomato Rice,Turmeric,0.5,g
+Tomato Rice,Red Chilli Powder,1,g
+Tomato Rice,Garam Masala,1,g
+Tomato Rice,Mustard Seeds,1,g
+Tomato Rice,Curry Leaves,1,g
+Tomato Rice,Sunflower Oil,10,ml
+Tomato Rice,Salt,2,g
+Jeera Rice,Rice,100,g
+Jeera Rice,Cumin,3,g
+Jeera Rice,Ghee,8,g
+Jeera Rice,Green Chilli,2,g
+Jeera Rice,Salt,2,g
+Rajma Masala,Rajma,50,g
+Rajma Masala,Onion,50,g
+Rajma Masala,Tomato,60,g
+Rajma Masala,Ginger,3,g
+Rajma Masala,Garlic,3,g
+Rajma Masala,Red Chilli Powder,1.5,g
+Rajma Masala,Coriander Powder,2,g
+Rajma Masala,Cumin Powder,1,g
+Rajma Masala,Garam Masala,1,g
+Rajma Masala,Turmeric,0.5,g
+Rajma Masala,Cumin,1,g
+Rajma Masala,Coriander Leaves,2,g
+Rajma Masala,Sunflower Oil,10,ml
+Rajma Masala,Salt,2,g
+Chole Masala,Kabuli Chana,60,g
+Chole Masala,Onion,50,g
+Chole Masala,Tomato,60,g
+Chole Masala,Ginger,3,g
+Chole Masala,Garlic,3,g
+Chole Masala,Green Chilli,2,g
+Chole Masala,Red Chilli Powder,1.5,g
+Chole Masala,Coriander Powder,2,g
+Chole Masala,Garam Masala,1.5,g
+Chole Masala,Turmeric,0.5,g
+Chole Masala,Cumin,1,g
+Chole Masala,Coriander Leaves,2,g
+Chole Masala,Sunflower Oil,10,ml
+Chole Masala,Salt,2,g
+Aloo Gobi,Potato,80,g
+Aloo Gobi,Cauliflower,100,g
+Aloo Gobi,Onion,40,g
+Aloo Gobi,Tomato,40,g
+Aloo Gobi,Ginger,3,g
+Aloo Gobi,Green Chilli,2,g
+Aloo Gobi,Turmeric,0.5,g
+Aloo Gobi,Red Chilli Powder,1,g
+Aloo Gobi,Coriander Powder,1.5,g
+Aloo Gobi,Cumin,1,g
+Aloo Gobi,Coriander Leaves,2,g
+Aloo Gobi,Sunflower Oil,8,ml
+Aloo Gobi,Salt,2,g
+Palak Paneer,Spinach,150,g
+Palak Paneer,Paneer,70,g
+Palak Paneer,Onion,40,g
+Palak Paneer,Tomato,40,g
+Palak Paneer,Ginger,3,g
+Palak Paneer,Garlic,3,g
+Palak Paneer,Green Chilli,2,g
+Palak Paneer,Cumin,1,g
+Palak Paneer,Garam Masala,1,g
+Palak Paneer,Red Chilli Powder,1,g
+Palak Paneer,Butter,8,g
+Palak Paneer,Sunflower Oil,5,ml
+Palak Paneer,Salt,2,g
+Poha,Poha,80,g
+Poha,Onion,40,g
+Poha,Potato,30,g
+Poha,Peanut,10,g
+Poha,Green Chilli,3,g
+Poha,Curry Leaves,1,g
+Poha,Mustard Seeds,1,g
+Poha,Turmeric,0.5,g
+Poha,Lemon,0.25,pcs
+Poha,Coriander Leaves,3,g
+Poha,Sunflower Oil,8,ml
+Poha,Sugar,2,g
+Poha,Salt,2,g
+Upma,Rava,70,g
+Upma,Onion,30,g
+Upma,Carrot,15,g
+Upma,Green Peas,10,g
+Upma,Green Chilli,3,g
+Upma,Ginger,2,g
+Upma,Mustard Seeds,1,g
+Upma,Urad Dal,2,g
+Upma,Chana Dal,2,g
+Upma,Curry Leaves,1,g
+Upma,Cashew,5,g
+Upma,Sunflower Oil,8,ml
+Upma,Ghee,3,g
+Upma,Salt,2,g
+Ven Pongal,Rice,60,g
+Ven Pongal,Moong Dal,30,g
+Ven Pongal,Ghee,10,g
+Ven Pongal,Black Pepper,1,g
+Ven Pongal,Cumin,1.5,g
+Ven Pongal,Ginger,3,g
+Ven Pongal,Curry Leaves,1,g
+Ven Pongal,Cashew,6,g
+Ven Pongal,Salt,2,g
+Vegetable Pulao,Rice,100,g
+Vegetable Pulao,Carrot,25,g
+Vegetable Pulao,Green Peas,20,g
+Vegetable Pulao,Potato,25,g
+Vegetable Pulao,Onion,30,g
+Vegetable Pulao,Green Chilli,2,g
+Vegetable Pulao,Ginger,3,g
+Vegetable Pulao,Cumin,1,g
+Vegetable Pulao,Cardamom,0.3,g
+Vegetable Pulao,Cloves,0.3,g
+Vegetable Pulao,Cinnamon,0.5,g
+Vegetable Pulao,Ghee,6,g
+Vegetable Pulao,Sunflower Oil,5,ml
+Vegetable Pulao,Salt,2,g
+Aloo Paratha,Wheat Flour,100,g
+Aloo Paratha,Potato,100,g
+Aloo Paratha,Green Chilli,2,g
+Aloo Paratha,Coriander Leaves,3,g
+Aloo Paratha,Cumin Powder,1,g
+Aloo Paratha,Red Chilli Powder,1,g
+Aloo Paratha,Garam Masala,0.5,g
+Aloo Paratha,Ghee,8,g
+Aloo Paratha,Salt,2,g
+Masala Dosa,Rice,60,g
+Masala Dosa,Urad Dal,20,g
+Masala Dosa,Fenugreek Seeds,0.5,g
+Masala Dosa,Potato,100,g
+Masala Dosa,Onion,40,g
+Masala Dosa,Green Chilli,2,g
+Masala Dosa,Mustard Seeds,1,g
+Masala Dosa,Turmeric,0.5,g
+Masala Dosa,Curry Leaves,1,g
+Masala Dosa,Sunflower Oil,12,ml
+Masala Dosa,Salt,3,g
+Medu Vada,Urad Dal,50,g
+Medu Vada,Onion,10,g
+Medu Vada,Green Chilli,2,g
+Medu Vada,Ginger,2,g
+Medu Vada,Curry Leaves,1,g
+Medu Vada,Black Pepper,0.5,g
+Medu Vada,Sunflower Oil,25,ml
+Medu Vada,Salt,1,g
+Sambar,Toor Dal,25,g
+Sambar,Tamarind,4,g
+Sambar,Tomato,20,g
+Sambar,Onion,15,g
+Sambar,Drumstick,15,g
+Sambar,Brinjal,15,g
+Sambar,Turmeric,0.3,g
+Sambar,Red Chilli Powder,1,g
+Sambar,Coriander Powder,1.5,g
+Sambar,Mustard Seeds,0.5,g
+Sambar,Fenugreek Seeds,0.2,g
+Sambar,Curry Leaves,1,g
+Sambar,Asafoetida,0.2,g
+Sambar,Sunflower Oil,4,ml
+Sambar,Salt,1.5,g
+Rasam,Tomato,40,g
+Rasam,Toor Dal,10,g
+Rasam,Tamarind,4,g
+Rasam,Garlic,2,g
+Rasam,Black Pepper,0.8,g
+Rasam,Cumin,0.8,g
+Rasam,Coriander Leaves,2,g
+Rasam,Mustard Seeds,0.5,g
+Rasam,Curry Leaves,1,g
+Rasam,Red Chilli Powder,0.5,g
+Rasam,Turmeric,0.3,g
+Rasam,Sunflower Oil,3,ml
+Rasam,Salt,1.5,g
+Veg Kurma,Potato,40,g
+Veg Kurma,Carrot,30,g
+Veg Kurma,Green Peas,20,g
+Veg Kurma,Cauliflower,30,g
+Veg Kurma,Onion,30,g
+Veg Kurma,Tomato,30,g
+Veg Kurma,Coconut,0.1,pcs
+Veg Kurma,Ginger,3,g
+Veg Kurma,Garlic,3,g
+Veg Kurma,Green Chilli,2,g
+Veg Kurma,Fennel Seeds,1,g
+Veg Kurma,Cinnamon,0.3,g
+Veg Kurma,Cloves,0.2,g
+Veg Kurma,Turmeric,0.5,g
+Veg Kurma,Coriander Powder,1.5,g
+Veg Kurma,Sunflower Oil,8,ml
+Veg Kurma,Salt,2,g
+Bisi Bele Bath,Rice,70,g
+Bisi Bele Bath,Toor Dal,30,g
+Bisi Bele Bath,Tamarind,4,g
+Bisi Bele Bath,Carrot,20,g
+Bisi Bele Bath,Green Peas,15,g
+Bisi Bele Bath,Potato,20,g
+Bisi Bele Bath,Brinjal,20,g
+Bisi Bele Bath,Onion,25,g
+Bisi Bele Bath,Coconut,0.05,pcs
+Bisi Bele Bath,Peanut,8,g
+Bisi Bele Bath,Red Chilli Powder,2,g
+Bisi Bele Bath,Coriander Seeds,2,g
+Bisi Bele Bath,Cinnamon,0.3,g
+Bisi Bele Bath,Cloves,0.2,g
+Bisi Bele Bath,Fenugreek Seeds,0.2,g
+Bisi Bele Bath,Mustard Seeds,1,g
+Bisi Bele Bath,Curry Leaves,1,g
+Bisi Bele Bath,Turmeric,0.5,g
+Bisi Bele Bath,Ghee,8,g
+Bisi Bele Bath,Salt,2.5,g
+Ragi Mudde,Finger Millet Flour,100,g
+Ragi Mudde,Salt,1,g
+Dal Tadka,Toor Dal,40,g
+Dal Tadka,Moong Dal,15,g
+Dal Tadka,Onion,25,g
+Dal Tadka,Tomato,40,g
+Dal Tadka,Garlic,4,g
+Dal Tadka,Ginger,2,g
+Dal Tadka,Green Chilli,2,g
+Dal Tadka,Turmeric,0.5,g
+Dal Tadka,Red Chilli Powder,1,g
+Dal Tadka,Cumin,1,g
+Dal Tadka,Coriander Leaves,2,g
+Dal Tadka,Ghee,8,g
+Dal Tadka,Salt,2,g
+Bhindi Fry,Lady Finger,150,g
+Bhindi Fry,Onion,40,g
+Bhindi Fry,Tomato,20,g
+Bhindi Fry,Turmeric,0.5,g
+Bhindi Fry,Red Chilli Powder,1.5,g
+Bhindi Fry,Coriander Powder,1.5,g
+Bhindi Fry,Cumin,1,g
+Bhindi Fry,Sunflower Oil,10,ml
+Bhindi Fry,Salt,2,g
+Veg Fried Rice,Rice,100,g
+Veg Fried Rice,Carrot,25,g
+Veg Fried Rice,Cabbage,30,g
+Veg Fried Rice,Capsicum,25,g
+Veg Fried Rice,Onion,30,g
+Veg Fried Rice,Garlic,4,g
+Veg Fried Rice,Ginger,2,g
+Veg Fried Rice,Green Chilli,2,g
+Veg Fried Rice,Soy Sauce,6,ml
+Veg Fried Rice,Vinegar,3,ml
+Veg Fried Rice,Black Pepper,0.5,g
+Veg Fried Rice,Sunflower Oil,10,ml
+Veg Fried Rice,Salt,1.5,g
