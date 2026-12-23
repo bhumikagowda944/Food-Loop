@@ -1,0 +1,19 @@
+# Secrets: never on GitHub
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Django
+media/
+staticfiles/
+db.sqlite3
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
