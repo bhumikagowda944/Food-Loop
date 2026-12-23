@@ -1,10 +1,52 @@
-"""accounts: models. Accounts squad: users, roles, organizations, login."""
+from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.db import models
 
-from django.contrib.auth.models import AbstractUser
+
+class UserManager(BaseUserManager):
+    use_in_migrations = True
+
+    def create_user(self, email, password=None, **extra):
+        if not email:
+            raise ValueError("Email is required")
+        user = self.model(email=email, **extra)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, email, password=None, **extra):
+        extra.setdefault("is_staff", True)
+        extra.setdefault("is_superuser", True)
+        extra.setdefault("status", User.Status.ACTIVE)
+        return self.create_user(email, password, **extra)
 
 
 class User(AbstractUser):
-    """Food Loop's user. Empty on purpose for now: it exists so that
-    AUTH_USER_MODEL points at our own model before the first migrate.
-    FL-006 (Sai Kumar) adds email login, phone, consent_at, status and
-    is_email_verified in the next migration (0002)."""
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        ACTIVE = "active", "Active"
+        REJECTED = "rejected", "Rejected"
+        SUSPENDED = "suspended", "Suspended"
+
+    username = None
+    email = models.EmailField(unique=True)
+    phone = models.CharField(max_length=15, unique=True, null=True, blank=True)
+    consent_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    is_email_verified = models.BooleanField(default=False)
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = []
+
+    objects = UserManager()
+
+    def clean(self):
+        super().clean()
+        self.email = self.email.lower()
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        self.phone = self.phone or None
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.email
