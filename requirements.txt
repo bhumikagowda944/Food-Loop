@@ -1,0 +1,11 @@
+# Exact versions, so every laptop and the server run the same thing.
+# Django 5.2 is the long-term support release (security fixes until April 2028).
+Django==5.2.20
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+
+# Installed with the three above
+asgiref==3.14.0
+psycopg-binary==3.3.10
+sqlparse==0.6.1
+tzdata==2026.6
