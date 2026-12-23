@@ -1,0 +1,134 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Food Loop helps you use groceries before they expire and share surplus food with your community.">
+  <meta name="theme-color" content="#1F6B45">
+  <title>{% block title %}Food Loop{% endblock %} | Food Loop</title>
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/logo-mark.svg' %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'food/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="{% if user.is_authenticated %}has-sidebar{% else %}is-public{% endif %}">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  {# Icon sprite. Reuse anywhere with: <svg class="icon"><use href="#i-home"></use></svg> #}
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+
+  {% if user.is_authenticated %}
+  <div class="shell">
+
+    {# Mobile top bar (hidden on desktop) #}
+    <header class="mobilebar">
+      <a class="brand" href="{% url 'users:dashboard' %}" aria-label="Food Loop dashboard">
+        <img src="{% static 'images/logo.svg' %}" alt="Food Loop" height="32">
+      </a>
+      <button class="icon-btn js-nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open menu">
+        <svg class="icon"><use href="#i-menu"></use></svg>
+      </button>
+    </header>
+
+    {# Sidebar navigation #}
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand brand--side" href="{% url 'users:dashboard' %}" aria-label="Food Loop dashboard">
+        <img src="{% static 'images/logo.svg' %}" alt="Food Loop" height="36">
+      </a>
+
+    <nav>
+    <a href="/">
+        <img src="{% static 'images/logo.jpg' %}"
+             alt="Logo"
+             width="150">
+    </a>
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/services/">Services</a>
+    </nav>
+
+      <nav class="nav">
+        <a class="nav__link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}"
+           href="{% url 'users:dashboard' %}"
+           {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
+          <svg class="icon"><use href="#i-home"></use></svg>Dashboard
+        </a>
+        <a class="nav__link {% if request.resolver_match.app_name == 'groceries' %}is-active{% endif %}"
+           href="{% url 'groceries:list' %}"
+           {% if request.resolver_match.app_name == 'groceries' %}aria-current="page"{% endif %}>
+          <svg class="icon"><use href="#i-list"></use></svg>My groceries
+        </a>
+        <a class="nav__link {% if request.resolver_match.app_name == 'food_sharing' and request.resolver_match.url_name == 'create' %}is-active{% endif %}"
+           href="{% url 'food_sharing:create' %}">
+          <svg class="icon"><use href="#i-heart"></use></svg>Share food
+        </a>
+        <a class="nav__link {% if request.resolver_match.app_name == 'food_sharing' and request.resolver_match.url_name == 'browse' %}is-active{% endif %}"
+           href="{% url 'food_sharing:browse' %}">
+          <svg class="icon"><use href="#i-search"></use></svg>Browse offers
+        </a>
+      </nav>
+
+      <div class="sidebar__user">
+        <div class="avatar" aria-hidden="true">{{ user.get_username|slice:":1"|upper }}</div>
+        <div class="sidebar__name">{{ user.get_short_name|default:user.get_username }}</div>
+        <form method="post" action="{% url 'users:logout' %}">
+          {% csrf_token %}
+          <button class="icon-btn" type="submit" aria-label="Log out">
+            <svg class="icon"><use href="#i-logout"></use></svg>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="scrim js-nav-scrim" hidden></div>
+  {% else %}
+  <div class="public">
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="{% url 'home' %}" aria-label="Food Loop home">
+          <img src="{% static 'images/logo.svg' %}" alt="Food Loop" height="36">
+        </a>
+        <nav class="topbar__nav" aria-label="Account">
+          <a class="btn btn--ghost" href="{% url 'users:login' %}">Sign in</a>
+          <a class="btn" href="{% url 'users:register' %}">Create account</a>
+        </nav>
+      </div>
+    </header>
+  {% endif %}
+
+    {# ===== Page content (same block for both layouts) ===== #}
+    <main id="main" class="main">
+      {% include "partials/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+
+  {% if user.is_authenticated %}
+  </div>
+  {% else %}
+    <footer class="footer">
+      <div class="container">
+        <p>Food Loop: reducing food waste, sharing food, building a better community.</p>
+      </div>
+    </footer>
+  </div>
+  {% endif %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
