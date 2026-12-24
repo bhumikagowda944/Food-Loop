@@ -1,0 +1,33 @@
+
+Markdown
+# FoodLoop — Claims & Volunteer Wireframes (`docs/wireframes/claims/`)
+
+- **Task ID:** `FL-020`
+- **Primary Deliverable:** `FoodLoop-claims-volunteer-wireframes.pdf` (4 pages, mobile-first)
+- **Domain & Persona:** Bengaluru food-rescue flow — Priya Nair, Sunrise Community Kitchen (Koramangala, 560034) rescuing 45 surplus meals from Spice Route Kitchen
+- **Commit Hash:** `<commit-hash>`
+
+## Flow Covered (6 Mobile Screens)
+1. **Nearby food list** — Search, diet/expiry/radius filters, FSSAI verification tags, pickup countdowns.
+2. **Food detail** — Donor/route context, hot-holding log, packaging, allergen warnings, and claim CTA.
+3. **Claim** — Meal quantity stepper (capped by daily capacity), self-pickup vs. volunteer rider toggle, pickup slot, and safety pledge.
+4. **My claims** — Active vs. completed tabs, 4-digit handover PIN (`7492`), and 3-step progress tracker.
+5. **Volunteer tasks** — Availability toggle, rescue metrics, active run (`#FL-2084`), and nearby pickup queue.
+6. **Pickup confirm** — 4-digit donor PIN verification, 3 quality checks, and required packed-tray photo proof before handover completion.
+
+## Design System Tokens
+- **Forest:** `#0A3D12` (headers, primary buttons)
+- **Leaf:** `#2E7D0A` (links, focus, completed states)
+- **Orange:** `#F58A07` (accents, pending states)
+- **Mint:** `#EAF5E3` (tints, chips)
+- **Ink:** `#10200F` (primary text)
+- **Chili:** `#C8372D` (urgent alerts, errors)
+
+## Handoff & Edge-State Rules
+- **Layout & Tap Targets:** `360 px` mobile width baseline, minimum `44 px` touch targets.
+- **State Coverage:** Loading, empty, and error states required on every list (no blank screens).
+- **Key Edge Cases:** Expand radius to `10 km` on zero matches; disable claim when stock hits `0`; clamp quantity to capacity; show Chili error on PIN mismatch; block handover submit until photo proof is attached.
+
+## Verification Notes
+- Confirm `FoodLoop-claims-volunteer-wireframes.pdf` is committed directly under `docs/wireframes/claims/`.
+- Fix the `Leaf #2E7DOA` typo to `#2E7D0A` and tidy Page 4 table alignment in the PDF export if doing a final re-upload.
