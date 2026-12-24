@@ -1,0 +1,41 @@
+{% comment %}
+  includes/form.html: renders every field of a form in Bootstrap 5 style.
+
+  Usage (inside your own <form> tag, after {% csrf_token %}):
+      {% include "includes/form.html" with form=form %}
+
+  Shows: labels, help text, field errors and form-wide errors.
+  It does NOT output <form>, {% csrf_token %} or the submit button.
+  The input classes (form-control, is-invalid...) come from BootstrapFormMixin in users/forms.py.
+{% endcomment %}
+
+{% if form.non_field_errors %}
+<div class="alert alert-danger" role="alert">
+  {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+
+{% for field in form %}
+  {% if field.is_hidden %}
+    {{ field }}
+    {% for error in field.errors %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endfor %}
+
+  {% elif field.field.widget.input_type == "checkbox" %}
+    <div class="form-check mb-3">
+      {{ field }}
+      <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% if field.help_text %}<div class="form-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+      {% if field.errors %}<div class="invalid-feedback d-block" id="{{ field.auto_id }}_error">{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}
+    </div>
+
+  {% else %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ field.id_for_label }}">
+        {{ field.label }}{% if field.field.required %} <span class="text-danger" aria-hidden="true">*</span>{% endif %}
+      </label>
+      {{ field }}
+      {% if field.help_text %}<div class="form-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+      {% if field.errors %}<div class="invalid-feedback d-block" id="{{ field.auto_id }}_error">{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}
+    </div>
+  {% endif %}
+{% endfor %}
