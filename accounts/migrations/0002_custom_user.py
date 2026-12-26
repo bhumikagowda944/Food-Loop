@@ -4,6 +4,23 @@ import accounts.models
 from django.db import migrations, models
 
 
+def fill_emails(apps, schema_editor):
+    # Users made before this migration logged in with a username and may have
+    # no email, or one with capitals. Give each a unique small-letter email.
+    User = apps.get_model("accounts", "User")
+    users = User.objects.using(schema_editor.connection.alias)
+    taken = set()
+    for user in users.order_by("id"):
+        email = (user.email or "").strip().lower()
+        if not email:
+            name = user.username.replace("@", ".")
+            email = f"{name}@foodloop.local".lower()
+        while email in taken:
+            email = f"{user.pk}.{email}"
+        taken.add(email)
+        user.email = email
+        user.save(update_fields=["email"])
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -11,6 +28,7 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.RunPython(fill_emails, migrations.RunPython.noop),
         migrations.AlterModelManagers(
             name='user',
             managers=[

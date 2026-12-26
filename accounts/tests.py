@@ -1,5 +1,9 @@
-from django.db import IntegrityError
-from django.test import TestCase
+"""accounts: tests. Accounts squad: users, roles, organizations, login."""
+
+from django.contrib.auth.hashers import make_password
+from django.db import IntegrityError, connection
+from django.db.migrations.executor import MigrationExecutor
+from django.test import TestCase, TransactionTestCase
 
 from accounts.models import User
 
@@ -35,3 +39,53 @@ class UserModelTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         self.assertTrue(User.objects.get(email="new@example.com").has_usable_password())
+
+    def test_login_ignores_capital_letters(self):
+        self.assertTrue(self.client.login(username="Sai@Example.com", password="Test@12345"))
+
+    def test_create_user_needs_email(self):
+        with self.assertRaises(ValueError):
+            User.objects.create_user("")
+
+    def test_superuser_defaults(self):
+        user = User.objects.create_superuser("boss@example.com", "Test@12345")
+        self.assertTrue(user.is_staff)
+        self.assertTrue(user.is_superuser)
+        self.assertEqual(user.status, "active")
+
+    def test_superuser_flags_cannot_be_false(self):
+        for flag in ("is_staff", "is_superuser"):
+            with self.assertRaises(ValueError):
+                User.objects.create_superuser("x@example.com", "Test@12345", **{flag: False})
+
+
+class OldUserMigrationTests(TransactionTestCase):
+    """Makes old username users at 0001, then applies 0002. Uses the test database only."""
+
+    def migrate(self, targets):
+        MigrationExecutor(connection).migrate(targets)
+
+    def test_old_users_survive_0002(self):
+        latest = MigrationExecutor(connection).loader.graph.leaf_nodes()
+        self.addCleanup(self.migrate, latest)
+        before = [("accounts", "0001_initial")]
+        self.migrate(before)
+        Old = MigrationExecutor(connection).loader.project_state(before).apps.get_model("accounts", "User")
+        password = make_password("Test@12345")
+        for username, email in [
+            ("first", ""),
+            ("second", ""),
+            ("rajath", "Rajath@Example.com"),
+            ("copy", "rajath@example.com"),
+        ]:
+            Old.objects.create(username=username, email=email, password=password)
+
+        self.migrate([("accounts", "0002_custom_user")])
+        self.migrate(latest)
+
+        emails = list(User.objects.order_by("id").values_list("email", flat=True))
+        self.assertEqual(emails[:3], [
+            "first@foodloop.local", "second@foodloop.local", "rajath@example.com",
+        ])
+        self.assertEqual(len(set(emails)), 4)
+        self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))

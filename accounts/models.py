@@ -1,9 +1,15 @@
+"""accounts: models. Accounts squad: users, roles, organizations, login."""
+
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
 
 class UserManager(BaseUserManager):
     use_in_migrations = True
+
+    def get_by_natural_key(self, email):
+        # Emails are saved in small letters (User.save), so login looks them up the same way.
+        return self.get(email=email.strip().lower())
 
     def create_user(self, email, password=None, **extra):
         if not email:
@@ -17,6 +23,10 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_staff", True)
         extra.setdefault("is_superuser", True)
         extra.setdefault("status", User.Status.ACTIVE)
+        if extra["is_staff"] is not True:
+            raise ValueError("Superuser must have is_staff=True")
+        if extra["is_superuser"] is not True:
+            raise ValueError("Superuser must have is_superuser=True")
         return self.create_user(email, password, **extra)
 
 

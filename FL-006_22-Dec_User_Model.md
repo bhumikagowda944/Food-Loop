@@ -7,7 +7,7 @@ I created the User model in the accounts app using AbstractUser. I removed the u
 
 Because there is no username, I added a small UserManager with create_user(), which needs an email and a password. Email is saved in small letters, and an empty phone is saved as nothing, so many users can leave the phone empty.
 
-I set AUTH_USER_MODEL in settings.py before the first migration, recreated my local database so the first migrate runs with the custom user, and created the migration file, which makes the user table in PostgreSQL.
+AUTH_USER_MODEL was already set in settings.py by FL-001. I created migration 0002, which adds my changes to the user table in PostgreSQL.
 
 Things I learned today:
 - AbstractUser already gives password handling, login and the active, staff and superuser fields, so I only add what is new.
@@ -15,4 +15,4 @@ Things I learned today:
 - A migration is the file that turns the model into a real table in the database.
 - AUTH_USER_MODEL must be set before the first migrate, because changing the user model later is hard.
 
-Next: Add the user admin page.
+Next: The user admin page is included in this pull request.
