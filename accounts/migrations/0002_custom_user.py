@@ -21,6 +21,11 @@ def fill_emails(apps, schema_editor):
         user.email = email
         user.save(update_fields=["email"])
 
+def activate_superusers(apps, schema_editor):
+    # Old superusers must stay usable. Everyone else stays pending.
+    User = apps.get_model("accounts", "User")
+    users = User.objects.using(schema_editor.connection.alias)
+    users.filter(is_superuser=True).update(status="active")
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -64,4 +69,5 @@ class Migration(migrations.Migration):
             name='email',
             field=models.EmailField(max_length=254, unique=True),
         ),
+        migrations.RunPython(activate_superusers, migrations.RunPython.noop),
     ]

@@ -79,9 +79,10 @@ class OldUserMigrationTests(TransactionTestCase):
             ("copy", "rajath@example.com"),
         ]:
             Old.objects.create(username=username, email=email, password=password)
+            Old.objects.filter(username="rajath").update(is_superuser=True)
 
         self.migrate([("accounts", "0002_custom_user")])
-        self.migrate(latest)
+        self.migrate(latest)    
 
         emails = list(User.objects.order_by("id").values_list("email", flat=True))
         self.assertEqual(emails[:3], [
@@ -89,3 +90,5 @@ class OldUserMigrationTests(TransactionTestCase):
         ])
         self.assertEqual(len(set(emails)), 4)
         self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))
+        self.assertEqual(User.objects.get(email="rajath@example.com").status, "active")
+        self.assertEqual(User.objects.get(email="first@foodloop.local").status, "pending")
