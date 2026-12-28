@@ -1,0 +1,285 @@
+import base64
+logo = base64.b64encode(open('logo_mark.png','rb').read()).decode()
+
+def svg(inner, size=20, fill='none', sw=1.8, cls=''):
+    return f'<svg class="ic {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="{fill}" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner}</svg>'
+P = {
+ 'back':'<path d="M20 12H4M10 6l-6 6 6 6"/>',
+ 'chev':'<path d="M9 5l7 7-7 7"/>',
+ 'down':'<path d="M6 9l6 6 6-6"/>',
+ 'pin':'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ 'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ 'check':'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ 'search':'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.5-4.5"/>',
+ 'list':'<path d="M4 7h16M4 12h16M4 17h10"/>',
+ 'compass':'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ 'bike':'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h4l4 8M10 8H8M13 12H8.5"/>',
+ 'user':'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',
+ 'bowl':'<path d="M3.5 12h17a8.5 8.5 0 01-17 0z"/><path d="M8 8.5c0-1.2 1-1.4 1-2.5M12 8.5c0-1.2 1-1.4 1-2.5M16 8.5c0-1.2 1-1.4 1-2.5"/>',
+ 'phone':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
+ 'bell':'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
+ 'warn':'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',
+ 'info':'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',
+ 'lock':'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ 'nav':'<path d="M4 11l16-7-7 16-2-7z"/>',
+ 'leaf':'<path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M5 19c3-5 6-8 10-10"/>',
+}
+def I(n,size=20,**k): return svg(P[n],size,**k)
+STAR='<path d="M12 3l2.8 6 6.2.7-4.7 4.3 1.3 6.5L12 17.3 6.4 20.5l1.3-6.5L3 9.7 9.2 9z"/>'
+def stars(n,total=5,size=22):
+    return ''.join(svg(STAR,size,fill=('#F58A07' if i<n else '#E3EBDD'),sw=0,cls='st') for i in range(total))
+
+CSS = '''
+:root{--forest:#0A3D12;--leaf:#2E7D0A;--orange:#F58A07;--mint:#EAF5E3;--ink:#10200F;--chili:#C8372D;--bg:#F7FAF4;--line:#DCE8D4;--muted:#5C6F58;--ot:#FFEBD2;--page:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+.H{font-family:Poppins,sans-serif;font-weight:700}
+.sheet{width:794px;height:1123px;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.topbar{height:10px;background:var(--forest)}
+.pad{padding:0 40px}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.hd{display:flex;gap:18px;align-items:center;margin-top:22px}
+.hd img{width:92px;height:auto}
+.hd h1{font:700 26px/1.15 Poppins;color:var(--forest)}
+.crumb{font-size:12.5px;color:var(--muted);margin-top:6px}
+.path{display:inline-block;margin-top:14px;font:600 12px 'DejaVu Sans Mono',monospace;background:var(--mint);border:1px solid var(--line);padding:6px 12px;border-radius:10px;color:var(--forest)}
+.pal{display:flex;gap:10px;margin-top:12px}
+.pal div{flex:1}.pal i{display:block;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.05)}
+.pal b{display:block;font:600 11px Inter;margin-top:6px}.pal span{font-size:10px;color:var(--muted)}
+.rule{border:0;border-top:1px solid var(--line);margin:12px 0 0}
+.sec{font:700 21px Poppins;color:var(--forest);margin-top:14px}
+.secsub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.labels{display:flex;gap:34px;margin-top:12px}
+.lab{width:323px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.lab b{font:600 13px Inter;color:var(--forest);background:var(--mint);border:1px solid var(--line);padding:6px 12px;border-radius:12px}
+.row{display:flex;gap:34px;margin-top:10px}
+.zw{zoom:.85}
+/* phone */
+.phone{width:380px;height:780px;border:10px solid var(--forest);border-radius:46px;background:var(--bg);position:relative;overflow:hidden}
+.sb{height:40px;padding:12px 22px 0;display:flex;justify-content:space-between;font:600 13px Inter}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.bodyc{flex:1;min-height:0;overflow:hidden;padding:0 16px;position:relative}
+.nav{height:70px;border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-around;padding:8px 6px 0}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#4E6249;width:76px}
+.nav .pill{width:44px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.nav .on{color:var(--forest);font-weight:700}.nav .on .pill{background:var(--mint)}
+.home{position:absolute;bottom:7px;left:50%;margin-left:-60px;width:120px;height:4px;border-radius:2px;background:var(--ink)}
+.bar{height:46px;display:flex;align-items:center;gap:12px;font:600 15px Poppins}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:18px;border:1px solid #CFE0C6;background:#fff;font:500 13px Inter;white-space:nowrap}
+.chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tag{display:inline-flex;align-items:center;gap:4px;font:600 11px Inter;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.tm{background:var(--mint);color:var(--leaf)}.to{background:var(--ot);color:#9A5200}.tr{background:#FBE3E0;color:var(--chili)}.tf{background:var(--forest);color:#fff}.tw{background:#fff;color:var(--forest);border:1px solid var(--line)}
+.btn{height:50px;border-radius:14px;background:var(--forest);color:#fff;font:600 15px Inter;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.o{background:#fff;color:var(--forest);border:1.5px solid var(--forest)}
+.btn.s{height:44px;font-size:13.5px;border-radius:12px}
+.muted{color:var(--muted)}.sm{font-size:12px}.xs{font-size:11px}
+.bold{font-weight:700}.pt{font:600 14px Poppins}
+.sw{width:46px;height:26px;border-radius:13px;background:var(--leaf);position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.prog{height:8px;border-radius:4px;background:#E3EBDD;overflow:hidden}.prog i{display:block;height:100%}
+.errbox{background:#FBE3E0;border:1px solid #F0B9B3;color:#8E2219;border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.warnbox{background:var(--ot);border:1px solid #F7CF9C;color:#8A4B00;border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.okbox{background:var(--mint);border:1px solid var(--line);color:var(--forest);border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.st{display:inline-block}
+.cta{border-top:1px solid var(--line);background:#fff;padding:12px 16px 26px}
+/* table + boxes */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--forest);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+tr:nth-child(even) td{background:#FAFCF8}td:first-child{font-weight:700;width:150px}
+.boxes{display:flex;gap:14px;margin-top:22px}
+.bx{flex:1;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.bx h4{font:700 13px Poppins;color:var(--forest);margin-bottom:6px}.bx p{font-size:12px;line-height:1.5;color:#2F4430}
+'''
+
+def status(): return '<div class="sb"><span>9:41</span><span>5G • 100%</span></div>'
+def nav(active):
+    items=[('Explore','compass'),('My Claims (2)','list'),('Volunteer','bike'),('Profile','user')]
+    h=''
+    for i,(t,ic) in enumerate(items):
+        h+=f'<div class="{"on" if i==active else ""}"><span class="pill">{I(ic,20)}</span>{t}</div>'
+    return f'<div class="nav">{h}</div><div class="home"></div>'
+def phone(body, navidx=None, cta=None, extra=''):
+    n = nav(navidx) if navidx is not None else (f'{cta}<div class="home"></div>' if cta else '<div class="home"></div>')
+    return f'<div class="phone"><div class="scr">{status()}<div class="bodyc">{body}</div>{n}</div>{extra}</div>'
+
+# ---------- screen 7: map ----------
+def mappin(x,y,txt,color,r=30):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}" fill-opacity=".16" stroke="{color}" stroke-dasharray="4 4"/>'
+            f'<path d="M{x} {y+16} C{x-16} {y-2} {x-13} {y-19} {x} {y-19} C{x+13} {y-19} {x+16} {y-2} {x} {y+16}z" fill="{color}" stroke="#fff" stroke-width="2"/>'
+            f'<text x="{x}" y="{y-3}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10" fill="#fff">{txt}</text>')
+mapsvg = f'''<svg width="328" height="372" viewBox="0 0 328 372" style="display:block;border-radius:18px">
+<rect width="328" height="372" fill="#EEF5E8"/>
+<path d="M-10 70 Q80 40 150 90 T340 70" stroke="#fff" stroke-width="14" fill="none"/>
+<path d="M60 -10 L90 130 L70 250 L110 390" stroke="#fff" stroke-width="12" fill="none"/>
+<path d="M-10 260 L340 210" stroke="#fff" stroke-width="10" fill="none"/>
+<path d="M230 -10 L250 380" stroke="#fff" stroke-width="8" fill="none"/>
+<path d="M-10 160 L340 150" stroke="#DCE8D4" stroke-width="3" fill="none"/>
+<path d="M150 -10 L170 390" stroke="#DCE8D4" stroke-width="3" fill="none"/>
+<ellipse cx="270" cy="300" rx="60" ry="40" fill="#DCEBD2"/><ellipse cx="40" cy="330" rx="44" ry="28" fill="#DCEBD2"/>
+<circle cx="165" cy="125" r="104" fill="none" stroke="#2E7D0A" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="132" y="12" width="66" height="20" rx="10" fill="#fff" stroke="#DCE8D4"/><text x="165" y="26" text-anchor="middle" font-family="Inter" font-weight="600" font-size="10" fill="#2E7D0A">3 km radius</text>
+{mappin(212,72,'45','#0A3D12')}
+{mappin(108,150,'30','#F58A07')}
+{mappin(246,158,'120','#2E7D0A')}
+<circle cx="165" cy="128" r="22" fill="#2E7D0A" fill-opacity=".15"/><circle cx="165" cy="128" r="8" fill="#0A3D12" stroke="#fff" stroke-width="3"/>
+<text x="165" y="156" text-anchor="middle" font-family="Inter" font-weight="600" font-size="10" fill="#0A3D12">You</text>
+</svg>'''
+s7 = phone(f'''
+<div class="xs muted" style="margin-top:2px">Receiving for Sunrise Kitchen</div>
+<div class="H" style="font-size:18px;color:var(--forest);display:flex;align-items:center;gap:6px;margin:2px 0 10px">{I('pin',18)} Koramangala, 560034 {I('down',16)}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+ <div style="display:flex;background:#E3EBDD;border-radius:22px;padding:3px"><span class="chip" style="border:0;background:transparent;height:34px">List</span><span class="chip on" style="height:34px">Map</span></div>
+ <span class="tag tw">{I('info',14)} Pins show the area only</span>
+</div>
+<div style="position:relative">{mapsvg}
+ <div class="card" style="position:absolute;left:8px;right:8px;bottom:8px;padding:12px;box-shadow:0 6px 18px rgba(10,61,18,.14)">
+  <div style="width:36px;height:4px;border-radius:2px;background:#CFE0C6;margin:-4px auto 8px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag tm">{I('check',12)} FSSAI verified</span><span class="bold sm">1.0 km</span></div>
+  <div class="pt" style="margin-top:6px">Hyderabadi Veg Biryani &amp; Raita</div>
+  <div class="xs muted">Spice Route Kitchen · Koramangala</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div><b style="color:var(--leaf);font:700 14px Poppins">45 meals</b><div class="xs muted">Pickup by 10:30 PM</div></div><span class="btn s" style="padding:0 16px">View &amp; Claim →</span></div>
+ </div>
+</div>''', navidx=0)
+
+# ---------- screen 8: claim confirmed ----------
+s8 = phone(f'''
+<div style="text-align:center;margin-top:8px">
+ <div style="width:76px;height:76px;border-radius:50%;background:var(--mint);margin:0 auto;display:flex;align-items:center;justify-content:center"><div style="width:52px;height:52px;border-radius:50%;background:var(--leaf);color:#fff;display:flex;align-items:center;justify-content:center">{I('check',30,sw=2.6)}</div></div>
+ <div class="H" style="font-size:22px;margin-top:10px;color:var(--forest)">Claim confirmed</div>
+ <div class="sm muted">45 meals are reserved for Sunrise Kitchen</div>
+</div>
+<div class="card" style="margin-top:14px">
+ <div class="bold sm" style="margin-bottom:8px">Pickup details</div>
+ <div style="display:flex;gap:10px"><span style="color:var(--leaf)">{I('pin',18)}</span><div><div class="bold" style="font-size:13.5px">Spice Route Kitchen</div><div class="sm muted">14, 5th Cross, Koramangala 4th Block, 560034</div></div></div>
+ <div style="display:flex;gap:10px;margin-top:10px"><span style="color:var(--leaf)">{I('clock',18)}</span><div><div class="bold" style="font-size:13.5px">Today, 9:45–10:00 PM</div><div class="sm muted">Pickup window you chose</div></div></div>
+ <div style="display:flex;gap:10px;margin-top:10px;align-items:center"><span style="color:var(--leaf)">{I('bike',18)}</span><div style="flex:1"><div class="bold" style="font-size:13.5px">Volunteer rider requested</div></div><span class="tag to">Finding a rider</span></div>
+</div>
+<div class="card" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+ <div><div class="sm muted">Handover PIN</div><div class="xs muted">Needed at pickup</div></div>
+ <div style="display:flex;gap:6px">{''.join(f'<span style="width:38px;height:46px;border:1.5px solid #CFE0C6;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 22px Poppins;background:#fff">{d}</span>' for d in '7492')}</div>
+</div>
+<div class="okbox" style="margin-top:10px">{I('lock',16)}<span>The exact address and PIN are shown only after you confirm. You can cancel until pickup starts.</span></div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px"><div class="btn">View in My claims</div><div class="btn o s">{I('nav',16)} Get directions</div></div>
+''', navidx=1)
+
+# ---------- screen 9: delivery + rating ----------
+s9 = phone(f'''
+<div class="bar"><span>{I('back',22)}</span><span>Delivery received?</span></div>
+<div class="card" style="display:flex;gap:12px;align-items:center">
+ <div style="width:46px;height:46px;border-radius:12px;background:var(--mint);color:var(--leaf);display:flex;align-items:center;justify-content:center">{I('bowl',26)}</div>
+ <div style="flex:1"><div class="bold" style="font-size:13.5px">Hyderabadi Veg Biryani &amp; Raita</div><div class="xs muted">45 meals · Spice Route Kitchen</div><div class="xs muted">Delivered by Arjun K. at 9:58 PM</div></div>
+</div>
+<div class="bold" style="font-size:13.5px;margin:12px 0 8px">Did you receive all the meals?</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+ <div class="card" style="padding:11px 14px;border:1.5px solid var(--leaf);background:var(--mint);display:flex;gap:10px;align-items:center"><span style="width:18px;height:18px;border-radius:50%;border:5px solid var(--leaf);background:#fff"></span><b style="font-size:13px">Yes, all 45 meals</b></div>
+ <div class="card" style="padding:11px 14px;display:flex;gap:10px;align-items:center"><span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #9DB394"></span><span style="font-size:13px">Fewer than expected</span></div>
+</div>
+<div class="bold" style="font-size:13.5px;margin:14px 0 8px">Rate your experience</div>
+<div class="card" style="padding:12px 14px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="sm">Donor · Spice Route Kitchen</span><span>{stars(5,5,20)}</span></div>
+ <div style="height:1px;background:var(--line);margin:10px 0"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="sm">Volunteer · Arjun K.</span><span>{stars(4,5,20)}</span></div>
+ <div style="margin-top:10px;border:1px solid #CFE0C6;border-radius:10px;height:48px;padding:8px 10px;font-size:12px;color:#8FA487">Add a comment (optional)</div>
+</div>
+<div class="okbox" style="margin-top:10px">{I('leaf',16)}<span><b>45 meals saved</b> (about 18 kg) from going to waste. Thank you!</span></div>
+''', cta=f'<div class="cta"><div class="btn">Confirm and rate</div><div style="text-align:center;margin-top:8px;font:600 12.5px Inter;color:var(--chili)">Report a problem</div></div>')
+
+# ---------- screen 10: empty state ----------
+s10 = phone(f'''
+<div class="xs muted" style="margin-top:2px">Receiving for Sunrise Kitchen</div>
+<div class="H" style="font-size:18px;color:var(--forest);display:flex;align-items:center;gap:6px;margin:2px 0 10px">{I('pin',18)} Koramangala, 560034 {I('down',16)}</div>
+<div style="display:flex;align-items:center;gap:8px;border:1px solid #CFE0C6;background:#fff;border-radius:14px;height:46px;padding:0 14px;color:#7F9577;font-size:13px">{I('search',18)} Search surplus meals, donors...</div>
+<div style="display:flex;gap:8px;margin:12px 0"><span class="chip on" style="padding:0 14px">All (0)</span><span class="chip" style="gap:6px">Veg only ✕</span><span class="chip">Expiring soon</span></div>
+<div style="text-align:center;margin-top:30px">
+ <div style="width:92px;height:92px;border-radius:50%;background:var(--mint);margin:0 auto;display:flex;align-items:center;justify-content:center;color:var(--leaf);position:relative">{I('bowl',44)}</div>
+ <div class="H" style="font-size:19px;margin-top:16px;color:var(--forest)">No food nearby right now</div>
+ <div class="sm muted" style="margin:6px 18px 0;line-height:1.5">Nothing matches within 3 km with Veg only on. Try a wider search, or we can tell you when new food is posted.</div>
+</div>
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:10px"><div class="btn">Search up to 10 km</div><div class="btn o s">Clear filters</div></div>
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:12px"><span style="color:var(--leaf)">{I('bell',22)}</span><div style="flex:1"><div class="bold" style="font-size:13px">Food alerts</div><div class="xs muted">Notify me when food is posted within 3 km</div></div><span class="sw"></span></div>
+''', navidx=0)
+
+# ---------- screen 11: claim errors ----------
+s11 = phone(f'''
+<div class="bar"><span>{I('back',22)}</span><span>Claim surplus food</span><span class="tag tr" style="margin-left:auto">Max 10</span></div>
+<div class="errbox">{I('warn',18)}<span><b>Only 12 meals are left.</b> Another receiver claimed some while you were deciding.</span></div>
+<div class="card" style="margin-top:10px;padding:12px"><div class="pt">Hyderabadi Veg Biryani &amp; Raita</div><div class="xs muted">Spice Route Kitchen · 1.0 km</div></div>
+<div class="card" style="margin-top:10px">
+ <div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">How many meals?</b><span class="xs muted">12 left</span></div>
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;border:2px solid var(--chili);border-radius:14px;height:58px;padding:0 14px">
+  <span style="width:36px;height:36px;border-radius:10px;background:var(--mint);display:flex;align-items:center;justify-content:center;color:var(--forest);font:700 20px Inter">−</span>
+  <span class="H" style="font-size:24px">10 <span style="font:500 13px Inter;color:var(--muted)">meals</span></span>
+  <span style="width:36px;height:36px;border-radius:10px;background:#E8EEE3;display:flex;align-items:center;justify-content:center;color:#9DB394;font:700 20px Inter">+</span>
+ </div>
+ <div style="color:var(--chili);font-size:12px;margin-top:6px;font-weight:600">Limit reached: your daily capacity allows 10 more meals today.</div>
+</div>
+<div class="card" style="margin-top:10px">
+ <div style="display:flex;justify-content:space-between;font-size:12.5px"><b>Daily capacity</b><span class="muted">140 of 150 used</span></div>
+ <div class="prog" style="margin-top:8px"><i style="width:93%;background:var(--orange)"></i></div>
+ <div class="xs muted" style="margin-top:6px">Resets at midnight. Ask the donor to split the rest with another receiver.</div>
+</div>
+<div class="warnbox" style="margin-top:10px">{I('clock',16)}<span>If the food passes its best-before time while you wait, the claim is blocked automatically.</span></div>
+''', cta=f'<div class="cta"><div class="btn">Confirm claim (10 meals)</div></div>')
+
+# ---------- screen 12: volunteer delivery ----------
+def seg(c): return f'<span style="flex:1;height:5px;border-radius:3px;background:{c}"></span>'
+s12 = phone(f'''
+<div style="display:flex;gap:4px;margin-top:2px">{seg('#2E7D0A')}{seg('#2E7D0A')}{seg('#2E7D0A')}{seg('#F58A07')}</div>
+<div class="bar" style="margin-top:2px"><span>{I('back',22)}</span><span>Step 4 of 4</span><span class="muted" style="margin-left:auto;font:600 12px Inter">#FL-2084</span></div>
+<div class="H" style="font-size:22px">Deliver the food</div>
+<div class="sm muted" style="margin-top:2px">Take it straight to the drop-off. Keep the trays covered.</div>
+<div class="card" style="margin-top:12px;padding:12px">
+ <div style="display:flex;gap:10px"><span style="color:var(--leaf)">{I('pin',20)}</span><div style="flex:1"><div class="bold" style="font-size:13.5px">Sunrise Community Kitchen</div><div class="sm muted">22, 1st Main, Koramangala, 560034</div></div></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><div class="btn s o" style="flex:1">{I('nav',15)} Directions</div><div class="btn s o" style="flex:1">{I('phone',15)} Call Priya</div></div>
+</div>
+<div class="card" style="margin-top:10px;padding:14px">
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;gap:10px;align-items:center"><span style="width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;display:flex;align-items:center;justify-content:center">{I('check',14,sw=3)}</span><div style="flex:1"><b style="font-size:13px">Picked up</b><div class="xs muted">9:52 PM · photo saved</div></div></div>
+  <div style="display:flex;gap:10px;align-items:center"><span style="width:24px;height:24px;border-radius:50%;border:3px solid var(--orange);background:#fff"></span><div style="flex:1"><b style="font-size:13px">On the way</b><div class="xs muted">1.8 km · about 8 mins</div></div><span class="tag to">Now</span></div>
+  <div style="display:flex;gap:10px;align-items:center;opacity:.65"><span style="width:24px;height:24px;border-radius:50%;border:2px solid #B9CDB0;background:#fff"></span><div><b style="font-size:13px">Delivered</b><div class="xs muted">You tap Mark as delivered</div></div></div>
+  <div style="display:flex;gap:10px;align-items:center;opacity:.65"><span style="width:24px;height:24px;border-radius:50%;border:2px solid #B9CDB0;background:#fff"></span><div><b style="font-size:13px">Receiver confirms</b><div class="xs muted">Priya confirms and rates</div></div></div>
+ </div>
+</div>
+''', cta=f'<div class="cta"><div class="btn">Mark as delivered</div><div style="text-align:center;margin-top:8px;font:600 12.5px Inter;color:var(--chili)">Report a problem</div></div>')
+
+def page(n, inner, head=False):
+    return f'<div class="sheet"><div class="topbar"></div>{inner}<div class="foot"><span>FoodLoop • docs/wireframes/claims/ (Part 2: extra screens &amp; edge states)</span><span>Page {n} of 4</span></div></div>'
+
+palette = ''.join(f'<div><i style="background:{c}"></i><b>{n} {c}</b><span>{d}</span></div>' for n,c,d in [('Forest','#0A3D12','Buttons, headers'),('Leaf','#2E7D0A','Links, focus, done'),('Orange','#F58A07','Accent, pending'),('Mint','#EAF5E3','Tints, chips'),('Ink','#10200F','Primary text'),('Chili','#C8372D','Urgent alerts')])
+
+def two(l1,t1,s1,l2,t2,s2,p1,p2):
+    return f'''<div class="pad"><div class="labels"><div class="lab"><b>{l1} {t1}</b><span>{s1}</span></div><div class="lab"><b>{l2} {t2}</b><span>{s2}</span></div></div>
+<div class="row"><div class="zw">{p1}</div><div class="zw">{p2}</div></div></div>'''
+
+p1 = page(1, f'''<div class="pad"><div class="hd"><img src="data:image/png;base64,{logo}"><div><h1>FoodLoop: claims &amp; volunteer wireframes, part 2 (mobile)</h1><div class="crumb">7 Map view › 8 Claim confirmed › 9 Delivery &amp; rating › 10 Empty state › 11 Claim errors › 12 Deliver</div></div></div>
+<span class="path">docs/wireframes/claims/</span><div class="pal">{palette}</div><hr class="rule">
+<div class="sec">Screens 7–8: Map Discovery &amp; Claim Confirmation</div><div class="secsub">Persona: Priya Nair • Sunrise Community Kitchen (Koramangala, 560034) • continues screens 1–6</div></div>
+{two('7','Map view','Receiver · Discovery','8','Claim confirmed','Address &amp; PIN revealed',s7,s8)}''')
+p2 = page(2, f'''<div class="pad"><div class="sec" style="margin-top:90px">Screens 9–10: Delivery Confirmation &amp; Empty State</div><div class="secsub">The receiver closes the loop and rates; the list never shows a blank screen</div></div>
+{two('9','Delivery &amp; rating','Receiver · Closing the loop','10','Empty state','No listings match',s9,s10)}''')
+p3 = page(3, f'''<div class="pad"><div class="sec" style="margin-top:90px">Screens 11–12: Claim Errors &amp; Volunteer Delivery</div><div class="secsub">Capacity and stock limits shown clearly; the volunteer finishes the run (#FL-2084)</div></div>
+{two('11','Claim errors','Stock &amp; capacity limits','12','Deliver','Volunteer · Drop-off',s11,s12)}''')
+p4 = page(4, f'''<div class="pad"><div class="sec" style="margin-top:40px">Handoff spec: part 2</div><div class="secsub">What each new screen must check, and how it behaves when data is missing or wrong</div>
+<table style="margin-top:16px"><tr><th>Screen</th><th>Primary verification / rule</th><th>Empty / edge-state behaviour</th></tr>
+<tr><td>7 Map view</td><td>Pins show the area only (rounded to about 1 km). Radius circle matches the current search radius.</td><td>No pins in range: show the empty state (screen 10). Location off: ask for the area or pincode.</td></tr>
+<tr><td>8 Claim confirmed</td><td>Reveal the exact address and handover PIN only after the claim is saved. Show the pickup window.</td><td>If the donor cancels later, show a red banner on My claims and send a notification.</td></tr>
+<tr><td>9 Delivery &amp; rating</td><td>Receiver confirms the meals received, then rates the donor and volunteer (1 to 5 stars). One rating per pair.</td><td>“Fewer than expected” asks for the count received and offers Report a problem (complaint).</td></tr>
+<tr><td>10 Empty state</td><td>Offer to widen the radius to 10 km, clear filters, and turn on food alerts.</td><td>Alerts already on: show “We will notify you” with the current radius.</td></tr>
+<tr><td>11 Claim errors</td><td>Meals cannot exceed the remaining meals or the daily capacity. Checked again on the server when saving.</td><td>If stock reaches 0: disable Confirm and show “All claimed”. Past best-before: block the claim.</td></tr>
+<tr><td>12 Deliver</td><td>Volunteer taps Mark as delivered after pickup. The receiver then confirms and both sides can rate.</td><td>Receiver does not confirm: remind after 30 minutes. Problem on the road: Report a problem.</td></tr></table>
+<div class="boxes">
+<div class="bx"><h4>Mobile first</h4><p>Screens are drawn at 360 px wide. Buttons and inputs are at least 44 px tall so they are easy to tap.</p></div>
+<div class="bx"><h4>Colour meaning</h4><p>Forest for main actions, Leaf for done and links, Orange for pending and warnings, Chili for urgent alerts and errors.</p></div>
+<div class="bx"><h4>To confirm with the team</h4><p>Round distances to 0.5 km. Say “meals” or “portions” everywhere. Allergens, time slots and tray photos need new fields in the schema.</p></div>
+</div></div>''')
+
+html=f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}@page{{size:794px 1123px;margin:0}}</style></head><body>{p1}{p2}{p3}{p4}</body></html>'
+open('part2.html','w').write(html)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(); pg=b.new_page(); pg.set_content(html); pg.wait_for_timeout(500)
+    pg.pdf(path='/mnt/user-data/outputs/FoodLoop-claims-volunteer-wireframes-part2.pdf',width='794px',height='1123px',print_background=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
+    b.close()
+print('done')
