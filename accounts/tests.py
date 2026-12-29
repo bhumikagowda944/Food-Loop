@@ -1,16 +1,20 @@
+
 """accounts: tests. Accounts squad: users, roles, organizations, login."""
 
 from django.contrib.auth.hashers import make_password
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, connection
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 
-from accounts.models import User
+from accounts.models import User, Organization, OrgType
 
 
 class UserModelTests(TestCase):
     def setUp(self):
-        User.objects.create_user("sai@example.com", "Test@12345", phone="9876543210")
+        User.objects.create_user(
+            "sai@example.com", "Test@12345", phone="9876543210"
+        )
 
     def test_email_must_be_unique(self):
         with self.assertRaises(IntegrityError):
@@ -18,7 +22,9 @@ class UserModelTests(TestCase):
 
     def test_phone_must_be_unique(self):
         with self.assertRaises(IntegrityError):
-            User.objects.create_user("other@example.com", "Test@12345", phone="9876543210")
+            User.objects.create_user(
+                "other@example.com", "Test@12345", phone="9876543210"
+            )
 
     def test_many_users_can_have_no_phone(self):
         User.objects.create_user("a@example.com", "Test@12345")
@@ -33,15 +39,26 @@ class UserModelTests(TestCase):
     def test_admin_can_add_user(self):
         admin = User.objects.create_superuser("admin@example.com", "Test@12345")
         self.client.force_login(admin)
-        response = self.client.post("/admin/accounts/user/add/", {
-            "email": "new@example.com", "phone": "",
-            "password1": "Str0ng@Pass99", "password2": "Str0ng@Pass99",
-        })
+        response = self.client.post(
+            "/admin/accounts/user/add/",
+            {
+                "email": "new@example.com",
+                "phone": "",
+                "password1": "Str0ng@Pass99",
+                "password2": "Str0ng@Pass99",
+            },
+        )
         self.assertEqual(response.status_code, 302)
-        self.assertTrue(User.objects.get(email="new@example.com").has_usable_password())
+        self.assertTrue(
+            User.objects.get(email="new@example.com").has_usable_password()
+        )
 
     def test_login_ignores_capital_letters(self):
-        self.assertTrue(self.client.login(username="Sai@Example.com", password="Test@12345"))
+        self.assertTrue(
+            self.client.login(
+                username="Sai@Example.com", password="Test@12345"
+            )
+        )
 
     def test_create_user_needs_email(self):
         with self.assertRaises(ValueError):
@@ -56,11 +73,13 @@ class UserModelTests(TestCase):
     def test_superuser_flags_cannot_be_false(self):
         for flag in ("is_staff", "is_superuser"):
             with self.assertRaises(ValueError):
-                User.objects.create_superuser("x@example.com", "Test@12345", **{flag: False})
+                User.objects.create_superuser(
+                    "x@example.com", "Test@12345", **{flag: False}
+                )
 
 
 class OldUserMigrationTests(TransactionTestCase):
-    """Makes old username users at 0001, then applies 0002. Uses the test database only."""
+    """Makes old username users at 0001, then applies 0002. Uses test DB only."""
 
     def migrate(self, targets):
         MigrationExecutor(connection).migrate(targets)
@@ -70,7 +89,11 @@ class OldUserMigrationTests(TransactionTestCase):
         self.addCleanup(self.migrate, latest)
         before = [("accounts", "0001_initial")]
         self.migrate(before)
-        Old = MigrationExecutor(connection).loader.project_state(before).apps.get_model("accounts", "User")
+
+        Old = MigrationExecutor(connection).loader.project_state(
+            before
+        ).apps.get_model("accounts", "User")
+
         password = make_password("Test@12345")
         for username, email in [
             ("first", ""),
@@ -82,13 +105,58 @@ class OldUserMigrationTests(TransactionTestCase):
             Old.objects.filter(username="rajath").update(is_superuser=True)
 
         self.migrate([("accounts", "0002_custom_user")])
-        self.migrate(latest)    
+        self.migrate(latest)
 
         emails = list(User.objects.order_by("id").values_list("email", flat=True))
-        self.assertEqual(emails[:3], [
-            "first@foodloop.local", "second@foodloop.local", "rajath@example.com",
-        ])
+        self.assertEqual(
+            emails[:3],
+            [
+                "first@foodloop.local",
+                "second@foodloop.local",
+                "rajath@example.com",
+            ],
+        )
         self.assertEqual(len(set(emails)), 4)
-        self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))
-        self.assertEqual(User.objects.get(email="rajath@example.com").status, "active")
-        self.assertEqual(User.objects.get(email="first@foodloop.local").status, "pending")
+        self.assertTrue(
+            self.client.login(
+                username="First@FoodLoop.local", password="Test@12345"
+            )
+        )
+        self.assertEqual(
+            User.objects.get(email="rajath@example.com").status, "active"
+        )
+        self.assertEqual(
+            User.objects.get(email="first@foodloop.local").status, "pending"
+        )
+
+
+class OrganizationPincodeTests(TestCase):
+    def create_organization(self, pincode):
+        return Organization(
+            name="Test Organization",
+            type=OrgType.NGO,
+            license_no="",
+            address="Test Address",
+            area="Bengaluru",
+            pincode=pincode,
+        )
+
+    def test_valid_six_digit_pincode(self):
+        organization = self.create_organization("560001")
+        organization.full_clean()
+        self.assertEqual(organization.pincode, "560001")
+
+    def test_pincode_with_less_than_six_digits_is_invalid(self):
+        organization = self.create_organization("56001")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
+
+    def test_pincode_with_more_than_six_digits_is_invalid(self):
+        organization = self.create_organization("5600011")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
+
+    def test_pincode_with_letters_is_invalid(self):
+        organization = self.create_organization("56AB01")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
