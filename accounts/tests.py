@@ -33,10 +33,15 @@ class UserModelTests(TestCase):
     def test_admin_can_add_user(self):
         admin = User.objects.create_superuser("admin@example.com", "Test@12345")
         self.client.force_login(admin)
-        response = self.client.post("/admin/accounts/user/add/", {
-            "email": "new@example.com", "phone": "",
-            "password1": "Str0ng@Pass99", "password2": "Str0ng@Pass99",
-        })
+        response = self.client.post(
+            "/admin/accounts/user/add/",
+            {
+                "email": "new@example.com",
+                "phone": "",
+                "password1": "Str0ng@Pass99",
+                "password2": "Str0ng@Pass99",
+            },
+        )
         self.assertEqual(response.status_code, 302)
         self.assertTrue(User.objects.get(email="new@example.com").has_usable_password())
 
@@ -82,12 +87,17 @@ class OldUserMigrationTests(TransactionTestCase):
             Old.objects.filter(username="rajath").update(is_superuser=True)
 
         self.migrate([("accounts", "0002_custom_user")])
-        self.migrate(latest)    
+        self.migrate(latest)
 
         emails = list(User.objects.order_by("id").values_list("email", flat=True))
-        self.assertEqual(emails[:3], [
-            "first@foodloop.local", "second@foodloop.local", "rajath@example.com",
-        ])
+        self.assertEqual(
+            emails[:3],
+            [
+                "first@foodloop.local",
+                "second@foodloop.local",
+                "rajath@example.com",
+            ],
+        )
         self.assertEqual(len(set(emails)), 4)
         self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))
         self.assertEqual(User.objects.get(email="rajath@example.com").status, "active")

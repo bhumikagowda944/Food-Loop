@@ -11,6 +11,33 @@ Read this once before your first PR. Every rule here is checked in reviews.
 5. **A teammate reviews before you merge.** Your reviewer is the "Review:" name in the task's Remarks. Merge only after they approve.
 6. **Never commit secrets or junk:** `.env`, `venv/`, `__pycache__/`, `media/`, `staticfiles/`. The `.gitignore` already skips them; don't force them in.
 
+## Once per laptop: ruff and pre-commit
+
+ruff checks the Python code (unused imports, likely bugs, line length 120) and formats it the same way for everyone. pre-commit runs ruff by itself every time you commit.
+
+In the project folder, with your venv on:
+
+```bash
+pip install -r requirements-dev.txt
+pre-commit install
+```
+
+Now `git commit` runs ruff first:
+
+- If ruff fixed something, the commit stops. Run `git add` on the same files and commit again.
+- If ruff found something it can't fix, read the message, fix that line, then `git add` and commit again.
+
+Run it on the whole repo yourself:
+
+```bash
+ruff check .            # find problems
+ruff check --fix .      # fix what ruff can
+ruff format .           # format every file
+pre-commit run --all-files
+```
+
+The settings are in `pyproject.toml`. Don't change them in a feature PR.
+
 ## Step by step
 
 Start a task:
