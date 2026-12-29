@@ -10,5 +10,6 @@ def home(request):
     with connection.cursor() as cursor:
         cursor.execute("SHOW server_version")
         version = cursor.fetchone()[0].split()[0]
-    return HttpResponse(f"Food Loop is running.\nDatabase: PostgreSQL {version}\n",
-                        content_type="text/plain; charset=utf-8")
+    return HttpResponse(
+        f"Food Loop is running.\nDatabase: PostgreSQL {version}\n", content_type="text/plain; charset=utf-8"
+    )

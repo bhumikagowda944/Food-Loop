@@ -501,8 +501,11 @@ python manage.py demo_data            # demo kitchens, NGOs, volunteers, sales a
 ### 8. Install the pre-commit hooks
 
 ```bash
+pip install -r requirements-dev.txt
 pre-commit install
 ```
+
+From now on every commit runs ruff first. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 9. Run the development server
 
