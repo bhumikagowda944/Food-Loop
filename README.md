@@ -1,5 +1,7 @@
 # FoodLoop
 
+[![CI](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml/badge.svg)](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml)
+
 **Plan smart. Waste less. Share more.**
 
 FoodLoop is a Django web platform designed to reduce food waste across the food service lifecycle, from kitchen planning to surplus redistribution. It combines two integrated modules:
