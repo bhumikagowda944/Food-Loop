@@ -1,5 +1,7 @@
 # FoodLoop
 
+[![CI](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml/badge.svg)](https://github.com/bhumikagowda944/Food-Loop/actions/workflows/ci.yml)
+
 **Plan smart. Waste less. Share more.**
 
 FoodLoop is a Django web platform designed to reduce food waste across the food service lifecycle, from kitchen planning to surplus redistribution. It combines two integrated modules:
@@ -501,8 +503,11 @@ python manage.py demo_data            # demo kitchens, NGOs, volunteers, sales a
 ### 8. Install the pre-commit hooks
 
 ```bash
+pip install -r requirements-dev.txt
 pre-commit install
 ```
+
+From now on every commit runs ruff first. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 9. Run the development server
 

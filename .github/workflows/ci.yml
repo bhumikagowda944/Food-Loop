@@ -1,0 +1,72 @@
+# Checks every PR and every push to main (FL-004).
+# lint: ruff, with the settings in pyproject.toml.
+# test: Django's checks, missing migrations and all tests, on PostgreSQL 18 like SETUP.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: ruff check
+        run: ruff check --output-format=github .
+      - name: ruff format
+        run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: foodloop
+          POSTGRES_PASSWORD: foodloop
+          POSTGRES_DB: foodloop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U foodloop"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Only for this throwaway CI database. Real keys live in your own .env, never here.
+      SECRET_KEY: ci-only-not-a-real-secret
+      DEBUG: "False"
+      DB_NAME: foodloop
+      DB_USER: foodloop
+      DB_PASSWORD: foodloop
+      DB_HOST: localhost
+      DB_PORT: "5432"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Django checks
+        run: python manage.py check
+      - name: No missing migrations
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests
+        run: python manage.py test

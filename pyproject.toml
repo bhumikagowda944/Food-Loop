@@ -1,0 +1,20 @@
+# Settings for ruff, the linter and formatter (FL-005).
+# Check:  ruff check .      Fix what it can:  ruff check --fix .
+# Format: ruff format .     pre-commit runs both on every commit (see CONTRIBUTING.md).
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# Django writes migrations itself: don't lint or reformat them.
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings (trailing spaces, missing last newline)
+    "F",   # pyflakes (unused imports, undefined names)
+    "I",   # import order
+    "B",   # likely bugs
+    "UP",  # newer Python syntax
+    "DJ",  # Django rules
+]

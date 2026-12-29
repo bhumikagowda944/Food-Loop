@@ -1,20 +1,17 @@
-
 """accounts: tests. Accounts squad: users, roles, organizations, login."""
 
 from django.contrib.auth.hashers import make_password
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError, connection
+from django.db import IntegrityError, connection, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 
-from accounts.models import User, Organization, OrgType
+from accounts.models import Organization, OrgType, User
 
 
 class UserModelTests(TestCase):
     def setUp(self):
-        User.objects.create_user(
-            "sai@example.com", "Test@12345", phone="9876543210"
-        )
+        User.objects.create_user("sai@example.com", "Test@12345", phone="9876543210")
 
     def test_email_must_be_unique(self):
         with self.assertRaises(IntegrityError):
@@ -22,9 +19,7 @@ class UserModelTests(TestCase):
 
     def test_phone_must_be_unique(self):
         with self.assertRaises(IntegrityError):
-            User.objects.create_user(
-                "other@example.com", "Test@12345", phone="9876543210"
-            )
+            User.objects.create_user("other@example.com", "Test@12345", phone="9876543210")
 
     def test_many_users_can_have_no_phone(self):
         User.objects.create_user("a@example.com", "Test@12345")
@@ -49,16 +44,10 @@ class UserModelTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 302)
-        self.assertTrue(
-            User.objects.get(email="new@example.com").has_usable_password()
-        )
+        self.assertTrue(User.objects.get(email="new@example.com").has_usable_password())
 
     def test_login_ignores_capital_letters(self):
-        self.assertTrue(
-            self.client.login(
-                username="Sai@Example.com", password="Test@12345"
-            )
-        )
+        self.assertTrue(self.client.login(username="Sai@Example.com", password="Test@12345"))
 
     def test_create_user_needs_email(self):
         with self.assertRaises(ValueError):
@@ -73,9 +62,7 @@ class UserModelTests(TestCase):
     def test_superuser_flags_cannot_be_false(self):
         for flag in ("is_staff", "is_superuser"):
             with self.assertRaises(ValueError):
-                User.objects.create_superuser(
-                    "x@example.com", "Test@12345", **{flag: False}
-                )
+                User.objects.create_superuser("x@example.com", "Test@12345", **{flag: False})
 
 
 class OldUserMigrationTests(TransactionTestCase):
@@ -90,9 +77,7 @@ class OldUserMigrationTests(TransactionTestCase):
         before = [("accounts", "0001_initial")]
         self.migrate(before)
 
-        Old = MigrationExecutor(connection).loader.project_state(
-            before
-        ).apps.get_model("accounts", "User")
+        Old = MigrationExecutor(connection).loader.project_state(before).apps.get_model("accounts", "User")
 
         password = make_password("Test@12345")
         for username, email in [
@@ -117,17 +102,9 @@ class OldUserMigrationTests(TransactionTestCase):
             ],
         )
         self.assertEqual(len(set(emails)), 4)
-        self.assertTrue(
-            self.client.login(
-                username="First@FoodLoop.local", password="Test@12345"
-            )
-        )
-        self.assertEqual(
-            User.objects.get(email="rajath@example.com").status, "active"
-        )
-        self.assertEqual(
-            User.objects.get(email="first@foodloop.local").status, "pending"
-        )
+        self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))
+        self.assertEqual(User.objects.get(email="rajath@example.com").status, "active")
+        self.assertEqual(User.objects.get(email="first@foodloop.local").status, "pending")
 
 
 class OrganizationPincodeTests(TestCase):
@@ -160,3 +137,20 @@ class OrganizationPincodeTests(TestCase):
         organization = self.create_organization("56AB01")
         with self.assertRaises(ValidationError):
             organization.full_clean()
+
+
+class OrganizationDatabaseConstraintTests(TransactionTestCase):
+    def test_invalid_latitude_is_rejected_by_database(self):
+        organization = Organization(
+            name="Invalid Location",
+            type=OrgType.NGO,
+            license_no="",
+            address="Test Address",
+            area="Bengaluru",
+            pincode="560001",
+            latitude=500,
+        )
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                organization.save()

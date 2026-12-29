@@ -1,11 +1,10 @@
-
 """accounts: admin. Accounts squad: users, roles, organizations, login."""
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import User, Organization
+from .models import Organization, User
 
 
 class NewUserForm(UserCreationForm):
@@ -53,9 +52,7 @@ class AccountUserAdmin(UserAdmin):
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )
 
-    add_fieldsets = (
-        (None, {"fields": ("email", "phone", "password1", "password2")}),
-    )
+    add_fieldsets = ((None, {"fields": ("email", "phone", "password1", "password2")}),)
 
 
 @admin.register(Organization)

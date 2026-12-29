@@ -1,19 +1,19 @@
-
 """accounts: models. Accounts squad: users, roles, organizations, login."""
 
 from django.contrib.auth.models import AbstractUser, BaseUserManager
-from django.db import models
 from django.core.validators import (
-    RegexValidator,
-    MinValueValidator,
     MaxValueValidator,
+    MinValueValidator,
+    RegexValidator,
 )
+from django.db import models
 
 
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
     def get_by_natural_key(self, email):
+        # Normalize email to support case-insensitive login.
         return self.get(email=email.strip().lower())
 
     def create_user(self, email, password=None, **extra):
@@ -148,6 +148,28 @@ class Organization(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(latitude__isnull=True) | (models.Q(latitude__gte=-90) & models.Q(latitude__lte=90))
+                ),
+                name="chk_org_lat_range",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(longitude__isnull=True) | (models.Q(longitude__gte=-180) & models.Q(longitude__lte=180))
+                ),
+                name="chk_org_lng_range",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["latitude", "longitude"],
+                name="idx_org_lat_lng",
+            ),
+        ]
 
     def __str__(self):
         return self.name
