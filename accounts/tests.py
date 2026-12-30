@@ -49,6 +49,9 @@ class UserModelTests(TestCase):
     def test_login_ignores_capital_letters(self):
         self.assertTrue(self.client.login(username="Sai@Example.com", password="Test@12345"))
 
+    def test_login_rejects_wrong_password(self):
+        self.assertFalse(self.client.login(username="sai@example.com", password="WrongPassword"))
+
     def test_create_user_needs_email(self):
         with self.assertRaises(ValueError):
             User.objects.create_user("")
