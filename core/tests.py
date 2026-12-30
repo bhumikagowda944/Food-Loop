@@ -36,6 +36,7 @@ class FormIncludeTests(TestCase):
 
     def test_form_include_displays_label_help_and_error(self):
         form = SampleForm(data={"email": ""})
+        form.is_valid()
 
         html = render_to_string(
             "includes/form.html",
@@ -48,6 +49,7 @@ class FormIncludeTests(TestCase):
 
     def test_invalid_field_gets_bootstrap_classes(self):
         form = SampleForm(data={"email": ""})
+        form.is_valid()
 
         classes = form.fields["email"].widget.attrs["class"]
 
