@@ -9,7 +9,6 @@ from django.test import TestCase
 from core.forms import BootstrapFormMixin
 
 
-
 class SetupTest(TestCase):
     def test_the_home_page_runs_on_postgresql(self):
         page = self.client.get("/")
