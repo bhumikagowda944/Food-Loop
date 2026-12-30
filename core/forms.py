@@ -1,6 +1,3 @@
-
-
-
 from django import forms
 
 
@@ -11,11 +8,7 @@ class BootstrapFormMixin:
         super().__init__(*args, **kwargs)
 
         for field in self.fields.values():
-            css = (
-                "form-check-input"
-                if isinstance(field.widget, forms.CheckboxInput)
-                else "form-control"
-            )
+           css = "form-check-input" if isinstance(field.widget, forms.CheckboxInput) else "form-control"
             add_class(field.widget, css)
 
     def full_clean(self):
