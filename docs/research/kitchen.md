@@ -77,8 +77,6 @@ We did not collect how much cooked food is left at night or what is done with it
 
 ---
 
----
-
 ### 2. Harsha Tindi Mane (BTM 2nd Stage)
 
 A local eatery.
@@ -98,8 +96,6 @@ Food that is wasted is thrown away. The amount thrown, the reason for it and whe
 **Leftovers**
 
 We did not collect how much cooked food is left at closing time. We also need to ask whether they would let someone collect it.
-
----
 
 ---
 
@@ -125,8 +121,6 @@ Food that is left over is given to the workers, so it is used by the staff. The 
 
 ---
 
----
-
 ### 4. Hemu Food Center (BTM 2nd Stage)
 
 A local food centre.
@@ -146,8 +140,6 @@ They say they do not waste food. The main thing discarded that they mentioned is
 **Leftovers**
 
 Extra food is given to people in need. This makes it a place to ask about pickup, including the usual amount, the best time and any difficulty.
-
----
 
 ---
 
@@ -227,10 +219,10 @@ Some rice, sambar or other items may remain at night, and unsafe food is discard
 
 ## 3 Things That Change Our Plan
 
-These come from the mess cook interview.
+These come from our kitchen visits.
 
-| # | What the cook said | What we assumed | Change to make |
-|---|---|---|---|
-| 1 | The estimate starts from expected customers, including festivals, weather and bulk orders. | The suggestion comes only from past sales on the same weekday. | Let the cook enter expected customers or mark a special day, and scale the suggested portions. |
-| 2 | They mainly look at the previous week's demand. | The average of the last 4 same weekdays is the best guide. | Show last week's sales beside the 4-week average. |
-| 3 | Buying depends on how fast items spoil, storage space and minimum pack size. | The purchase list only needs required quantity minus usable stock. | Add pack size and buying frequency to ingredients, and round purchases up to the pack size. |
+| # | What we found | Change to make |
+|---|---|---|
+| 1 | Nandhana Palace has no fixed stock list, and Janata Tiffin Center keeps no detailed digital record of waste. | Add a simple morning and evening stock check and a waste log. |
+| 2 | Leafy vegetables, tomatoes, curd and milk spoil fast. A cancelled function left Nandhana Palace with nearly 20 kg of wasted paneer and vegetables. | Flag fast-spoiling items to be used first, and help handle extra stock or food when an event is cancelled. |
+| 3 | Janata Tiffin Center is open to giving safe, unserved food from 9:00 PM to 9:30 PM, but worries about collection, hygiene and transport. | Offer a clear night pickup time, with a food safety and hygiene check before each handover. |
