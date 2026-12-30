@@ -1,11 +1,12 @@
 """accounts: tests. Accounts squad: users, roles, organizations, login."""
 
 from django.contrib.auth.hashers import make_password
-from django.db import IntegrityError, connection
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, connection, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 
-from accounts.models import User
+from accounts.models import Organization, OrgType, User
 
 
 class UserModelTests(TestCase):
@@ -65,7 +66,7 @@ class UserModelTests(TestCase):
 
 
 class OldUserMigrationTests(TransactionTestCase):
-    """Makes old username users at 0001, then applies 0002. Uses the test database only."""
+    """Makes old username users at 0001, then applies 0002. Uses test DB only."""
 
     def migrate(self, targets):
         MigrationExecutor(connection).migrate(targets)
@@ -75,7 +76,9 @@ class OldUserMigrationTests(TransactionTestCase):
         self.addCleanup(self.migrate, latest)
         before = [("accounts", "0001_initial")]
         self.migrate(before)
+
         Old = MigrationExecutor(connection).loader.project_state(before).apps.get_model("accounts", "User")
+
         password = make_password("Test@12345")
         for username, email in [
             ("first", ""),
@@ -102,3 +105,52 @@ class OldUserMigrationTests(TransactionTestCase):
         self.assertTrue(self.client.login(username="First@FoodLoop.local", password="Test@12345"))
         self.assertEqual(User.objects.get(email="rajath@example.com").status, "active")
         self.assertEqual(User.objects.get(email="first@foodloop.local").status, "pending")
+
+
+class OrganizationPincodeTests(TestCase):
+    def create_organization(self, pincode):
+        return Organization(
+            name="Test Organization",
+            type=OrgType.NGO,
+            license_no="",
+            address="Test Address",
+            area="Bengaluru",
+            pincode=pincode,
+        )
+
+    def test_valid_six_digit_pincode(self):
+        organization = self.create_organization("560001")
+        organization.full_clean()
+        self.assertEqual(organization.pincode, "560001")
+
+    def test_pincode_with_less_than_six_digits_is_invalid(self):
+        organization = self.create_organization("56001")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
+
+    def test_pincode_with_more_than_six_digits_is_invalid(self):
+        organization = self.create_organization("5600011")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
+
+    def test_pincode_with_letters_is_invalid(self):
+        organization = self.create_organization("56AB01")
+        with self.assertRaises(ValidationError):
+            organization.full_clean()
+
+
+class OrganizationDatabaseConstraintTests(TransactionTestCase):
+    def test_invalid_latitude_is_rejected_by_database(self):
+        organization = Organization(
+            name="Invalid Location",
+            type=OrgType.NGO,
+            license_no="",
+            address="Test Address",
+            area="Bengaluru",
+            pincode="560001",
+            latitude=500,
+        )
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                organization.save()
