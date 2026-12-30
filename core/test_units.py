@@ -1,20 +1,20 @@
 import unittest
+from decimal import Decimal
+
 from .units import convert
 
 
 class UnitsHelperTest(unittest.TestCase):
-
-    def test_grams_to_kg(self):
-        self.assertEqual(convert(1000, "g", "kg"), 1)
-
-    def test_kg_to_grams(self):
-        self.assertEqual(convert(2, "kg", "g"), 2000)
-
-    def test_ml_to_litres(self):
-        self.assertEqual(convert(1000, "ml", "l"), 1)
-
-    def test_litres_to_ml(self):
-        self.assertEqual(convert(2, "l", "ml"), 2000)
+    def test_every_pair(self):
+        cases = [
+            ("750", "g", "kg", "0.75"),
+            ("2", "kg", "g", "2000"),
+            ("500", "ml", "l", "0.5"),
+            ("3", "l", "ml", "3000"),
+        ]
+        for qty, start, end, expected in cases:
+            result = convert(Decimal(qty), start, end)
+            self.assertEqual(result, Decimal(expected))
 
     def test_same_unit(self):
         self.assertEqual(convert(5, "pcs", "pcs"), 5)
@@ -23,6 +23,7 @@ class UnitsHelperTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             convert(100, "g", "ml")
 
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_text_and_negative(self):
+        for bad in ["abc", -1]:
+            with self.assertRaises(ValueError):
+                convert(bad, "g", "kg")
