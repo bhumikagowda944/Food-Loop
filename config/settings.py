@@ -121,3 +121,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # In development, emails (password reset, email codes) print in the terminal.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+AUTHENTICATION_BACKENDS = ["accounts.backends.EmailBackend"]
