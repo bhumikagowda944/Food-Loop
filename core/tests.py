@@ -1,3 +1,4 @@
+
 """core: tests. Shared helpers every squad uses: units (FL-030), distance (FL-031)."""
 
 from django import forms
@@ -23,18 +24,16 @@ class SetupTest(TestCase):
         self.assertEqual(self.client.get("/admin/login/").status_code, 200)
 
 
-
 class SampleForm(BootstrapFormMixin, forms.Form):
-   email = forms.EmailField(label="Email address", help_text="Enter your email address.", required=True)
+    email = forms.EmailField(label="Email address", help_text="Enter your email address.", required=True)
 
 
 class FormIncludeTests(TestCase):
-
     def test_form_include_displays_label_help_and_error(self):
         form = SampleForm(data={"email": ""})
         form.is_valid()
 
-       html = render_to_string("includes/form.html", {"form": form})
+        html = render_to_string("includes/form.html", {"form": form})
 
         self.assertIn("Email address", html)
         self.assertIn("Enter your email address.", html)
@@ -48,4 +47,3 @@ class FormIncludeTests(TestCase):
 
         self.assertIn("form-control", classes)
         self.assertIn("is-invalid", classes)
-
