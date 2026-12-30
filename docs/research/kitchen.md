@@ -44,8 +44,8 @@ From published news reports, not from our visits.
 
 **Leftovers** (all from Deccan Herald, December 2024)
 
-- The Robin Hood Army, with 300 volunteers, feeds 1,000 to 1,500 people a week. Contact: robinhoodarmy.com or WhatsApp 89719 66164.
-- Helping Heroes India Foundation collects extra food from restaurants, food units and community halls. Contact: 99458 73364.
+- The Robin Hood Army, with 300 volunteers, feeds 1,000 to 1,500 people a week. Contact: robinhoodarmy.com.
+- Helping Heroes India Foundation collects extra food from restaurants, food units and community halls.
 - The Bee The Change app sells surplus food at one third of the price. It had 50 businesses, but orders were low.
 - Extra food is common on weekends, rainy days and in the wedding season.
 - Some five-star hotels and tech parks do not give away leftovers, fearing someone may fall sick.
@@ -61,7 +61,7 @@ Andhra-style restaurant serving veg and non-veg food.
 
 **Stock**
 
-The store room and fridge are checked every morning at 8, and head cook Suresh checks vegetables and curd again in the evening. There is no fixed list, so mistakes happen. Vegetables, milk and curd are bought daily and rice, dal and oil weekly, with about 30% more on weekends and festivals.
+The store room and fridge are checked every morning at 8, and the head cook checks vegetables and curd again in the evening. There is no fixed list, so mistakes happen. Vegetables, milk and curd are bought daily and rice, dal and oil weekly, with about 30% more on weekends and festivals.
 
 **Expiry**
 
@@ -222,3 +222,15 @@ About 1 to 2 kg of rice, vegetables and sambar was thrown away this week. The re
 **Leftovers**
 
 Some rice, sambar or other items may remain at night, and unsafe food is discarded. They are open to giving safe, unserved food to people in need, ideally between 9:00 PM and 9:30 PM. The challenges are timely collection, hygiene and safe transport, so they would prefer a proper collection system.
+
+---
+
+## 3 Things That Change Our Plan
+
+These come from the mess cook interview.
+
+| # | What the cook said | What we assumed | Change to make |
+|---|---|---|---|
+| 1 | The estimate starts from expected customers, including festivals, weather and bulk orders. | The suggestion comes only from past sales on the same weekday. | Let the cook enter expected customers or mark a special day, and scale the suggested portions. |
+| 2 | They mainly look at the previous week's demand. | The average of the last 4 same weekdays is the best guide. | Show last week's sales beside the 4-week average. |
+| 3 | Buying depends on how fast items spoil, storage space and minimum pack size. | The purchase list only needs required quantity minus usable stock. | Add pack size and buying frequency to ingredients, and round purchases up to the pack size. |
