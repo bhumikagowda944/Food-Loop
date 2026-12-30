@@ -1,10 +1,13 @@
 """core: tests. Shared helpers every squad uses: units (FL-030), distance (FL-031)."""
+
 from django import forms
-from django.template.loader import render_to_string
-from core.forms import BootstrapFormMixin
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.template.loader import render_to_string
 from django.test import TestCase
+
+from core.forms import BootstrapFormMixin
+
 
 
 class SetupTest(TestCase):
