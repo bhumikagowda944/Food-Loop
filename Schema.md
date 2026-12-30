@@ -112,6 +112,7 @@ erDiagram
         boolean is_staff
         boolean is_superuser
         varchar status
+        text status_reason
         datetime consent_at
         bigint organization_id FK "nullable"
         datetime date_joined
@@ -178,6 +179,11 @@ erDiagram
 | `created_at` | `DateTimeField(auto_now_add=True)` | UTC |
 | `updated_at` | `DateTimeField(auto_now=True)` | UTC |
 
+- **Check constraints:**
+  - `CheckConstraint(condition=Q(latitude__isnull=True) | (Q(latitude__gte=-90) & Q(latitude__lte=90)), name="chk_org_lat_range")`
+  - `CheckConstraint(condition=Q(longitude__isnull=True) | (Q(longitude__gte=-180) & Q(longitude__lte=180)), name="chk_org_lng_range")`
+- **Index:** `Index(fields=["latitude", "longitude"], name="idx_org_lat_lng")`
+
 #### `User` (extends `AbstractUser`)
 | Field | Django Field | Rules / Notes |
 |---|---|---|
@@ -220,13 +226,19 @@ Helper method: `user.has_role(role: str) -> bool` checks whether `(user, role)` 
 | `is_available` | `BooleanField(default=True)` | Active availability toggle |
 | `updated_at` | `DateTimeField(auto_now=True)` | UTC |
 
+- **Check constraints:**
+  - `CheckConstraint(condition=Q(radius_km__gt=0), name="chk_volunteer_radius_positive")`
+  - `CheckConstraint(condition=Q(home_latitude__isnull=True) | (Q(home_latitude__gte=-90) & Q(home_latitude__lte=90)), name="chk_volunteer_lat_range")`
+  - `CheckConstraint(condition=Q(home_longitude__isnull=True) | (Q(home_longitude__gte=-180) & Q(home_longitude__lte=180)), name="chk_volunteer_lng_range")`
+- **Index:** `Index(fields=["home_latitude", "home_longitude"], name="idx_volunteer_lat_lng")`
+
 #### `Document`
 | Field | Django Field | Rules / Notes |
 |---|---|---|
 | `id` | `BigAutoField` | Primary key |
 | `owner` | `ForeignKey(User, on_delete=models.CASCADE, related_name="documents")` | Uploader; private access (owner + admins only) |
 | `organization` | `ForeignKey(Organization, on_delete=models.CASCADE, null=True, blank=True, related_name="documents")` | Optional proof link |
-| `doc_type` | `CharField(max_length=24, choices=DocumentType.choices)` | `license`, `ngo_registration`, `id_proof`, `other` |
+| `doc_type` | `CharField(max_length=24, choices=DocumentType.choices)` | `license`, `ngo_registration`, `id_proof`, `venue_photo`, `other` |
 | `file` | `FileField(upload_to="documents/%Y/%m/")` | PDF, JPG, PNG; max 5 MB; served via permission-checked view |
 | `verified` | `BooleanField(default=False)` | Approved by admin |
 | `verified_by` | `ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="verified_documents")` | Admin reviewer |
@@ -322,10 +334,12 @@ erDiagram
 |---|---|---|
 | `id` | `BigAutoField` | Primary key |
 | `name` | `CharField(max_length=120, unique=True)` | Unique master name (loaded from `docs/data/ingredients.csv`) |
-| `category` | `CharField(max_length=32, choices=IngredientCategory.choices)` | `grain`, `pulse`, `vegetable`, `dairy`, `meat`, `oil`, `spice`, `other` |
-| `default_unit` | `CharField(max_length=8, choices=Unit.choices)` | `g`, `ml`, `pcs` |
+| `category` | `CharField(max_length=32, choices=IngredientCategory.choices)` | `grain`, `pulse`, `vegetable`, `fruit`, `dairy`, `meat`, `spice`, `oil`, `nut`, `other` |
+| `default_unit` | `CharField(max_length=8, choices=Unit.choices)` | Base units only: `g`, `ml`, `pcs` |
 | `shelf_life_days` | `PositiveIntegerField()` | Used to default `StockItem.expiry_date` |
 | `created_at` | `DateTimeField(auto_now_add=True)` | UTC |
+
+- **Check constraint:** `CheckConstraint(condition=Q(default_unit__in=["g", "ml", "pcs"]), name="chk_ingredient_base_unit")`
 
 #### `MenuItem`
 | Field | Django Field | Rules / Notes |
@@ -349,6 +363,7 @@ erDiagram
 
 - **Unique constraint:** `UniqueConstraint(fields=["menu_item", "ingredient"], name="uniq_recipe_dish_ingredient")`
 - **Check constraint:** `CheckConstraint(condition=Q(quantity_per_portion__gt=0), name="chk_recipe_qty_positive")`
+- **Index:** `Index(fields=["ingredient"], name="idx_recipe_ingredient")`
 
 #### `StockItem`
 | Field | Django Field | Rules / Notes |
@@ -568,6 +583,7 @@ erDiagram
         decimal longitude
         decimal search_radius_km
         varchar photo
+        varchar allergens
         boolean confirmed_untouched
         boolean confirmed_covered
         boolean confirmed_no_alcohol
@@ -609,6 +625,8 @@ erDiagram
 | `ends_at` | `DateTimeField()` | Scheduled event end time (UTC) |
 | `created_at` | `DateTimeField(auto_now_add=True)` | UTC |
 
+- **Check constraint:** `CheckConstraint(condition=Q(guest_count__gt=0), name="chk_event_guest_count_positive")`
+
 #### `Donation`
 | Field | Django Field | Rules / Notes |
 |---|---|---|
@@ -633,6 +651,7 @@ erDiagram
 | `longitude` | `DecimalField(max_digits=9, decimal_places=6)` | Rounded to ~1 km for pre-claim map markers |
 | `search_radius_km` | `DecimalField(max_digits=5, decimal_places=2, default=3)` | 3 km (0–15 min) → 5 km (15–30 min) → 10 km (30+ min); 10 km immediately for events |
 | `photo` | `ImageField(upload_to="donations/%Y/%m/", blank=True)` | Optional JPG/PNG, 3 MB max, resized to 1200 px wide (Pillow) |
+| `allergens` | `CharField(max_length=255, blank=True)` | Optional comma-separated allergens (e.g. `dairy, cashews`) |
 | `confirmed_untouched` | `BooleanField(default=False)` | Donor safety checkbox (must be `True` in `clean()`) |
 | `confirmed_covered` | `BooleanField(default=False)` | Donor safety checkbox (must be `True` in `clean()`) |
 | `confirmed_no_alcohol` | `BooleanField(default=False)` | Donor safety checkbox (must be `True` in `clean()`) |
@@ -647,6 +666,8 @@ erDiagram
   - `CheckConstraint(condition=Q(pickup_deadline__gt=F("cooked_at")), name="chk_donation_deadline_after_cooked")`
   - `CheckConstraint(condition=Q(safe_until__gt=F("cooked_at")), name="chk_donation_safe_after_cooked")`
   - `CheckConstraint(condition=Q(pickup_deadline__lte=F("safe_until")), name="chk_donation_deadline_within_safe")`
+  - `CheckConstraint(condition=Q(latitude__gte=-90) & Q(latitude__lte=90), name="chk_donation_lat_range")`
+  - `CheckConstraint(condition=Q(longitude__gte=-180) & Q(longitude__lte=180), name="chk_donation_lng_range")`
 - **Indexes:**
   - `Index(fields=["status", "pickup_deadline"], name="idx_donation_status_deadline")`
   - `Index(fields=["safe_until"], name="idx_donation_safe_until")`
@@ -687,6 +708,10 @@ erDiagram
         bigint receiver_id FK "accounts.Organization"
         bigint claimed_by_id FK "accounts.User (nullable)"
         integer portions_claimed
+        varchar pickup_method
+        datetime pickup_slot_start "nullable"
+        datetime pickup_slot_end "nullable"
+        boolean confirmed_safe_handling
         varchar status
         datetime created_at
         datetime updated_at
@@ -697,6 +722,10 @@ erDiagram
         bigint claim_id FK, UK
         bigint volunteer_id FK "accounts.User (nullable)"
         varchar handover_code
+        varchar photo
+        boolean checked_packed_sealed
+        boolean checked_temp_hygiene
+        boolean checked_quantity_match
         datetime picked_up_at "nullable"
         datetime delivered_at "nullable"
         datetime donor_confirmed_at "nullable"
@@ -733,12 +762,18 @@ erDiagram
 | `receiver` | `ForeignKey("accounts.Organization", on_delete=models.PROTECT, related_name="claims")` | Verified receiver organization |
 | `claimed_by` | `ForeignKey("accounts.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="claims_made")` | Acting user |
 | `portions_claimed` | `PositiveIntegerField()` | Must be `> 0`; full only if `donation.allow_split=False`; respects `receiver.daily_capacity` |
+| `pickup_method` | `CharField(max_length=20, choices=PickupMethod.choices, default="self_pickup")` | `self_pickup` or `volunteer` |
+| `pickup_slot_start` | `DateTimeField(null=True, blank=True)` | Optional chosen pickup window start (UTC) |
+| `pickup_slot_end` | `DateTimeField(null=True, blank=True)` | Optional chosen pickup window end (UTC); must be `> pickup_slot_start` |
+| `confirmed_safe_handling` | `BooleanField(default=False)` | Receiver safety pledge (must be `True` in `clean()`) |
 | `status` | `CharField(max_length=16, choices=ClaimStatus.choices, default="accepted")` | `accepted`, `cancelled`, `no_show` |
 | `created_at` | `DateTimeField(auto_now_add=True)` | UTC |
 | `updated_at` | `DateTimeField(auto_now=True)` | UTC |
 
 - **Unique constraint:** `UniqueConstraint(fields=["donation", "receiver"], name="uniq_claim_donation_receiver")` (one claim per receiver per donation)
-- **Check constraint:** `CheckConstraint(condition=Q(portions_claimed__gt=0), name="chk_claim_portions_positive")`
+- **Check constraints:**
+  - `CheckConstraint(condition=Q(portions_claimed__gt=0), name="chk_claim_portions_positive")`
+  - `CheckConstraint(condition=(Q(pickup_slot_start__isnull=True) & Q(pickup_slot_end__isnull=True)) | (Q(pickup_slot_start__isnull=False) & Q(pickup_slot_end__isnull=False) & Q(pickup_slot_end__gt=F("pickup_slot_start"))), name="chk_claim_slot_order")`
 - **Index:** `Index(fields=["donation"], name="idx_claim_donation")`
 
 #### `Pickup`
@@ -747,7 +782,11 @@ erDiagram
 | `id` | `BigAutoField` | Primary key |
 | `claim` | `OneToOneField(Claim, on_delete=models.CASCADE, related_name="pickup")` | Enforces one pickup per claim (`UNIQUE(claim_id)`) |
 | `volunteer` | `ForeignKey("accounts.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="volunteer_pickups")` | Optional assigned volunteer |
-| `handover_code` | `CharField(max_length=12)` | Revealed to claimer/volunteer after claim confirmation |
+| `handover_code` | `CharField(max_length=12)` | Revealed to claimer/volunteer after claim confirmation (e.g. 4-digit PIN) |
+| `photo` | `ImageField(upload_to="pickups/%Y/%m/", blank=True)` | Packed-trays handover photo (JPG/PNG; required when confirming pickup) |
+| `checked_packed_sealed` | `BooleanField(default=False)` | Quality check: food is packed and sealed |
+| `checked_temp_hygiene` | `BooleanField(default=False)` | Quality check: temperature and hygiene are fine |
+| `checked_quantity_match` | `BooleanField(default=False)` | Quality check: quantity matches claimed portions |
 | `picked_up_at` | `DateTimeField(null=True, blank=True)` | UTC |
 | `delivered_at` | `DateTimeField(null=True, blank=True)` | UTC |
 | `donor_confirmed_at` | `DateTimeField(null=True, blank=True)` | UTC |
@@ -906,8 +945,8 @@ erDiagram
 | `AccountStatus` | `accounts` | `pending`, `active`, `rejected`, `suspended` |
 | `OrgType` | `accounts` | `restaurant`, `bar`, `dhaba`, `cafe`, `bakery`, `hotel`, `cloud_kitchen`, `stall`, `caterer`, `event_host`, `ngo`, `shelter`, `orphanage`, `community_kitchen` |
 | `VehicleType` | `accounts` | `none`, `cycle`, `bike`, `car` |
-| `DocumentType` | `accounts` | `license`, `ngo_registration`, `id_proof`, `other` |
-| `IngredientCategory` | `kitchen` | `grain`, `pulse`, `vegetable`, `dairy`, `meat`, `oil`, `spice`, `other` |
+| `DocumentType` | `accounts` | `license`, `ngo_registration`, `id_proof`, `venue_photo`, `other` |
+| `IngredientCategory` | `kitchen` | `grain`, `pulse`, `vegetable`, `fruit`, `dairy`, `meat`, `spice`, `oil`, `nut`, `other` |
 | `Unit` | `kitchen` / `core` | `g`, `kg`, `ml`, `l`, `pcs` |
 | `InventoryStatus` | `kitchen` | `available`, `used`, `donated`, `expired` |
 | `WasteReason` | `kitchen` | `expired`, `over_cooked`, `spilled`, `returned` |
@@ -915,6 +954,7 @@ erDiagram
 | `EventType` | `donations` | `wedding`, `party`, `corporate`, `religious`, `other` |
 | `DonationStatus` | `donations` | `posted`, `claimed`, `picked_up`, `completed`, `expired`, `cancelled` |
 | `ClaimStatus` | `claims` | `accepted`, `cancelled`, `no_show` |
+| `PickupMethod` | `claims` | `self_pickup`, `volunteer` |
 | `NotifyChannel` | `core` | `email`, `in_app`, `sms` *(later)*, `push` *(later)* |
 | `ComplaintStatus` | `core` | `open`, `in_review`, `resolved`, `rejected` |
 
@@ -929,8 +969,11 @@ Every constraint from the original schema is preserved and mapped to Django 5.2:
 | Unique contact details | `accounts.User` | `email` `unique=True`, `phone` `unique=True` |
 | One role row per user and role | `accounts.UserRole` | `UniqueConstraint(fields=["user", "role"])` |
 | Valid 6-digit pincode | `accounts.Organization`, `donations.Donation` | `RegexValidator(r"^\d{6}$")` |
+| Valid lat/lng coordinates | `accounts.Organization`, `accounts.VolunteerProfile`, `donations.Donation` | `CheckConstraint` (`latitude` in `[-90, 90]`, `longitude` in `[-180, 180]`) |
+| Volunteer radius > 0 | `accounts.VolunteerProfile` | `CheckConstraint(condition=Q(radius_km__gt=0))` |
 | Email code attempt limit | `accounts.EmailCode` | `CheckConstraint(condition=Q(attempts__lte=5))` |
 | Unique ingredient name | `kitchen.Ingredient` | `name` `unique=True` |
+| Ingredient base unit only | `kitchen.Ingredient` | `CheckConstraint(condition=Q(default_unit__in=["g", "ml", "pcs"]))` |
 | Dish uses an ingredient once | `kitchen.RecipeLine` | `UniqueConstraint(fields=["menu_item", "ingredient"])` |
 | Recipe quantity positive | `kitchen.RecipeLine` | `CheckConstraint(condition=Q(quantity_per_portion__gt=0))` |
 | Stock quantity non-negative | `kitchen.StockItem` | `CheckConstraint(condition=Q(quantity__gte=0))` |
@@ -944,6 +987,7 @@ Every constraint from the original schema is preserved and mapped to Django 5.2:
 | Unique ingredient per purchase list | `planner.PurchaseListLine` | `UniqueConstraint(fields=["purchase_list", "ingredient"])` |
 | Unique food category & hours > 0 | `donations.FoodCategory` | `name` `unique=True`, `CheckConstraint(condition=Q(max_safe_hours__gt=0))` |
 | Valid food category on donation | `donations.Donation` | `ForeignKey(FoodCategory, on_delete=models.PROTECT)` (+ `clean()` checks `category.allowed`) |
+| Event guest count > 0 | `donations.Event` | `CheckConstraint(condition=Q(guest_count__gt=0))` |
 | Total portions > 0 | `donations.Donation` | `CheckConstraint(condition=Q(total_portions__gt=0))` |
 | Remaining portions in `[0, total]` | `donations.Donation` | `select_for_update()` row lock + `CheckConstraint(condition=Q(remaining_portions__gte=0) & Q(remaining_portions__lte=F("total_portions")))` |
 | Deadline after cooked time | `donations.Donation` | `CheckConstraint(condition=Q(pickup_deadline__gt=F("cooked_at")))` |
@@ -952,7 +996,10 @@ Every constraint from the original schema is preserved and mapped to Django 5.2:
 | Safety checkboxes confirmed | `donations.Donation` | `clean()` requires `confirmed_untouched`, `confirmed_covered`, `confirmed_no_alcohol` |
 | One claim per receiver per donation | `claims.Claim` | `UniqueConstraint(fields=["donation", "receiver"])` |
 | Claimed portions > 0 | `claims.Claim` | `CheckConstraint(condition=Q(portions_claimed__gt=0))` |
+| Valid pickup time slot | `claims.Claim` | `CheckConstraint` (`pickup_slot_start` & `pickup_slot_end` both null or `end > start`) |
+| Safe handling pledge confirmed | `claims.Claim` | `clean()` requires `confirmed_safe_handling=True` |
 | One pickup per claim | `claims.Pickup` | `OneToOneField(Claim)` |
+| Pickup handover proof & checks | `claims.Pickup` | `clean()` on pickup confirm requires `photo` and all 3 `checked_*` booleans `True` |
 | No self-rating | `claims.Rating` | `CheckConstraint(condition=~Q(from_user=F("to_user")))` |
 | One rating per pair per donation | `claims.Rating` | `UniqueConstraint(fields=["donation", "from_user", "to_user"])` |
 | Stars range 1–5 | `claims.Rating` | `CheckConstraint(condition=Q(stars__gte=1) & Q(stars__lte=5))` |

@@ -1,0 +1,11 @@
+# Runs ruff on the files you commit (FL-005). Install once per clone:
+#   pip install -r requirements-dev.txt
+#   pre-commit install
+# Run on every file: pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format

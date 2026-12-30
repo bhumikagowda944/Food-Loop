@@ -1,0 +1,121 @@
+name,category,default_unit,shelf_life_days
+Rice,grain,g,180
+Wheat,grain,g,180
+Ragi,grain,g,180
+Jowar,grain,g,180
+Bajra,grain,g,180
+Toor Dal,pulse,g,180
+Moong Dal,pulse,g,180
+Urad Dal,pulse,g,180
+Chana Dal,pulse,g,180
+Masoor Dal,pulse,g,180
+Potato,vegetable,g,30
+Tomato,vegetable,g,7
+Onion,vegetable,g,30
+Carrot,vegetable,g,14
+Cabbage,vegetable,g,7
+Apple,fruit,pcs,14
+Banana,fruit,pcs,5
+Milk,dairy,ml,2
+Turmeric,spice,g,365
+Sunflower Oil,oil,ml,365
+Barley,grain,g,180
+Maize,grain,g,180
+Oats,grain,g,180
+Foxtail Millet,grain,g,180
+Little Millet,grain,g,180
+Kodo Millet,grain,g,180
+Proso Millet,grain,g,180
+Finger Millet Flour,grain,g,90
+Rice Flour,grain,g,180
+Wheat Flour,grain,g,90
+Besan,grain,g,90
+Rava,grain,g,90
+Poha,grain,g,90
+Vermicelli,grain,g,180
+Rajma,pulse,g,180
+Kabuli Chana,pulse,g,180
+Black Chana,pulse,g,180
+Green Gram,pulse,g,180
+Horse Gram,pulse,g,180
+Black Eyed Peas,pulse,g,180
+Green Peas,vegetable,g,7
+Drumstick,vegetable,g,5
+Brinjal,vegetable,g,5
+Cauliflower,vegetable,g,7
+Broccoli,vegetable,g,5
+Spinach,vegetable,g,3
+Cucumber,vegetable,g,5
+Beetroot,vegetable,g,14
+Radish,vegetable,g,7
+Pumpkin,vegetable,g,14
+Chickpea Flour,pulse,g,90
+Masoor Whole,pulse,g,180
+Soybean,pulse,g,180
+Dried Green Peas,pulse,g,180
+Dried White Peas,pulse,g,180
+Sweet Potato,vegetable,g,14
+Capsicum,vegetable,g,7
+Green Chilli,vegetable,g,7
+Ginger,vegetable,g,14
+Garlic,vegetable,g,30
+Coriander Leaves,vegetable,g,3
+Mint Leaves,vegetable,g,3
+Curry Leaves,vegetable,g,5
+Bitter Gourd,vegetable,g,5
+Bottle Gourd,vegetable,g,7
+Ridge Gourd,vegetable,g,5
+Snake Gourd,vegetable,g,5
+Lady Finger,vegetable,g,5
+Mushroom,vegetable,g,5
+Sweet Corn,vegetable,g,5
+Mango,fruit,pcs,7
+Orange,fruit,pcs,14
+Papaya,fruit,pcs,7
+Grapes,fruit,g,7
+Pomegranate,fruit,pcs,14
+Guava,fruit,pcs,7
+Pineapple,fruit,pcs,5
+Watermelon,fruit,g,5
+Lemon,fruit,pcs,14
+Jackfruit,fruit,g,5
+Curd,dairy,ml,7
+Paneer,dairy,g,3
+Butter,dairy,g,30
+Cheese,dairy,g,30
+Ghee,dairy,g,180
+Yogurt,dairy,ml,7
+Cumin,spice,g,365
+Mustard Seeds,spice,g,365
+Black Pepper,spice,g,365
+Cardamom,spice,g,365
+Cloves,spice,g,365
+Cinnamon,spice,g,365
+Coriander Seeds,spice,g,365
+Red Chilli Powder,spice,g,180
+Coriander Powder,spice,g,180
+Cumin Powder,spice,g,180
+Garam Masala,spice,g,180
+Asafoetida,spice,g,365
+Fenugreek Seeds,spice,g,365
+Fennel Seeds,spice,g,365
+Groundnut Oil,oil,ml,365
+Coconut Oil,oil,ml,365
+Sesame Oil,oil,ml,365
+Almond,nut,g,180
+Cashew,nut,g,180
+Peanut,nut,g,180
+Walnut,nut,g,180
+Pistachio,nut,g,180
+Raisins,other,g,180
+Jaggery,other,g,180
+Sugar,other,g,365
+Salt,other,g,365
+Tamarind,other,g,180
+Coconut,other,pcs,7
+Vinegar,other,ml,365
+Soy Sauce,other,ml,180
+Baking Soda,other,g,365
+Baking Powder,other,g,180
+Honey,other,ml,365
+Sago,other,g,180
