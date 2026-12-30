@@ -27,4 +27,3 @@ class UnitsHelperTest(unittest.TestCase):
         for bad in ["abc", -1]:
             with self.assertRaises(ValueError):
                 convert(bad, "g", "kg")
-    
