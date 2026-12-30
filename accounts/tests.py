@@ -5,7 +5,7 @@ from django.db import IntegrityError, connection
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 
-from accounts.models import User
+from accounts.models import User, UserRole
 
 
 class UserModelTests(TestCase):
@@ -62,6 +62,46 @@ class UserModelTests(TestCase):
         for flag in ("is_staff", "is_superuser"):
             with self.assertRaises(ValueError):
                 User.objects.create_superuser("x@example.com", "Test@12345", **{flag: False})
+
+
+class UserRoleTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user("role@example.com", "Test@12345")
+
+    def test_one_user_can_have_many_roles(self):
+        UserRole.objects.create(user=self.user, role="receiver")
+        UserRole.objects.create(user=self.user, role="volunteer")
+        self.assertEqual(self.user.roles.count(), 2)
+
+    def test_same_role_cannot_be_added_twice(self):
+        UserRole.objects.create(user=self.user, role="receiver")
+        with self.assertRaises(IntegrityError):
+            UserRole.objects.create(user=self.user, role="receiver")
+
+    def test_two_users_can_have_the_same_role(self):
+        other = User.objects.create_user("other@example.com", "Test@12345")
+        UserRole.objects.create(user=self.user, role="receiver")
+        UserRole.objects.create(user=other, role="receiver")
+        self.assertEqual(UserRole.objects.filter(role="receiver").count(), 2)
+
+    def test_has_role(self):
+        UserRole.objects.create(user=self.user, role="receiver")
+        self.assertTrue(self.user.has_role("receiver"))
+        self.assertFalse(self.user.has_role("volunteer"))
+
+    def test_superuser_gets_no_role_by_itself(self):
+        boss = User.objects.create_superuser("boss@example.com", "Test@12345")
+        self.assertFalse(boss.has_role("admin"))
+
+    def test_deleting_a_user_deletes_the_roles(self):
+        UserRole.objects.create(user=self.user, role="receiver")
+        self.user.delete()
+        self.assertEqual(UserRole.objects.count(), 0)
+
+    def test_admin_user_page_has_the_roles_box(self):
+        self.client.force_login(User.objects.create_superuser("boss@example.com", "Test@12345"))
+        response = self.client.get(f"/admin/accounts/user/{self.user.pk}/change/")
+        self.assertContains(response, "roles-TOTAL_FORMS")
 
 
 class OldUserMigrationTests(TransactionTestCase):

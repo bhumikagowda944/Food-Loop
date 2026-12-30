@@ -60,3 +60,25 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+    def has_role(self, role):
+        return self.roles.filter(role=role).exists()
+
+
+class UserRole(models.Model):
+    class Role(models.TextChoices):
+        FOOD_BUSINESS = "food_business", "Food business"
+        EVENT_DONOR = "event_donor", "Event donor"
+        RECEIVER = "receiver", "Receiver"
+        VOLUNTEER = "volunteer", "Volunteer"
+        ADMIN = "admin", "Admin"
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="roles")
+    role = models.CharField(max_length=20, choices=Role.choices)
+
+    class Meta:
+        verbose_name = "role"
+        constraints = [models.UniqueConstraint(fields=["user", "role"], name="unique_user_role")]
+
+    def __str__(self):
+        return f"{self.user} - {self.get_role_display()}"
