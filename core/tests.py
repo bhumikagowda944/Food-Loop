@@ -25,11 +25,7 @@ class SetupTest(TestCase):
 
 
 class SampleForm(BootstrapFormMixin, forms.Form):
-    email = forms.EmailField(
-        label="Email address",
-        help_text="Enter your email address.",
-        required=True
-    )
+   email = forms.EmailField(label="Email address", help_text="Enter your email address.", required=True)
 
 
 class FormIncludeTests(TestCase):
@@ -38,10 +34,7 @@ class FormIncludeTests(TestCase):
         form = SampleForm(data={"email": ""})
         form.is_valid()
 
-        html = render_to_string(
-            "includes/form.html",
-            {"form": form}
-        )
+       html = render_to_string("includes/form.html", {"form": form})
 
         self.assertIn("Email address", html)
         self.assertIn("Enter your email address.", html)
