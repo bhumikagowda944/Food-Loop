@@ -1,33 +1,35 @@
 
 
+
 from django import forms
 
 
 class BootstrapFormMixin:
-    """
-    Automatically adds Bootstrap CSS classes to form fields.
-    """
+    """Adds Bootstrap 5 classes to every field, and is-invalid to a field with an error."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         for field in self.fields.values():
-            widget = field.widget
+            css = (
+                "form-check-input"
+                if isinstance(field.widget, forms.CheckboxInput)
+                else "form-control"
+            )
+            add_class(field.widget, css)
 
-            if isinstance(widget, forms.CheckboxInput):
-                css_class = "form-check-input"
-            else:
-                css_class = "form-control"
+    def full_clean(self):
+        super().full_clean()
 
-            existing_classes = widget.attrs.get("class", "")
-            classes = existing_classes.split()
+        for name in self.errors:
+            if name in self.fields:
+                add_class(self.fields[name].widget, "is-invalid")
 
-            if css_class not in classes:
-                classes.append(css_class)
 
-            if self.is_bound and self.errors:
-                if field in self.errors:
-                    if "is-invalid" not in classes:
-                        classes.append("is-invalid")
+def add_class(widget, css):
+    classes = widget.attrs.get("class", "").split()
 
-            widget.attrs["class"] = " ".join(classes)
+    if css not in classes:
+        classes.append(css)
+
+    widget.attrs["class"] = " ".join(classes)
