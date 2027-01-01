@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · Food Loop{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <h1 class="mb-1">Good morning</h1>
+    <p class="text-muted mb-0">Here is what needs your attention today.</p>
+  </div>
+  <a href="#" class="btn btn-primary">+ Add grocery</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="fl-card"><div class="text-muted small">Items tracked</div><div class="fl-stat">24</div></div></div>
+  <div class="col-6 col-lg-3"><div class="fl-card"><div class="text-muted small">Expiring in 3 days</div><div class="fl-stat" style="color:var(--fl-amber-ink)">5</div></div></div>
+  <div class="col-6 col-lg-3"><div class="fl-card"><div class="text-muted small">Expired</div><div class="fl-stat" style="color:var(--fl-red-ink)">2</div></div></div>
+  <div class="col-6 col-lg-3"><div class="fl-card"><div class="text-muted small">Shared this month</div><div class="fl-stat" style="color:var(--fl-green-900)">7</div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <section class="fl-card">
+      <h2 class="h5 mb-3">Use these first</h2>
+      <ul class="list-unstyled mb-0">
+        <li class="d-flex justify-content-between align-items-center gap-3 py-3 border-top">
+          <div><div class="fw-semibold">Baby spinach</div><span class="fl-badge fl-badge-expired mt-1">Expired</span></div>
+          <a href="#" class="btn btn-outline-primary">Share</a>
+        </li>
+        <li class="d-flex justify-content-between align-items-center gap-3 py-3 border-top">
+          <div><div class="fw-semibold">Greek yogurt</div><span class="fl-badge fl-badge-soon mt-1">Expires in 2 days</span></div>
+          <a href="#" class="btn btn-outline-primary">Share</a>
+        </li>
+        <li class="d-flex justify-content-between align-items-center gap-3 py-3 border-top">
+          <div><div class="fw-semibold">Sourdough loaf</div><span class="fl-badge fl-badge-fresh mt-1">Fresh</span></div>
+          <a href="#" class="btn btn-outline-primary">Share</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="fl-card fl-card-dark">
+      <h2 class="h5">Too much food?</h2>
+      <p>Offer surplus to neighbours before it goes to waste.</p>
+      <a href="#" class="btn btn-light">Post a food offer</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

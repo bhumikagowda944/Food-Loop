@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Food Loop{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-md fl-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f6b47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+        Food Loop
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-md-0 gap-md-1">
+          {% block nav_links %}
+          <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">My groceries</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Share food</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Browse offers</a></li>
+          {% endblock %}
+        </ul>
+
+        {# ROLE MENU PLACEHOLDER: replace the checks below with your real roles #}
+        <ul class="navbar-nav">
+          {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ user.get_username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {# Roles live in accounts.UserRole (food_business, event_donor, receiver, volunteer, admin). #}
+              {# Templates cannot call user.has_role('x') with an argument, so a later task adds a #}
+              {# template filter in core/templatetags and these become {% if user|has_role:"receiver" %}. #}
+              {# Role switch (users with more than one role) also goes here. #}
+              <li><a class="dropdown-item" href="#">Role menu item (placeholder)</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Sign out</a></li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="#">Sign in</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container py-4 py-md-5 flex-grow-1" tabindex="-1">
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="fl-footer py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <span>Reducing food waste. Sharing food. Building a better community.</span>
+      <span>&copy; {% now "Y" %} Food Loop</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
